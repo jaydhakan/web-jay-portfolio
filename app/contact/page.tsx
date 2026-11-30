@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Clock, Mail, MapPin } from "lucide-react";
 import { contact, sections, seo, siteConfig } from "@/data/content";
-import { GitHubIcon, LinkedInIcon, UpworkIcon } from "@/components/ui/BrandIcon";
+import { GitHubIcon, LinkedInIcon, UpworkIcon, WhatsAppIcon } from "@/components/ui/BrandIcon";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { FadeUp } from "@/components/motion/FadeUp";
 import { Spotlight } from "@/components/motion/Spotlight";
@@ -17,9 +17,7 @@ export const metadata: Metadata = {
 const socialLinks = [
   { label: "GitHub", href: siteConfig.githubUrl, Icon: GitHubIcon },
   { label: "LinkedIn", href: siteConfig.linkedinUrl, Icon: LinkedInIcon },
-  ...(siteConfig.upworkUrl
-    ? [{ label: "Upwork", href: siteConfig.upworkUrl, Icon: UpworkIcon }]
-    : []),
+  { label: "Upwork", href: siteConfig.upworkUrl, Icon: UpworkIcon },
 ];
 
 /* Static page — the ?plan= pre-select is read client-side in ContactForm so this
@@ -62,6 +60,17 @@ export default function ContactPage() {
                   >
                     <Mail aria-hidden className="size-5 text-accent" />
                     <span className="text-sm font-medium">{siteConfig.email}</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={siteConfig.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group -my-2 inline-flex items-center gap-3.5 rounded py-2 text-ink-dim transition-colors duration-200 hover:text-ink"
+                  >
+                    <WhatsAppIcon className="size-5 text-accent" />
+                    <span className="text-sm font-medium">WhatsApp {siteConfig.phone}</span>
                   </a>
                 </li>
                 <li className="flex items-center gap-3.5 text-ink-dim">

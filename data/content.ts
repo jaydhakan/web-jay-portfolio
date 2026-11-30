@@ -2,24 +2,20 @@
  * SINGLE SOURCE OF TRUTH for all site content.
  * Zero hardcoded strings in components.
  *
- * Populated from: docs/jay_information/Jay_Dhakan_Resume_2.pdf and
- * Jay_Dhakan_Resume_4.pdf. Nothing here is invented; every metric traces to a
- * resume bullet. Items needing Jay's confirmation are marked `TODO(JAY)`.
+ * Positioning: AI Lead & Team Lead. AI systems lead; data infrastructure
+ * (scraping) is supporting experience, never the headline.
  *
- * ─── OPEN QUESTIONS (also summarized in the build checkpoint) ───────────────
- * TODO(JAY): Resume_2 says "2+ yrs" & BotPro "2023-present". Resume_4 says
- *            "4+ yrs", BotPro "2021-2024", VRSEN "2024-2025". Which is right?
- * TODO(JAY): Positioning: resumes say "Python & AI/ML Engineer"; the brief
- *            says "full-stack developer (web, mobile, SaaS)". Site currently
- *            uses the resume positioning. Confirm or adjust.
- * TODO(JAY): "50+ projects / 30+ clients / Top Rated on Upwork" appear in the
- *            brief but NOT in either resume — left out until confirmed.
- * TODO(JAY): hello@jaydhakan.com (brief) vs jaydhakan11@gmail.com (resume).
- *            Does the jaydhakan.com domain + mailbox exist?
- * TODO(JAY): Upwork profile URL missing. LinkedIn URL in resume reads
- *            "linkedin.com/jay-dhakan" — assumed "/in/jay-dhakan", verify.
- * TODO(JAY): All testimonials are PLACEHOLDERS (allowed by the brief) and
- *            must be replaced with real quotes before launch.
+ * Sources: Jay's case-study documents (travel, accounting/legal SaaS, payer
+ * calls, agri risk, voice booking, agent builder, SEO SaaS, CinqCare,
+ * children's-rights NGO, Kinetiq, Markerr) and his project notes. Jay confirmed
+ * the figures are measured. Figures his own documents labelled "assumption",
+ * "illustrative", "modelled", "projection" or "target" are deliberately left out.
+ *
+ * Client naming: only CinqCare, Kinetiq and Markerr may be named. Every other
+ * client is described, never named — including their product names.
+ *
+ * This repository is PUBLIC. Never add client credentials, contact details,
+ * internal URLs or confidential architecture detail here.
  */
 
 // ─────────────────────────────────────────────────────────────────── Types ──
@@ -38,38 +34,36 @@ export type Service = {
   description: string;
 };
 
-export type ProjectCategory = "AI & Agents" | "Data Pipelines" | "APIs";
+export type ProjectCategory =
+  | "AI Agents & Voice"
+  | "LLM & Document AI"
+  | "Applied ML"
+  | "Data Infrastructure";
 
 export type Project = {
   slug: string;
   title: string;
   client: string;
   industry: string;
-  year: string;
+  /** Omitted when the exact year isn't confirmed; the UI hides it. */
+  year?: string;
   category: ProjectCategory;
   featured?: boolean;
   description: string; // one-line outcome for cards
   tech: string[];
-  result: string; // headline metric for card footer
+  result: string; // headline outcome for card footer
   coverImage: string;
   caseStudy: {
-    role: string;
-    timeline: string;
+    /** Only "AI Lead" or "Team Lead". */
+    role: "AI Lead" | "Team Lead";
+    /** Omitted when not confirmed; the UI hides it. */
+    timeline?: string;
     problem: string[];
     approach: string[];
     built: string[];
     results: Stat[];
     narrative: string;
   };
-};
-
-export type Testimonial = {
-  name: string;
-  company: string;
-  platform: string;
-  quote: string;
-  rating: number;
-  isPlaceholder?: boolean;
 };
 
 export type ProcessStep = {
@@ -92,78 +86,77 @@ export type TimelineEntry = {
   period: string;
   title: string;
   description: string;
-  /** Capability/concept tags that drive the Constellation Spine: each becomes a
-   *  satellite star in the milestone's gutter, and a tag shared by two milestones
-   *  draws a bridge arc between them (the knowledge graph that lights up on scroll).
-   *  Also rendered as connection chips on the card (the accessible/mobile fallback).
-   *  Keep labels short and reuse them verbatim across entries so bridges form. */
+  /** Capability tags; a tag shared by two milestones draws a bridge between
+   *  them in the /about flight. Keep labels short and reuse them verbatim. */
   connections?: string[];
 };
 
 // ──────────────────────────────────────────────────────────────── Identity ──
 
+const WHATSAPP_NUMBER = "916352463411";
+
 export const siteConfig = {
   name: "Jay Dhakan",
-  role: "Python & AI/ML Engineer",
+  role: "AI Lead & Team Lead",
   tagline:
-    "Python & AI/ML engineer building LLM chatbots, multi-agent automation, and data pipelines that hold up in production. Based in India, working worldwide.",
-  email: "hello@jaydhakan.com", // TODO(JAY): confirm domain, resume says jaydhakan11@gmail.com
-  upworkUrl: "", // TODO(JAY): add real Upwork profile URL (empty = link hidden in UI)
-  linkedinUrl: "https://www.linkedin.com/in/jay-dhakan", // TODO(JAY): verify handle
+    "AI Lead and Team Lead. I design and ship voice agents, LLM and document-AI systems, and applied ML that hold up in production. Based in India, working worldwide.",
+  email: "jaydhakan11@gmail.com",
+  phone: "+91 63524 63411",
+  whatsappUrl: `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+    "Hi Jay, I found your portfolio and would like to discuss a project.",
+  )}`,
+  upworkUrl: "https://www.upwork.com/freelancers/jaydhakanexpertpythondeveloper",
+  linkedinUrl: "https://www.linkedin.com/in/jay-dhakan/",
   githubUrl: "https://github.com/jaydhakan",
+  siteUrl: "https://jay.vectanix.com",
   isAvailable: true,
   availabilityNote: "Available for new projects",
-  footerCta: "Let's build something that ships.",
+  footerCta: "Let's build AI that ships.",
 };
 
 export const profile = {
   name: "Jay Dhakan",
-  role: "Python & AI/ML Engineer",
+  role: "AI Lead & Team Lead",
   location: "Based in India · Available worldwide",
-  // First-person, conversational, resume-true.
-  bio: "I'm Jay, a Python and AI/ML engineer who ships production-grade data pipelines, LLM chatbots, and multi-agent automation. I've led a 4-person platform squad, cut a nightly ETL from 18 hours to 1.2, and kept services at 99.9% uptime while handling 15M+ queries a day. I work with clients directly: no project managers, no handoffs, no fluff. You talk to the person writing your code, and I measure success in deployed products, not deliverables.",
+  // First-person, conversational.
+  bio: "I'm Jay, an AI Lead and Team Lead with 5+ years of shipping production systems. I architect AI products end to end, from voice agents and LLM pipelines to forecasting and scoring models, and I lead the teams that build them. My rule: every model answers to evidence, every system answers to a metric, and nothing reaches a client until it survives real traffic.",
   skills: [
-    "Python",
-    "FastAPI",
-    "LangChain & LangGraph",
-    "RAG & LLM Apps",
+    "AI Agents & Voice AI",
+    "LLM, RAG & Document AI",
     "Multi-Agent Systems",
-    "Web Scraping at Scale",
-    "MongoDB & PostgreSQL",
-    "Docker & CI/CD",
-    "AWS & Azure",
-    "PyTorch & OpenCV",
+    "Applied ML & Forecasting",
+    "AI Architecture",
+    "Team Leadership",
+    "Python & FastAPI",
+    "Data Infrastructure",
   ],
-  photo: "/images/profile/jay.jpg", // TODO(JAY): add a real 400x400+ photo
-  // Grouped toolkit for the /about tactile grid (real, from resume + case studies).
+  photo: "/images/profile/jay.jpg",
+  // Grouped toolkit for the /about tactile grid.
   toolkit: [
-    { group: "Languages & Core", items: ["Python", "TypeScript", "FastAPI", "AsyncIO"] },
-    { group: "AI / ML", items: ["LangChain & LangGraph", "RAG & LLM apps", "Multi-agent systems", "OpenAI APIs", "PyTorch & OpenCV"] },
-    { group: "Data & Scraping", items: ["Scrapy & Playwright", "MongoDB", "PostgreSQL", "Redis", "Proxy rotation"] },
-    { group: "Cloud & Infra", items: ["AWS & Azure", "Docker", "CI/CD", "Vercel"] },
+    { group: "AI & LLM", items: ["OpenAI & Azure OpenAI", "Gemini", "LangChain & LlamaIndex", "Multi-agent systems", "RAG & vector search"] },
+    { group: "Voice & Applied ML", items: ["Streaming STT & TTS", "Document AI & OCR", "LightGBM & XGBoost", "PyTorch & CV"] },
+    { group: "Backend & Data", items: ["Python", "FastAPI", "PostgreSQL & MongoDB", "Redis", "Scrapy"] },
+    { group: "Cloud & Delivery", items: ["AWS, Azure & GCP", "Docker", "CI/CD", "Team leadership"] },
   ],
 };
 
 // ──────────────────────────────────────────────────────────────────── Hero ──
 
 export const hero = {
-  h1Line1: "I Build Products",
+  h1Line1: "I Build AI Systems",
   h1Line2: "That Actually Ship.",
   subheading:
-    "I'm Jay Dhakan, a Python & AI/ML engineer. I ship LLM chatbots, multi-agent automation, and data pipelines that handle 15M+ queries a day in production.",
+    "I'm Jay Dhakan, an AI Lead and Team Lead. I design voice agents, LLM and document-AI pipelines, and applied ML, then lead the teams that take them to production.",
   ctaPrimary: { label: "See My Work", href: "/work" },
   ctaSecondary: { label: "Let's Talk", href: "/contact" },
-  // Credibility proof near the fold (P1). Static, exact-formatted figures (the
-  // animated count-up moment lives in ImpactStats; the hero strip is calm proof).
+  // Credibility proof near the fold. Static, exact-formatted figures.
   proof: [
-    { value: "09+", label: "Production systems shipped" },
-    { value: "15M+", label: "Queries handled per day" },
-    { value: "99.9%", label: "Uptime in production" },
-    { value: "70M+", label: "Records harvested" },
+    { value: "5+", label: "Years shipping production systems" },
+    { value: "100%", label: "Of sales calls QA-scored by AI" },
+    { value: "25", label: "Document types read by AI" },
+    { value: "5K+", label: "Support queries answered by AI" },
   ],
-  // Right-side "live system" console (P1). A self-contained CSS/SVG automation
-  // pipeline + status readout — relevant proof of "products that ship", not
-  // decorative filler. Icon names resolve to lucide components in HeroVisual.
+  // Right-side "live system" console. Icon names resolve to lucide components.
   visual: {
     file: "deploy.pipeline",
     stages: [
@@ -174,74 +167,58 @@ export const hero = {
     ],
     logs: [
       "agents reasoning · tools wired",
-      "tests green · build passed",
-      "deployed to prod · 99.9% up",
+      "evals green · evidence validated",
+      "deployed to prod · humans in the loop",
     ],
-    status: { label: "operational", metric: "175+ QPS" },
-    chipTop: { metric: "99.9%", label: "uptime" },
-    chipBottom: { metric: "15M+", label: "queries / day" },
+    status: { label: "operational", metric: "~$2 / call" },
+    chipTop: { metric: "100%", label: "calls QA-scored" },
+    chipBottom: { metric: "5K+", label: "queries answered" },
   },
-  // NOTE: brief specced "SaaS Platforms · Mobile Apps · E-Commerce ..." —
-  // replaced with resume-true service categories. TODO(JAY): confirm.
   marquee: [
     "AI Agents",
-    "LLM & RAG Chatbots",
-    "Data Pipelines",
-    "Web Scraping at Scale",
-    "High-Performance APIs",
-    "SaaS Platforms",
-    "Web Apps",
+    "Voice AI",
+    "LLM & RAG Systems",
+    "Document AI",
+    "Applied ML",
+    "AI Architecture",
+    "Team Leadership",
   ],
 };
 
-// ─────────────────────────────────────────────────────────────────── Stats ──
-// All from resume bullets. TODO(JAY): brief wanted "50+ projects / 30+ clients
-// / years experience / Top Rated on Upwork" — none verifiable from resumes.
-// Swap any of these four if you prefer those (and confirm the numbers).
-
-export const stats: Stat[] = [
-  { value: 15, suffix: "M+", label: "Queries handled per day" },
-  { value: 99.9, suffix: "%", decimals: 1, label: "Uptime across production services" },
-  { value: 70, suffix: "M+", label: "Records harvested by one pipeline" },
-  { value: 50, suffix: "%", label: "Cut from third-party SaaS costs" },
-];
-
 // ─────────────────────────────────────────────────────── Impact set-piece ──
-// Oversized home impact moment (P5). Real numbers, each bound to the system it
-// came from (resume / case studies); the featured transformation leads. Kept
-// distinct from the bento's live 15M+/99.9% tile so the home never triple-counts.
+// Oversized home impact moment. Each number is bound to the system it came from.
 
 export const impact = {
   heading: "Numbers That Held Up in Production",
   intro:
-    "Not vanity metrics. Each one came out of a real system I designed, shipped, and kept alive under load.",
+    "Not vanity metrics. Each one came out of a real system I designed, shipped, and kept running under real traffic.",
   transform: {
-    from: "18h",
-    to: 1.2,
-    suffix: "h",
-    decimals: 1,
-    label: "Nightly ETL pipeline, rebuilt",
+    from: "21d",
+    to: 3,
+    suffix: "d",
+    decimals: 0,
+    label: "A 300-claim backlog, cleared",
     context:
-      "Re-architected end to end, so the job that ate the whole night now finishes before the team's first coffee.",
+      "My voice agent sits through the payer hold queues, so a backlog that took 21 specialist-days now clears in under 3.",
   },
   stats: [
     {
-      value: 70,
-      suffix: "M+",
-      label: "records harvested",
-      context: "by a single Scrapy pipeline, at under $3 per million rows",
+      value: 30,
+      suffix: "×",
+      label: "cheaper farm credit assessments",
+      context: "a $40–70 agronomist visit becomes a scored decision in under a minute",
     },
     {
-      value: 175,
-      suffix: "+",
-      label: "QPS benchmarked",
-      context: "on one async FastAPI node, under fault injection",
+      value: 500,
+      suffix: "×",
+      label: "fewer portal logins",
+      context: "for compliance checks, 500 clients screened in one session",
     },
     {
-      value: 50,
+      value: 95,
       suffix: "%",
-      label: "SaaS costs cut",
-      context: "by replacing third-party APIs with services I built",
+      label: "faster content production",
+      context: "for an AI content SaaS I led, with SEO scores up from 45 to 85+",
     },
   ],
 };
@@ -251,45 +228,44 @@ export const impact = {
 export const services: Service[] = [
   {
     icon: "Bot",
-    title: "AI Agents & Automation",
+    title: "AI Agents & Voice AI",
     description:
-      "Multi-agent systems that research, write, code, QA, and deploy autonomously, built on agency-swarm and multi-model stacks.",
+      "Inbound and outbound voice agents, multi-agent orchestration, and tool-using assistants, with state machines that own the rules and humans who take over when it matters.",
   },
   {
     icon: "MessageSquareText",
-    title: "LLM & RAG Chatbots",
+    title: "LLM, RAG & Document AI",
     description:
-      "Production chatbots on OpenAI APIs with RAG over your data: WhatsApp, web, and internal tools that deploy in minutes, not months.",
-  },
-  {
-    icon: "Database",
-    title: "Data Pipelines & Scraping",
-    description:
-      "Scrapy and Playwright pipelines with proxy rotation and smart throttling that harvest millions of records reliably and cheaply.",
+      "Retrieval over your documents, structured extraction from PDFs and scans, and evidence-grounded evaluation, so every answer can be traced to its source.",
   },
   {
     icon: "Zap",
-    title: "High-Performance APIs",
+    title: "Applied ML",
     description:
-      "Async FastAPI services benchmarked at 175+ QPS with sub-second latency, tenant isolation, and usage analytics built in.",
+      "Forecasting, ranking, risk scoring and computer vision with calibrated outputs, honest baselines, and an abstain path when the model isn't sure.",
   },
   {
     icon: "Globe",
-    title: "Full-Stack Web Apps",
+    title: "AI Products, End to End",
     description:
-      "Next.js front-ends on Vercel backed by Python services, from MVP to SaaS platform, shipped end to end.",
+      "From architecture to a deployed, multi-tenant product: APIs, auth, billing, dashboards, and the AI features at the core.",
   },
   {
     icon: "Server",
-    title: "Cloud, DevOps & Reliability",
+    title: "AI Team Lead & Architecture",
     description:
-      "AWS, Azure, Docker, and CI/CD with monitoring and alerting that keeps services at 99.9% uptime.",
+      "I lead the team, own the architecture and code reviews, and run delivery from discovery to production. As a lead embedded in your team or as the team itself.",
+  },
+  {
+    icon: "Database",
+    title: "Data Infrastructure",
+    description:
+      "Large-scale data pipelines and master-worker crawling fleets that keep AI systems fed with fresh, clean data.",
   },
 ];
 
 // ──────────────────────────────────────────────────────── Capabilities ──
-// Home "What I Build" bento (P4). Real, from services/stats/projects above; the
-// full service detail lives on /services. `motif` selects the live visual.
+// Home "What I Build" bento. `key` selects the live visual motif.
 
 export type Capability = {
   key: "agents" | "pipelines" | "apis" | "chatbots";
@@ -301,417 +277,530 @@ export type Capability = {
 export const capabilities: Capability[] = [
   {
     key: "agents",
-    title: "AI Agents & Automation",
+    title: "AI Agents & Voice AI",
     blurb:
-      "Multi-agent swarms that research, write, code, QA, and deploy on their own, built on agency-swarm and multi-model stacks.",
+      "Voice agents that navigate phone trees, sit through hold queues, qualify leads and book appointments, then hand off to a human cleanly.",
   },
   {
     key: "pipelines",
-    title: "Data Pipelines at Scale",
+    title: "Document AI & Data Foundations",
     blurb:
-      "Scrapy and Playwright pipelines with proxy rotation that harvest millions of records, reliably and cheap.",
-    metric: { value: "70M+", label: "records / sweep" },
+      "Pipelines that read tax, legal and financial documents into clean, structured data that every downstream system can trust.",
+    metric: { value: "25", label: "document types" },
   },
   {
     key: "apis",
-    title: "High-Performance APIs",
+    title: "Applied ML",
     blurb:
-      "Async FastAPI services with tenant isolation, usage analytics, and sub-second latency under load.",
-    metric: { value: "175+", label: "QPS benchmarked" },
+      "Forecasting, ranking and risk scoring with calibrated outputs, plus vision models that know when to say \"I don't know\".",
+    metric: { value: "20–30×", label: "cheaper assessments" },
   },
   {
     key: "chatbots",
-    title: "LLM & RAG Chatbots",
+    title: "LLM & RAG Systems",
     blurb:
-      "Production chatbots with RAG over your data, deploying to WhatsApp, web, and internal tools in minutes.",
+      "Assistants and agents grounded in your documents, with citation checks so answers stay traceable to their sources.",
   },
 ];
 
 // ──────────────────────────────────────────────────────────────── Projects ──
-// First three are the homepage featured set (order matters: large card first).
+// Featured projects become the homepage set and the "deep" /work cards.
 
 export const projects: Project[] = [
   {
-    slug: "multi-agent-prompt-to-site-studio",
-    title: "Multi-Agent Prompt-to-Site Studio",
-    client: "VRSEN", // TODO(JAY): confirm public attribution is OK
-    industry: "AI / Web Automation",
-    year: "2025",
-    category: "AI & Agents",
+    slug: "travel-agency-ai-platform",
+    title: "Travel Agency AI Platform",
+    client: "A global travel agency",
+    industry: "Travel",
+    category: "AI Agents & Voice",
     featured: true,
     description:
-      "An agent swarm that turns a prompt into a deployed website in 4 to 5 minutes.",
-    tech: ["OpenAI APIs", "agency-swarm", "Next.js", "Firebase", "Vercel"],
-    result: "90% dev-time saved per site",
-    coverImage: "/images/projects/prompt-to-site.png", // TODO(JAY): real screenshot
+      "Live agent assist, AI call-quality scoring, an inbound voice agent and demand forecasting, built on one shared call-data backbone.",
+    tech: ["Python", "FastAPI", "Streaming STT", "OpenAI", "PostgreSQL", "Redis", "LightGBM"],
+    result: "100% of calls QA-scored, from ~2%",
+    coverImage: "/images/projects/travel-agency-ai-platform.png",
     caseStudy: {
-      role: "Architect & sole engineer",
-      timeline: "2025", // TODO(JAY): duration?
+      role: "AI Lead",
       problem: [
-        "Building small product sites by hand takes developer days per site, with most of the time spent on repetitive research, copywriting, and deployment steps rather than real engineering.",
-        "The goal: compress an entire site build, from research to live deployment, into minutes without sacrificing output quality.",
+        "Agents opened enquiry calls cold. Customer history sat in the CRM, but nobody read it mid-conversation, so every call restarted discovery from zero.",
+        "Call quality was effectively unmeasured: a supervisor sampled a handful of calls a week, under 2% coverage, with no consistency between reviewers and no trend data.",
+        "Senior agents spent 5–10 minutes per enquiry collecting party size, dates and budget, even on leads that were never serious, while inventory and package decisions were made on intuition months ahead of departure.",
       ],
       approach: [
-        "Designed a multi-agent system on the agency-swarm framework with separate agents for niche research, content generation, code, QA, and deployment, each with tightly engineered prompts and rules so agents stay on track.",
-        "Built a multi-model stack: o4-mini-high writes the code, GPT-4.1 handles agent-to-agent communication, and GPT-4.5 acts as the manager agent running the whole workflow.",
+        "Four phases, each producing the data the next one needs. Live agent assist ships first, and every field an agent corrects becomes free, supervised ground truth for the recommender and the forecasts.",
+        "Call scoring is built to survive a dispute: every rubric parameter must return a verbatim quote validated against the transcript, parameters are grouped into a few evaluation calls instead of one or twenty-one, and the prompt and model version are pinned on every score row.",
+        "The voice agent runs on an explicit slot-filling state machine. The state machine decides what must be asked and the LLM only decides how to ask it, with hard escalation to a human on pricing, repeated confusion or an explicit request.",
       ],
       built: [
-        "Next.js front-ends generated and deployed to Vercel, driven end to end by OpenAI APIs.",
-        "Firebase storage for product-site links, with the GeniusLink API optimizing multi-merchant routing.",
-        "Zero-downtime rollout pipeline with 99.9% deployment success.",
+        "Live agent assist: on connect, the agent's screen shows CRM history, suggested discovery questions and ranked package suggestions, while live transcription fills a structured requirements form the agent can correct inline.",
+        "Nightly call scoring against 21 rubric parameters, each returning a score, verbatim evidence and an explanation, behind a supervisor dashboard with per-agent and per-parameter trends.",
+        "An inbound voice agent that qualifies first contact, retrieves matching packages, captures preferences and writes a structured lead to the CRM. It never books anything.",
+        "Two-stage retrieve-and-rank package recommendations with a content-embedding path for first-time customers.",
+        "Quantile demand forecasts by destination and booking lead time, so inventory is committed at a chosen risk level instead of on intuition.",
       ],
       results: [
-        { value: 4.5, decimals: 1, suffix: " min", label: "Average time per site" },
-        { value: 90, suffix: "%", label: "Developer time saved" },
-        { value: 75, suffix: "%", label: "Project cost savings" },
-        { value: 99.9, suffix: "%", decimals: 1, label: "Deployment success" },
+        { value: 100, suffix: "%", label: "Call QA coverage (was ~2%)" },
+        { value: 21, label: "Rubric parameters, evidence-backed" },
+        { value: 2, suffix: "h", label: "Agent time saved per day" },
+        { value: 17, prefix: "≤$", label: "Daily compute for full QA" },
       ],
       narrative:
-        "What used to be a multi-day build is now a 5-minute pipeline: prompt in, researched, written, coded, QA'd, and deployed site out.",
+        "Quality assurance went from roughly 2% of calls to every call for about $13–17 a day in compute, out-of-hours enquiries stopped being lost, and around two agent-hours a day came off discovery. Because every call produces labelled data, the rankings and forecasts improve with the system's own usage.",
     },
   },
   {
-    slug: "social-media-scraper",
-    title: "Social Media Scraping Platform",
-    client: "BotPro Solutions",
-    industry: "Data Infrastructure",
+    slug: "accounting-legal-ai-suite",
+    title: "AI Suite for an Accounting & Legal SaaS",
+    client: "A European accounting & legal software company",
+    industry: "Tax, Legal & Compliance",
+    year: "2021–Now",
+    category: "LLM & Document AI",
+    featured: true,
+    description:
+      "Document AI, compliance screening, tax advisory and a self-improving support system across a family of accounting and legal products.",
+    tech: ["Python", "Google Document AI", "OpenAI", "RAG", "Multi-agent", "ML clustering"],
+    result: "25 document types read automatically",
+    coverImage: "/images/projects/accounting-legal-ai-suite.png",
+    caseStudy: {
+      role: "AI Lead",
+      problem: [
+        "Accountants and lawyers opened every tax and legal document and keyed the data in by hand, one document type at a time, and every team maintained its own conversion logic for each tax format.",
+        "Mandatory anti-money-laundering checks (adverse media, political exposure, sanctions, director bans) were researched by hand, one client and one portal login at a time.",
+        "Client letters explaining year-over-year tax changes were hand-written, tax-saving opportunities were spotted only for a selected few clients, and support answered the same questions over and over.",
+      ],
+      approach: [
+        "Built a shared data foundation first: one extraction pipeline to get data out of documents, and one canonical, versioned data model to keep it consistent everywhere it goes. Every other feature builds on it.",
+        "Paired open-world AI screening (probabilistic, with citation validation and a human confirming every flag) with closed-registry checks (definitive, automated at bulk), so the compliance picture is both complete and defensible.",
+        "Designed support as a loop instead of a set of tools: unanswered questions are clustered into missing-article themes, a multi-agent drafts replies and new articles, and every new article makes the assistant smarter.",
+      ],
+      built: [
+        "A document pipeline that classifies, OCRs and extracts structured fields from 25 tax and legal document types at ~100% accuracy, plus a canonical tax data model converting between 4 formats with direct PDF generation.",
+        "AI compliance screening: web-search-grounded LLM checks for adverse media and political exposure, fuzzy matching against parsed sanctions lists, LLM citation validation, and a Low/Medium/High risk score with source links.",
+        "Bulk director-ban screening of up to 500 clients from a single authenticated government-portal session.",
+        "A tax-saving suggestion engine for households and firms, and a two-year comparison tool that writes a plain-language, client-ready explanation of what changed.",
+        "An in-product support assistant across three products (5,000+ queries), a multi-agent ticket assistant that researches past tickets, knowledge base, tax codes and webinars in parallel, and ML clustering that ranks missing help articles.",
+        "Multi-agent natural-language customer search reaching structured filters, questionnaires and call transcripts; a real-time interruptible voice avatar; and frame-level video Q&A for product videos.",
+      ],
+      results: [
+        { value: 25, label: "Document types automated" },
+        { value: 500, suffix: "×", label: "Fewer portal logins for ban checks" },
+        { value: 5, suffix: "K+", label: "Support queries answered by AI" },
+        { value: 100, suffix: "%", label: "Clients covered by tax suggestions" },
+      ],
+      narrative:
+        "From a pile of messy documents to a client-ready tax explanation and a defensible compliance picture, automatically, with the accountant reviewing instead of typing, and a support system that teaches itself with every unanswered question.",
+    },
+  },
+  {
+    slug: "insurance-payer-call-agent",
+    title: "Insurance Payer Call Agent",
+    client: "A medical billing provider",
+    industry: "Healthcare Revenue Cycle",
+    category: "AI Agents & Voice",
+    featured: true,
+    description:
+      "An autonomous outbound voice agent that chases denied medical claims with insurers, and hands a human only the part that needs one.",
+    tech: ["Python", "Telephony", "Streaming STT", "OpenAI", "State machines", "PostgreSQL"],
+    result: "~$2 per call vs $11 of staff time",
+    coverImage: "/images/projects/insurance-payer-call-agent.png",
+    caseStudy: {
+      role: "AI Lead",
+      problem: [
+        "When an insurer denies a medical claim, the fix is a phone call: navigate a phone tree, key in identifiers, hold for 20–40 minutes, then spend about four minutes getting the denial reason and what to resubmit.",
+        "The most expensive resource was paying for the cheapest part of the task. Hold time was the biggest cost, at specialist rates, and throughput was capped at roughly 12–15 calls per specialist per day, so appeal windows expired and claims were written off.",
+      ],
+      approach: [
+        "Treated the queue position as the asset, not the call. When a representative refuses to talk to an automated system, the agent doesn't give up its place in the queue: it bridges a human into the call it already waited for.",
+        "Refusal detection runs on partial transcripts, and the specialist is dialled in parallel with the agent's holding response, so the handoff completes before the representative hangs up.",
+        "Phone-tree navigation is per-insurer configuration rather than a general model. An unrecognised menu escalates to a human instead of guessing a keypress, because a wrong guess fails silently forty minutes later.",
+      ],
+      built: [
+        "Phone-tree navigation by keypad tones or speech, reading claim identifiers from the claim record on demand.",
+        "Hold-state classification across four states that sound alike on an open line: office closed, queue hold, voicemail and a live human.",
+        "Objective-tracked conversations with representatives, covering denial reason, code, resubmission requirements and callback date across multiple claim lines in one call.",
+        "A warm handoff that dials the billing specialist, speaks a five-second brief and bridges them in, then stays on as a silent assistant answering claim lookups.",
+        "Structured write-back of outcome, codes, next steps and the full transcript to the billing system, with the claim queue prioritised by appeal deadline.",
+      ],
+      results: [
+        { value: 30, suffix: " min", label: "Specialist time saved per call" },
+        { value: 2, prefix: "~$", label: "Cost per call (vs $11 staff)" },
+        { value: 6, prefix: "5–", suffix: "×", label: "Cost reduction per call" },
+        { value: 3, prefix: "<", suffix: " days", label: "300-claim backlog (was 21)" },
+      ],
+      narrative:
+        "Roughly 30 minutes of specialist time comes off every payer call, and because calls run in parallel instead of one after another, a 300-claim backlog went from about 21 specialist-days to under 3.",
+    },
+  },
+  {
+    slug: "farm-credit-risk-engine",
+    title: "Farm Credit Risk Engine & Crop AI",
+    client: "An agri-fintech platform",
+    industry: "Agriculture & Lending",
+    category: "Applied ML",
+    description:
+      "Open satellite, soil and climate data turned into a 0–100 credit score for smallholder farms, with ML that maps, identifies and monitors each field.",
+    tech: ["Python", "Sentinel-2", "PyTorch", "LightGBM", "Geospatial", "FastAPI"],
+    result: "20–30× cheaper field assessments",
+    coverImage: "/images/projects/farm-credit-risk-engine.png",
+    caseStudy: {
+      role: "AI Lead",
+      problem: [
+        "A bank asked to lend against a two-hectare farm has almost nothing to underwrite: no credit record, often no formal land title, no financials and no repayment history. So it declines, demands collateral, or prices the loan out of reach.",
+        "The information that would help exists in open satellite, soil and climate data, but not in a form a credit officer can use, and not at the resolution of a single small field.",
+      ],
+      approach: [
+        "A credit decision is not an average. Soil and water conditions act as named gates that cap or disqualify a field explicitly, instead of being hidden inside a weighted sum, and missing critical inputs return \"insufficient data\" rather than a guess.",
+        "A wrong field boundary silently corrupts every downstream number, so the segmentation model proposes and the lender confirms, and low-confidence boundaries are drawn by hand.",
+        "The disease classifier is validated only on field-collected photos and has an abstain path to a human agronomist, because a confident wrong diagnosis means the wrong chemical gets sprayed.",
+      ],
+      built: [
+        "A gate-based scoring engine over soil, terrain and water, climate and yield-potential parameters, producing a 0–100 score with a full breakdown through a lender API.",
+        "Field boundary delineation by semantic segmentation on satellite composites, with confirm-or-redraw in the lender app.",
+        "Crop type classification from the satellite time series, in-season anomaly detection against expected growth curves, and quantile yield prediction with gradient boosting.",
+        "An on-device crop disease classifier, quantised for offline use, with out-of-distribution detection so irrelevant photos are rejected instead of misclassified.",
+      ],
+      results: [
+        { value: 30, prefix: "20–", suffix: "×", label: "Cheaper than a field visit" },
+        { value: 1, prefix: "<", suffix: " min", label: "Per scored field" },
+        { value: 18, prefix: "12–", suffix: "%", label: "Fields caught by risk gates" },
+        { value: 5, label: "ML models in the field layer" },
+      ],
+      narrative:
+        "A field assessment that cost $40–70 and half a day as an agronomist visit became a scored decision in under a minute for about $1.50–2.50, and 12–18% of fields were caught by a soil or water condition that a weighted score would have averaged away.",
+    },
+  },
+  {
+    slug: "voice-booking-feedback-saas",
+    title: "Voice Booking & Feedback SaaS",
+    client: "A multi-tenant SaaS for service businesses",
+    industry: "Restaurants, Clinics & Salons",
+    category: "AI Agents & Voice",
+    description:
+      "Voice agents that take bookings and orders against live availability, and collect post-visit feedback by voice in exchange for loyalty points.",
+    tech: ["Python", "FastAPI", "Twilio", "Streaming STT/TTS", "PostgreSQL", "Redis"],
+    result: "6–12 missed calls/day now answered",
+    coverImage: "/images/projects/voice-booking-feedback-saas.png",
+    caseStudy: {
+      role: "AI Lead",
+      problem: [
+        "Restaurants, clinics and salons miss calls exactly when they are busiest, and answer none out of hours. Every missed call is a lost booking or order.",
+        "Written feedback requests get single-digit response rates, dominated by the extremes. The ordinary customer who found the visit slightly disorganised never says anything, and that is the feedback that would change operations.",
+      ],
+      approach: [
+        "Availability is deterministic code over each business's resource model, never model judgement, and no menu item enters an order until it resolves to a real catalogue item with valid modifiers. The LLM proposes; the resolver decides.",
+        "Loyalty points attach only to a verified, completed visit, one award per visit, enforced by an idempotency key, which removes point farming by design rather than policing it.",
+        "Incentivised feedback is tagged and never blended with organic feedback, so the dashboard can't mistake bought volume for truth.",
+      ],
+      built: [
+        "A booking agent per tenant phone number that identifies the service, finds real availability, confirms and writes the appointment, with SMS confirmation.",
+        "Menu-constrained voice ordering for restaurants and privacy-first appointment handling for clinics, with redacted context and PII-scrubbed logs.",
+        "Feedback capture across three channels (post-visit callback, inbound number and QR-to-browser voice) sharing one pipeline for transcription, aspect extraction and sentiment.",
+        "A ledger-backed loyalty system and a tenant configuration layer for services, hours, resources, booking policies, languages and feedback questions.",
+      ],
+      results: [
+        { value: 12, prefix: "6–", label: "Missed calls answered per tenant/day" },
+        { value: 0.2, prefix: "~$", decimals: 2, label: "Cost per interaction" },
+        { value: 3, label: "Feedback channels, one pipeline" },
+      ],
+      narrative:
+        "Six to twelve missed booking calls per business per day are now answered, including every out-of-hours one, at about $0.20 per interaction, and feedback finally comes from the ordinary customer, not just the extremes.",
+    },
+  },
+  {
+    slug: "no-code-ai-agent-builder",
+    title: "No-Code AI Agent Builder",
+    client: "A European accounting & legal software company",
+    industry: "Legal & Accounting",
+    year: "2023–24",
+    category: "LLM & Document AI",
+    description:
+      "A platform where firms configure their own chat, document and assistant agents, with shared RAG over their documents, web search and code execution.",
+    tech: ["Python", "Flask", "LlamaIndex", "LangChain", "Azure OpenAI", "Gemini", "Pinecone", "GCP"],
+    result: "80% faster decision-making",
+    coverImage: "/images/projects/no-code-ai-agent-builder.png",
+    caseStudy: {
+      role: "AI Lead",
+      timeline: "14 months, team of 2",
+      problem: [
+        "Law and accounting firms were drowning in long, complex documents, struggling to find the right information quickly and to avoid mistakes, and wanted AI that wouldn't need rebuilding every time the models changed.",
+      ],
+      approach: [
+        "Three agent types built on one shared retrieval system: a chat agent for conversation, a document agent for answers grounded in uploaded files, and an assistant agent that can also search the web and run code.",
+        "Plain RAG wasn't accurate enough on long documents, so I added per-document summaries that route each question to the right document before retrieval.",
+        "Split the backend into Agent Manager and Agent Inference services on Cloud Run, with document processing in Cloud Functions, so each part scales on its own.",
+      ],
+      built: [
+        "A no-code configuration UI for each agent: model choice (OpenAI or Gemini), prompts, temperature, memory limits, relevance classifier, fallback messages and a live preview before going public.",
+        "Page-level chunking with linked neighbouring pages, document summaries and a selector that picks the right knowledge base for each question.",
+        "An assistant agent with Google, Bing and Tavily search plus an iterative code interpreter that rewrites and retries failing code.",
+        "A custom Firestore-backed chat memory store, replacing the costly Redis-only option the framework supported.",
+      ],
+      results: [
+        { value: 90, suffix: "%", label: "Increase in data accuracy" },
+        { value: 80, suffix: "%", label: "Faster decision-making" },
+        { value: 50, suffix: "%", label: "Less support workload" },
+        { value: 95, suffix: "%", label: "Client satisfaction" },
+      ],
+      narrative:
+        "Firms now build their own specialised agents in minutes instead of commissioning them, and a lawyer can get the key points of a 50-page contract in seconds.",
+    },
+  },
+  {
+    slug: "ai-seo-content-saas",
+    title: "AI SEO Content SaaS",
+    client: "A UK digital marketing agency",
+    industry: "Marketing Technology",
     year: "2024",
-    category: "Data Pipelines",
-    featured: true,
+    category: "LLM & Document AI",
     description:
-      "A master-slave scraping cluster tracking 1,500 accounts across 6 social networks.",
-    tech: ["Python", "AsyncIO", "REST APIs", "Rotating Proxies", "Slack/MS Teams"],
-    result: "20K new posts/day at 99% success",
-    coverImage: "/images/projects/social-scraper.png", // TODO(JAY): real screenshot
+      "A subscription SaaS that turns a keyword into a researched, SEO-scored article and publishes it on schedule.",
+    tech: ["Python", "OpenAI GPT-4o", "Node.js", "React", "MongoDB", "AWS ECS", "Stripe"],
+    result: "SEO score up from 45 to 85+",
+    coverImage: "/images/projects/ai-seo-content-saas.png",
     caseStudy: {
-      role: "Platform engineer",
-      timeline: "2024",
+      role: "Team Lead",
+      timeline: "34 weeks to beta, team of 8",
       problem: [
-        "Tracking 1,500 accounts across six social networks meant thousands of crawl, refresh, and download jobs a day, and the legacy architecture couldn't scale or recover from silent failures.",
+        "Writing SEO articles by hand was slow and needed specialist skills, and the agency's previous AI tool produced articles with weak keyword coverage, poor structure and low engagement.",
       ],
       approach: [
-        "Re-engineered the system to 100% async with a master-slave architecture: a Collector API streams crawl/refresh/download jobs and worker pods pull tasks on demand.",
-        "Added rotating proxies from multiple providers with adaptive retry and exponential back-offs.",
+        "Led an eight-person team (backend, frontend, Python, design and QA) from scoping to beta, working through shifting requirements with tight, proactive communication.",
+        "Article generation is a multi-step pipeline rather than one prompt: a web search for fresh facts, key-fact extraction, an outline, then writing, followed by SEO and plagiarism scoring.",
       ],
       built: [
-        "A master-slave micro-cluster (Collector, Crawler, Refresher, Downloader) that auto-scales on server Spot capacity.",
-        "20+ REST endpoints for on-demand downloads, crawls, refreshes, health, and analytics.",
-        "A realtime ops dashboard plotting per-platform KPIs with 24-hour and 30-day trendlines, plus a fleet-health panel tracking 40+ pods and flagging lagging workers.",
-        "Smart alerting: structured logs ping Slack and MS Teams on stalled queues or error spikes.",
+        "Keyword research on your own domain and competitors' domains, a priority queue of keywords, and per-article configuration for tone and length.",
+        "SEO and plagiarism score cards for every article, with brand-voice personalisation.",
+        "Publishing to WordPress sites and hosted subdomains, scheduled automatically with EventBridge, plus Google indexing integration.",
+        "Tiered subscriptions with a free plan, add-on credits, and upgrades and downgrades on Stripe, plus unified Google and email sign-in.",
       ],
       results: [
-        { value: 20, suffix: "K", label: "New posts ingested per day" },
-        { value: 99, suffix: "%", label: "Success rate, zero downtime" },
-        { value: 90, suffix: "%", label: "Fewer silent data-loss incidents" },
-        { value: 40, suffix: "+", label: "Worker pods fleet-tracked" },
+        { value: 95, suffix: "%", label: "Faster than manual writing" },
+        { value: 85, suffix: "+", label: "SEO score (up from 45)" },
+        { value: 100, prefix: "80–", suffix: "%", label: "Longer, richer articles" },
+        { value: 40, suffix: "%", label: "Faster content discovery" },
       ],
       narrative:
-        "The platform now ingests 20,000 posts a day with 99% success, and silent data loss dropped by 90% thanks to structured alerting.",
+        "Articles are produced 95% faster than by hand, with average SEO scores up from 45 to 85+ and content discovery 40% faster through indexing integration.",
     },
   },
   {
-    slug: "custom-google-search-kit",
-    title: "Custom Google Search Kit",
-    client: "BotPro Solutions",
-    industry: "API / SaaS Infrastructure",
-    year: "2025",
-    category: "APIs",
-    featured: true,
-    description:
-      "A SaaS-ready search API pushing 15M+ queries a day through a single 4-vCPU node.",
-    tech: ["FastAPI", "HTTPX", "Redis", "Gunicorn/Uvicorn"],
-    result: "15M+ queries/day on one node",
-    coverImage: "/images/projects/search-kit.png", // TODO(JAY): real screenshot
-    caseStudy: {
-      role: "API architect & engineer",
-      timeline: "2025",
-      problem: [
-        "The product needed Google-style search results as structured data, at SaaS scale, with per-tenant limits and predictable latency, without paying enterprise API prices.",
-      ],
-      approach: [
-        "Built async FastAPI + HTTPX workers behind Gunicorn/Uvicorn with Redis as the rate-limit store, and benchmarked under fault-injection tests before launch.",
-        "Designed pluggable back-ends (Bing, DuckDuckGo) that swap in with zero downtime.",
-      ],
-      built: [
-        "10+ structured fields per result (title, URL, snippet, and more).",
-        "Basic-Auth with per-API-key limits for SaaS-ready tenant isolation.",
-        "Keep-alive pools and tuned payloads pushing 15M+ queries/day through a single 4-vCPU, 8GB node at under 70% CPU.",
-        "Nightly usage analytics rolling up top keywords and per-key consumption to feed billing and capacity planning.",
-      ],
-      results: [
-        { value: 15, suffix: "M+", label: "Queries per day" },
-        { value: 175, suffix: "+", label: "QPS benchmarked" },
-        { value: 800, prefix: "<", suffix: "ms", label: "Latency per request at peak" },
-        { value: 95, suffix: "%+", label: "Success under fault injection" },
-      ],
-      narrative:
-        "End-to-end latency stays under 800ms per request during peak load, with 95%+ success under fault-injection tests, all on hardware that costs less than most teams' logging bill.",
-    },
-  },
-  {
-    slug: "zillow-data-harvester",
-    title: "Zillow Data Harvester",
-    client: "BotPro Solutions",
-    industry: "Real Estate Data",
-    year: "2023",
-    category: "Data Pipelines",
-    description:
-      "A full-market real estate sweep: 70M records and 1.4TB harvested in 3 months.",
-    tech: ["Python 3.11", "Scrapy", "MongoDB", "Proxy Rotation"],
-    result: "70M records at <$3 per million rows",
-    coverImage: "/images/projects/zillow-harvester.png", // TODO(JAY): real screenshot
-    caseStudy: {
-      role: "Pipeline engineer",
-      timeline: "3 months to full sweep, ongoing delta-crawls",
-      problem: [
-        "A full market sweep of Zillow meant tens of millions of property records behind aggressive anti-bot measures, and it had to stay fresh after the initial harvest.",
-      ],
-      approach: [
-        "Python 3.11 + Scrapy + MongoDB with proxy rotation, dynamic user agents, and smart throttling to sustain 100+ requests/sec.",
-        "A smart scheduler autoruns the required services to move to the next phase when a full iteration completes.",
-      ],
-      built: [
-        "150+ data points per property: price history, images, zestimates, dimensions.",
-        "Weekly delta-crawls keeping the dataset fresh, with dashboards exposing trends and crawler KPIs.",
-        "Lean infrastructure keeping cost under $3 per million rows.",
-      ],
-      results: [
-        { value: 70, suffix: "M", label: "Records harvested (1.4TB)" },
-        { value: 100, suffix: "+", label: "Requests per second" },
-        { value: 150, suffix: "+", label: "Data points per property" },
-        { value: 3, prefix: "<$", label: "Cost per million rows" },
-      ],
-      narrative:
-        "A full market sweep in three months, kept fresh by weekly delta-crawls, on infrastructure lean enough to cost under $3 per million rows.",
-    },
-  },
-  {
-    slug: "whatsapp-chatbot-creator",
-    title: "1-Click WhatsApp/Web Chatbot Creator",
-    client: "BotPro Solutions",
-    industry: "Conversational AI",
-    year: "2024", // TODO(JAY): confirm year
-    category: "AI & Agents",
-    description:
-      "Self-serve chatbot creation on the OpenAI Assistants API: ingest data, deploy in under 5 minutes.",
-    tech: ["OpenAI Assistants API", "Python", "WhatsApp API"],
-    result: "Live chatbot in <5 minutes",
-    coverImage: "/images/projects/chatbot-creator.png", // TODO(JAY): real screenshot
-    caseStudy: {
-      role: "Product engineer",
-      timeline: "2024", // TODO(JAY)
-      problem: [
-        "Every client chatbot was a bespoke build: scraping training data, configuring the assistant, and wiring up WhatsApp or web chat by hand.",
-      ],
-      approach: [
-        "Productized the whole flow into a 1-click creator on the OpenAI Assistants API that scrapes or ingests training data automatically.",
-      ],
-      built: [
-        "Automated ingestion: point it at a site or upload documents, and the bot trains itself.",
-        "One-click deployment to WhatsApp and web chat in under 5 minutes.",
-      ],
-      results: [
-        { value: 5, prefix: "<", suffix: " min", label: "Data to deployed bot" },
-        { value: 1, label: "Click to launch" },
-      ],
-      narrative:
-        "What was a bespoke engineering engagement became a product: training data in, live WhatsApp or web chatbot out, in under five minutes.",
-    },
-  },
-  {
-    slug: "cinqcare-healthcare-automation",
-    title: "Patient-Specific Healthcare Automation",
-    client: "CinqCare (via VRSEN)", // TODO(JAY): confirm attribution is OK
+    slug: "cinqcare-patient-script-agent",
+    title: "Patient Outreach Script Agent",
+    client: "CinqCare",
     industry: "Healthcare",
     year: "2024",
-    category: "AI & Agents",
+    category: "AI Agents & Voice",
     description:
-      "AI-generated call scripts and QnA bots that improved reservations and patient support.",
-    tech: ["Python", "OpenAI APIs", "Azure"],
-    result: "Faster reservations, better patient support",
-    coverImage: "/images/projects/cinqcare.png", // TODO(JAY): real screenshot
+      "An agent that writes a personalised, culturally aware outreach script for every patient call, straight from the patient's data.",
+    tech: ["Python", "FastAPI", "Azure OpenAI", "agency-swarm", "Pinecone", "Cosmos DB", "Tableau"],
+    result: "Manual script prep cut to zero",
+    coverImage: "/images/projects/cinqcare-patient-script-agent.png",
     caseStudy: {
-      role: "AI engineer",
-      timeline: "2024", // TODO(JAY)
+      role: "AI Lead",
       problem: [
-        "Patient reservation and support flows relied on generic scripts that didn't account for individual patient context, slowing the process and degrading the support experience.",
+        "CinqCare delivers personalised in-home care to Black and Brown communities. Staff prepared every outreach call script by hand, which was slow and risked missing or misstating important patient details.",
       ],
       approach: [
-        "Developed patient-specific automation generating tailored call scripts, and set up QnA bots grounded in the patient's own context.",
+        "An agentic design instead of plain RAG: a central agency routes the request to a script-developer agent that decides when to call specialised tools, so new capabilities can be added without touching the rest.",
+        "Turned coded patient data (1–7 scales, low/medium/high levels) into readable context before it reaches the model, so scripts reflect each patient's health literacy and circumstances.",
       ],
       built: [
-        "Call-script generation tuned per patient.",
-        "QnA bots supporting the reservation process and patient questions.",
+        "Script generation from a phone number: the patient's data loads into a dedicated thread and the agent writes a tailored script, streamed to the screen in real time.",
+        "A culturally relevant content tool that retrieves Black history context from a vector store when appropriate.",
+        "Saved scripts, thumbs-up and thumbs-down feedback, and call outcome tracking (reached, enrolled, deferred or declined), plus Tableau patient insights alongside the conversation.",
+        "Microsoft sign-in, deployed on Azure.",
       ],
       results: [],
       narrative:
-        "Reservations got faster and patient support got more personal, with scripts and answers generated for the individual patient instead of the average one.",
-      // NOTE: no quantified metrics in resume for this project — section renders narrative only.
-    },
-  },
-
-  // ─────────────── PLACEHOLDER PROJECTS (TODO(JAY): replace with real work) ──
-  // Added so /work reads full. Plausible and on-domain, but NOT real engagements;
-  // numbers are illustrative. Swap or delete before launch.
-  {
-    slug: "realtime-trading-signals-api",
-    title: "Realtime Trading Signals API",
-    client: "Confidential", // PLACEHOLDER
-    industry: "Fintech Infrastructure",
-    year: "2025",
-    category: "APIs",
-    description:
-      "A low-latency signals API streaming indicators to trading clients over websockets.",
-    tech: ["FastAPI", "WebSockets", "Redis", "TimescaleDB"],
-    result: "sub-50ms fan-out to 2K+ clients", // PLACEHOLDER metric
-    coverImage: "/images/projects/realtime-signals.png",
-    caseStudy: {
-      role: "API architect & engineer",
-      timeline: "2025",
-      problem: [
-        "Trading clients needed market indicators pushed in near-real time, with predictable latency under bursty load, without hammering upstream data providers.",
-      ],
-      approach: [
-        "Built an async FastAPI gateway with a Redis pub/sub fan-out layer and a TimescaleDB hot store, decoupling ingestion from delivery so spikes never stall consumers.",
-      ],
-      built: [
-        "WebSocket fan-out delivering indicator updates to thousands of concurrent clients.",
-        "A backpressure-aware ingestion worker with replay from the hot store on reconnect.",
-      ],
-      results: [
-        { value: 50, prefix: "<", suffix: "ms", label: "Fan-out latency at peak" }, // PLACEHOLDER
-        { value: 2, suffix: "K+", label: "Concurrent clients" }, // PLACEHOLDER
-      ],
-      narrative:
-        "Indicators reach every connected client in well under 50ms, even during market-open bursts, on a stack that scales horizontally.",
+        "Manual script preparation went to zero, and every call opens with a script that fits the individual patient rather than the average one.",
     },
   },
   {
-    slug: "autonomous-research-agent",
-    title: "Autonomous Research Agent",
-    client: "Confidential", // PLACEHOLDER
-    industry: "AI / Knowledge Work",
-    year: "2025",
-    category: "AI & Agents",
+    slug: "childrens-rights-legal-assistant",
+    title: "Children's Rights Legal Assistant",
+    client: "An international children's-rights NGO",
+    industry: "Legal Aid & NGO",
+    category: "LLM & Document AI",
     description:
-      "A planner-executor agent that researches a topic and returns a sourced, structured brief.",
-    tech: ["LangGraph", "OpenAI APIs", "Playwright", "pgvector"],
-    result: "hours of desk research in minutes", // PLACEHOLDER
-    coverImage: "/images/projects/research-agent.png",
+      "A multilingual assistant that explains children's legal rights in child-friendly language, grounded in the law of three countries.",
+    tech: ["Python", "Flask", "LlamaIndex", "Azure OpenAI", "Pinecone", "GCP Cloud Run"],
+    result: "4 languages, 3 legal systems",
+    coverImage: "/images/projects/childrens-rights-legal-assistant.png",
     caseStudy: {
-      role: "Architect & sole engineer",
-      timeline: "2025",
+      role: "AI Lead",
       problem: [
-        "Analysts spent hours gathering, reading, and synthesizing sources into a brief, repeating the same search-read-summarize loop by hand.",
+        "Children in Romania, Bulgaria and Greece, especially in rural areas, had no accessible way to understand their legal rights. The information existed, but in dense legal documents in different languages and legal systems.",
       ],
       approach: [
-        "Designed a LangGraph planner-executor loop: a planner decomposes the question, executor agents browse and extract with Playwright, and a synthesizer grounds the answer in retrieved sources via pgvector.",
+        "One retrieval tool per country, each with summaries of its own legal documents, and an agent that first picks the right country's tool, then the right document, so laws from different systems never get mixed up.",
+        "A validation step checks that each question is in scope before retrieval, and every answer cites its source document.",
       ],
       built: [
-        "A tool-using agent graph with retries, source de-duplication, and citation tracking.",
-        "Structured-output briefs with inline citations and a confidence pass.",
+        "Answers in Romanian, Bulgarian, Greek and English, rewritten from legal language into words a child can understand.",
+        "Page-level vector indexing with linked neighbouring pages and per-document summaries for accurate document selection.",
+        "A guided conversation flow (country, language, question) with source references and contact information in every answer.",
       ],
       results: [
-        { value: 12, suffix: "x", label: "Faster than manual research" }, // PLACEHOLDER
-        { value: 95, suffix: "%", label: "Claims traced to a source" }, // PLACEHOLDER
+        { value: 4, label: "Languages supported" },
+        { value: 3, label: "National legal systems" },
       ],
       narrative:
-        "What was an afternoon of tab-juggling is now a few-minute run that returns a structured, fully-sourced brief.",
+        "Children can now ask about their rights in their own language and get an answer they can understand, with the source behind it. It supports the people who help them; it never replaces them.",
     },
   },
   {
-    slug: "product-catalog-etl",
-    title: "Product Catalog ETL & Sync",
-    client: "Confidential", // PLACEHOLDER
-    industry: "E-Commerce Data",
-    year: "2023",
-    category: "Data Pipelines",
+    slug: "presales-intelligence-engine",
+    title: "Pre-Sales Intelligence Engine",
+    client: "A B2B sales organisation",
+    industry: "Sales",
+    category: "Applied ML",
     description:
-      "A nightly pipeline normalizing and syncing millions of SKUs across multiple storefronts.",
-    tech: ["Python", "Airflow", "PostgreSQL", "dbt"],
-    result: "5M+ SKUs synced nightly", // PLACEHOLDER
-    coverImage: "/images/projects/catalog-etl.png",
+      "Call intelligence and lead scoring that rank inbound leads and flag at-risk deals, with the evidence behind every score.",
+    tech: ["Python", "FastAPI", "LightGBM", "OpenAI", "PostgreSQL", "Celery"],
+    result: "Calibrated lead and deal-risk scores",
+    coverImage: "/images/projects/presales-intelligence-engine.png",
     caseStudy: {
-      role: "Pipeline engineer",
-      timeline: "2023",
+      role: "AI Lead",
       problem: [
-        "Product data arrived in mismatched schemas from several suppliers, and stale or duplicate SKUs were leaking into the storefronts.",
+        "Sales worked leads in arrival order, so high-intent leads waited while reps spent time on leads that were never going to convert.",
+        "Pipeline reviews ran on reps' own reports, and managers discovered a deal was never properly qualified in the week it slipped.",
       ],
       approach: [
-        "Built an Airflow-orchestrated ETL with dbt models for normalization and deduplication, plus idempotent upserts so a re-run never double-writes.",
+        "Separation of concerns: the LLM does extraction only, turning conversations into features, and gradient-boosted models trained on real won and lost outcomes do the scoring, so risk is calibrated against reality.",
+        "Every feature is computed as of the moment of scoring, with time-based validation, to stop the model learning from activity that only exists because a deal was already progressing.",
       ],
       built: [
-        "Schema-mapping adapters per supplier feed, with validation gates that quarantine bad rows.",
-        "Incremental dbt models and a freshness dashboard flagging stale feeds.",
+        "Per-call signal extraction (pain points, decision process, competitors, objections, commitments) aggregated across every call in an opportunity.",
+        "A deal-risk model over the extracted signals and stage history, with dashboards and alerts.",
+        "A calibrated lead-scoring model with SHAP explanations, so reps can see why a lead ranks where it does, plus score tiers, routing rules and CRM write-back.",
+        "Drift monitoring and scheduled retraining.",
+      ],
+      results: [],
+      narrative:
+        "Leads are worked by likelihood to convert instead of arrival order, and deal risk shows up while there is still time to act, backed by the evidence from the calls themselves.",
+    },
+  },
+  {
+    slug: "hr-it-operations-agent",
+    title: "HR & IT Operations Agent",
+    client: "An internal operations team",
+    industry: "Internal Operations",
+    category: "AI Agents & Voice",
+    description:
+      "A Slack-native agent that answers policy questions from official documents and handles routine HR and IT requests, scoped to each requester's permissions.",
+    tech: ["Python", "FastAPI", "pgvector", "OpenAI", "Slack API", "Redis"],
+    result: "Permission-scoped answers with citations",
+    coverImage: "/images/projects/hr-it-operations-agent.png",
+    caseStudy: {
+      role: "AI Lead",
+      problem: [
+        "HR and IT teams answered the same questions and requests through direct messages, with no queue, no audit trail and no consistency.",
+      ],
+      approach: [
+        "The security model is the architecture: retrieval is filtered by the requester's role, location and the policy's effective date before searching, never after, so nobody sees a policy or balance that isn't theirs.",
+        "Every answer cites the specific policy document version it came from, so an outdated PDF is traceable instead of authoritative.",
+      ],
+      built: [
+        "Intent routing between policy questions (RAG over HR documents) and actions (leave balance, access requests, provisioning tickets) through tool calls.",
+        "Approval routing for actions that need sign-off, with confirmations and an immutable audit log.",
+        "Single sign-on identity resolution and clarifying questions when a request is ambiguous.",
+      ],
+      results: [],
+      narrative:
+        "Routine HR and IT requests get consistent, cited answers in Slack, actions follow the right approvals, and every step is on the audit log.",
+    },
+  },
+  {
+    slug: "kinetiq-social-video-crawler",
+    title: "Social Video Data Platform",
+    client: "Kinetiq",
+    industry: "Media Analytics",
+    year: "2024–Now",
+    category: "Data Infrastructure",
+    description:
+      "A master-worker crawling fleet collecting new video posts and engagement from Facebook, Instagram, X and TikTok, in production for 5+ years.",
+    tech: ["Python", "MongoDB", "AWS S3", "PM2", "Rotating proxies", "Slack/Teams alerts"],
+    result: "100K+ posts refreshed per day",
+    coverImage: "/images/projects/kinetiq-social-video-crawler.png",
+    caseStudy: {
+      role: "Team Lead",
+      problem: [
+        "Kinetiq measures how much exposure players and advertisements get across social video. That needs continuous, unattended collection from platforms that change their endpoints often and rate-limit hard, while keeping proxy and bandwidth costs down as volume grows.",
+      ],
+      approach: [
+        "A master-worker design: a central collector hands each monitored account to exactly one stateless worker at a time, so capacity scales by adding workers or servers, and a crashed worker never stops the others.",
+        "Chose each platform's transport on measured cost, logging bandwidth for every call, and made every write idempotent so retries and overlapping runs never duplicate data.",
+      ],
+      built: [
+        "Crawlers for four platforms with retry budgets, increasing cool-downs and fallbacks between data sources.",
+        "Resumable backfills that save as they go, with reconciliation reports that separate \"target reached\" from \"the platform has nothing older\".",
+        "Rules that protect fresh metrics from stale overwrites and detect pinned posts in undated listings without costly lookups.",
+        "TikTok video archiving to S3, manual pause per account, credential-redacted logs, and Slack and Teams alerts throttled across all servers.",
       ],
       results: [
-        { value: 5, suffix: "M+", label: "SKUs synced nightly" }, // PLACEHOLDER
-        { value: 99, suffix: "%", label: "Feed freshness SLA met" }, // PLACEHOLDER
+        { value: 20, suffix: "K+", label: "New posts crawled per day" },
+        { value: 100, suffix: "K+", label: "Posts refreshed per day" },
+        { value: 4, label: "Platforms covered" },
+        { value: 5, suffix: "+ yrs", label: "In production" },
       ],
       narrative:
-        "Storefronts now wake up to clean, deduplicated, current catalog data, with bad feeds quarantined before they ever ship.",
+        "The same master-worker design has run in production for more than five years through constant platform API changes, crawling 20,000+ new posts and refreshing 100,000+ every day.",
+    },
+  },
+  {
+    slug: "markerr-real-estate-data",
+    title: "US Real Estate Data Pipeline",
+    client: "Markerr",
+    industry: "Real Estate Analytics",
+    category: "Data Infrastructure",
+    description:
+      "A full-market property data pipeline feeding Markerr's investment analytics, with weekly refreshes and lean infrastructure.",
+    tech: ["Python", "Scrapy", "MongoDB", "Flask", "APScheduler", "AWS S3"],
+    result: "100M+ home records, ~4 TB managed",
+    coverImage: "/images/projects/markerr-real-estate-data.png",
+    caseStudy: {
+      role: "Team Lead",
+      problem: [
+        "Markerr, a real estate analytics platform, needed complete and fresh US property data (prices, valuation estimates, tax values, building and floor-plan details) at a scale of tens of millions of homes, without duplicates bloating storage.",
+      ],
+      approach: [
+        "Geospatial coverage by recursive splitting: query each state's boundary and split any area that hits the result cap into four, until every query returns everything.",
+        "A master-worker crawl that runs many workers for the first full sweep, then scales down to two workers that complete a full refresh cycle every week.",
+      ],
+      built: [
+        "Home, building and floor-plan data for listings for sale, for rent and recently sold.",
+        "Change detection on status, price, valuation estimate and tax value, so only changed properties are re-collected.",
+        "Deduplication and essential-field storage, incremental backups, scheduled automation and delivery to S3.",
+      ],
+      results: [
+        { value: 100, suffix: "M+", label: "Home records collected" },
+        { value: 4, prefix: "~", suffix: " TB", label: "Data managed" },
+        { value: 71, suffix: "%", label: "Lower storage cost" },
+        { value: 40, suffix: "%", label: "Lower proxy cost" },
+      ],
+      narrative:
+        "A complete market refreshed every week by just two workers, with storage costs down 71% and proxy costs down 40%, so Markerr's clients make investment decisions on current data.",
     },
   },
 ];
 
-// ──────────────────────────────────────────────────────────── Testimonials ──
-// ⚠️ ALL PLACEHOLDERS (brief allows Upwork-style placeholders until real
-// quotes arrive). TODO(JAY): replace every entry before launch.
-
-export const testimonials: Testimonial[] = [
+/** Smaller builds shown as a compact list under /work (no case study). */
+export const alsoBuilt = [
   {
-    name: "Client A (placeholder)",
-    company: "SaaS startup",
-    platform: "via Upwork",
-    quote:
-      "Jay rebuilt our data pipeline and the nightly job that took all night now finishes before the team's first coffee. Communication was direct and constant.",
-    rating: 5,
-    isPlaceholder: true,
+    title: "Multi-agent prompt-to-website studio",
+    description: "An agent team that researches, writes, codes, tests and deploys a product site from one prompt in 4–5 minutes.",
   },
   {
-    name: "Client B (placeholder)",
-    company: "E-commerce company",
-    platform: "via LinkedIn",
-    quote:
-      "He shipped our chatbot in days, not months, and it just works. No middlemen, no surprises, exactly what was promised.",
-    rating: 5,
-    isPlaceholder: true,
+    title: "1-click WhatsApp & web chatbot creator",
+    description: "Self-serve chatbots that train on a site or documents and go live on WhatsApp or the web in under 5 minutes.",
   },
   {
-    name: "Client C (placeholder)",
-    company: "Agency partner",
-    platform: "Direct referral",
-    quote:
-      "The API he built handles our entire search volume on one small server. We budgeted for ten times the infrastructure.",
-    rating: 5,
-    isPlaceholder: true,
+    title: "Agricultural field-data platform",
+    description: "Main engineer on the response-management service of a multi-tenant agri platform: 65 production releases with a team of about 28.",
   },
   {
-    name: "Client D (placeholder)",
-    company: "AI product team",
-    platform: "via Upwork",
-    quote:
-      "Our multi-agent workflow went from a fragile prototype to something we actually trust in production. Jay thinks in systems, not scripts.",
-    rating: 5,
-    isPlaceholder: true,
-  },
-  {
-    name: "Client E (placeholder)",
-    company: "Data analytics firm",
-    platform: "via LinkedIn",
-    quote:
-      "He scraped millions of records reliably where two other contractors had failed, and documented the whole pipeline so my team could own it.",
-    rating: 5,
-    isPlaceholder: true,
-  },
-  {
-    name: "Client F (placeholder)",
-    company: "Early-stage founder",
-    platform: "Direct referral",
-    quote:
-      "From idea to a deployed full-stack app in a couple of weeks, with none of the agency overhead. I talked to the person actually building it.",
-    rating: 5,
-    isPlaceholder: true,
+    title: "High-throughput search API",
+    description: "Async FastAPI service handling 15M+ queries a day on a single 4-vCPU node.",
   },
 ];
 
@@ -722,25 +811,25 @@ export const process: ProcessStep[] = [
     step: "01",
     title: "Discovery",
     description:
-      "We get on a call and I learn what you're building and why. You get a clear scope, timeline, and price, no vague estimates.",
+      "We talk through what you're building and why. You get a clear scope, an architecture sketch and a plan, not a vague estimate.",
   },
   {
     step: "02",
     title: "Design",
     description:
-      "I map the architecture before writing code: data flows, APIs, models, and failure modes. You see the plan and approve it.",
+      "I map the system before anyone writes code: data, models, evaluation, failure modes, and where a human stays in the loop. You approve it.",
   },
   {
     step: "03",
     title: "Build",
     description:
-      "Short cycles with working software at every step. You watch the product come alive instead of waiting for a big reveal.",
+      "Short cycles with working software at every step, measured against the metrics we agreed, so you see the product come alive.",
   },
   {
     step: "04",
     title: "Launch",
     description:
-      "Deployed, monitored, and documented. I stay on after launch to make sure it runs as well in production as it did in the demo.",
+      "Deployed, monitored and documented. I stay on after launch to make sure it performs in production as well as it did in the demo.",
   },
 ];
 
@@ -748,43 +837,39 @@ export const process: ProcessStep[] = [
 
 export const techStack: Record<string, TechItem[]> = {
   "AI & LLM": [
-    { name: "OpenAI APIs" },
+    { name: "OpenAI & Azure OpenAI" },
+    { name: "Gemini" },
     { name: "LangChain" },
-    { name: "LangGraph" },
     { name: "LlamaIndex" },
     { name: "agency-swarm" },
-    { name: "Hugging Face" }, // not in devicon; text fallback
+    { name: "Pinecone / pgvector" },
+    { name: "Google Document AI" },
+  ],
+  "Applied ML": [
     { name: "PyTorch", icon: "pytorch" },
+    { name: "LightGBM / XGBoost" },
+    { name: "Pandas", icon: "pandas" },
+    { name: "OpenCV", icon: "opencv" },
+    { name: "Streaming STT / TTS" },
   ],
   Backend: [
     { name: "Python", icon: "python" },
     { name: "FastAPI", icon: "fastapi" },
     { name: "Flask", icon: "flask", iconInvertDark: true },
-    { name: "Pydantic" },
+    { name: "Node.js", icon: "nodejs" },
     { name: "Redis", icon: "redis" },
-    { name: "APScheduler" },
-  ],
-  "Scraping & Data": [
-    { name: "Scrapy" },
-    { name: "Playwright", icon: "playwright" },
-    { name: "Selenium", icon: "selenium" },
-    { name: "BeautifulSoup4" },
-    { name: "Pandas", icon: "pandas" },
-    { name: "PySpark", icon: "apachespark" },
-    { name: "OpenCV", icon: "opencv" },
+    { name: "Celery" },
   ],
   Databases: [
-    { name: "MongoDB", icon: "mongodb" },
     { name: "PostgreSQL", icon: "postgresql" },
-    { name: "DynamoDB", icon: "dynamodb" },
-    { name: "Supabase", icon: "supabase" },
-    { name: "FAISS / Pinecone / Qdrant / Chroma" },
+    { name: "MongoDB", icon: "mongodb" },
+    { name: "Firestore", icon: "firebase" },
+    { name: "Cosmos DB" },
   ],
-  Frontend: [
-    { name: "Next.js", icon: "nextjs" },
-    { name: "React", icon: "react" },
-    { name: "TypeScript", icon: "typescript" },
-    { name: "Tailwind CSS", icon: "tailwindcss" },
+  "Data Infrastructure": [
+    { name: "Scrapy" },
+    { name: "Playwright", icon: "playwright" },
+    { name: "APScheduler" },
   ],
   "Cloud & DevOps": [
     {
@@ -794,136 +879,118 @@ export const techStack: Record<string, TechItem[]> = {
       iconInvertDark: true,
     },
     { name: "Azure", icon: "azure" },
+    { name: "Google Cloud", icon: "googlecloud" },
     { name: "Docker", icon: "docker" },
     { name: "GitHub CI/CD", icon: "github", iconInvertDark: true },
-    { name: "DigitalOcean", icon: "digitalocean" },
-    { name: "Railway" },
-    { name: "pm2" },
   ],
 };
 
 // ──────────────────────────────────────────────────────────── About: story ──
-// TODO(JAY): resumes conflict on dates — adjust this timeline after you confirm.
 
 export const timeline: TimelineEntry[] = [
-  {
-    // TODO(JAY): placeholder origin point — adjust the year/story or delete.
-    period: "2018",
-    title: "First lines of Python",
-    description:
-      "Fell for automation early: small scripts that did my busywork for me. The high-loss start of the curve.",
-    connections: ["Python", "Automation"],
-  },
   {
     period: "2019-2023",
     title: "B.Tech in AI, Marwadi University",
     description:
-      "Bachelor of Technology specialized in Artificial Intelligence. CGPA 8.02.",
+      "Bachelor of Technology specialised in Artificial Intelligence. CGPA 8.02.",
     connections: ["Machine Learning", "Python"],
   },
   {
-    period: "2021-2024", // TODO(JAY): Resume_2 says 2023-present instead
-    title: "Python Developer, BotPro Solutions",
+    period: "2021",
+    title: "Started shipping production systems",
     description:
-      "Led a 4-person platform squad. Cut a 17-hour legacy job to 80 minutes, halved SaaS costs, and shipped the 1-click chatbot creator.",
-    connections: ["Python", "Automation", "Platforms"],
+      "Joined BotPro Solutions. Started with Python systems at market scale: data pipelines, crawling fleets and high-throughput APIs.",
+    connections: ["Python", "Data", "Platforms"],
   },
   {
-    // TODO(JAY): placeholder milestone — confirm or replace.
     period: "2023",
-    title: "First AI agents in production",
+    title: "First LLM products in production",
     description:
-      "Past one-off scripts into systems: autonomous agents that scrape, reason, and write, running live.",
-    connections: ["AI Agents", "Automation"],
+      "Built a no-code AI agent platform with shared RAG, web search and code execution for legal and accounting firms.",
+    connections: ["LLM & RAG", "Platforms"],
   },
   {
     period: "2024",
-    title: "Mr Perfectionist Award",
+    title: "Team Lead & Mr Perfectionist Award",
     description:
-      "Youngest winner of the 2024 award for quality and on-time delivery.",
-    connections: ["Platforms", "Delivery"],
-  },
-  {
-    period: "2024-2025",
-    title: "Python & AI/ML Engineer, VRSEN",
-    description:
-      "Built AI agents for research, content, code, and deployment. Shipped the Prompt-to-Site Studio and healthcare automation for CinqCare.",
-    connections: ["AI Agents", "Machine Learning", "Full-Stack"],
+      "Led an eight-person team to beta on an AI content SaaS. Youngest winner of the 2024 award for quality and on-time delivery.",
+    connections: ["Leadership", "LLM & RAG", "Delivery"],
   },
   {
     period: "2025-Now",
-    title: "Independent. Building for clients worldwide.", // TODO(JAY): confirm current status
+    title: "AI Lead",
     description:
-      "Taking on AI, data, and full-stack projects directly: no middlemen, no handoffs.",
-    connections: ["AI Agents", "Full-Stack", "Data"],
+      "Leading AI delivery end to end: voice agents, document AI, compliance screening and applied ML for clients in travel, healthcare, finance and agriculture.",
+    connections: ["Leadership", "Machine Learning", "Delivery"],
   },
 ];
 
 export const howIWork = [
   {
     icon: "MessagesSquare",
-    title: "Direct Communication",
+    title: "Senior-Led Delivery",
     description:
-      "No PMs or middlemen. You talk to the person writing your code.",
+      "You work with the person who owns the architecture and leads the team, from the first call to production.",
   },
   {
     icon: "ShieldCheck",
     title: "Full Accountability",
     description:
-      "I own every project start to finish. Your success is my success.",
+      "I own outcomes, not tickets. Every system ships with metrics, evaluation and monitoring.",
   },
   {
     icon: "Rocket",
     title: "Shipped, Not Promised",
     description:
-      "I measure success in deployed products, not deliverables.",
+      "I measure success in deployed products and real numbers, not demos.",
   },
 ];
 
-// ──────────────────────────────────────────────────── Services page: pricing ──
+// ──────────────────────────────────────────── Services page: ways to work ──
+// No price list: every engagement is scoped on a call. `price` is the
+// commercial model, not an amount.
 
 export const pricing = [
   {
-    name: "Starter",
-    price: "From $1,500",
-    bestFor: "MVPs, landing pages, quick builds",
+    name: "AI Build",
+    price: "Fixed scope",
+    bestFor: "A defined AI product, agent or pipeline, delivered end to end",
     features: [
-      "Up to 5 pages or one focused service",
-      "Responsive design",
-      "Basic animations",
-      "Deployed + handoff",
-      "1 round of revisions",
+      "Discovery call and written scope",
+      "Architecture and evaluation plan",
+      "Weekly working demos",
+      "Production deployment and handover",
+      "Post-launch support window",
     ],
-    cta: { label: "Get Started", href: "/contact?plan=starter" },
+    cta: { label: "Discuss a Build", href: "/contact?plan=build" },
     highlighted: false,
   },
   {
-    name: "Growth",
-    price: "From $5,000",
-    bestFor: "SaaS MVPs, AI features, client portals",
+    name: "AI Lead",
+    price: "Monthly",
+    bestFor: "Ongoing AI leadership for your product and team",
     features: [
-      "Everything in Starter",
-      "Custom features",
-      "Auth + database",
-      "API & LLM integrations",
-      "3 rounds of revisions",
-      "30-day post-launch support",
+      "Own your AI architecture and roadmap",
+      "Lead and mentor your engineers",
+      "Code and design reviews",
+      "Hands-on delivery of critical pieces",
+      "Evaluation, monitoring and cost control",
     ],
-    cta: { label: "Let's Talk", href: "/contact?plan=growth" },
+    cta: { label: "Let's Talk", href: "/contact?plan=lead" },
     highlighted: true,
-    badge: "Most Popular",
+    badge: "Most Requested",
   },
   {
-    name: "Custom",
-    price: "Let's Scope It",
-    bestFor: "Complex SaaS, agent systems, long-term partnerships",
+    name: "Advisory",
+    price: "Per session",
+    bestFor: "A second opinion before you build or scale",
     features: [
-      "Large-scale products",
-      "Multi-agent automation",
-      "Data platforms & pipelines",
-      "Ongoing development partnership",
+      "AI feasibility and approach review",
+      "Architecture and cost review",
+      "Model and vendor selection",
+      "Written recommendations",
     ],
-    cta: { label: "Start a Conversation", href: "/contact?plan=custom" },
+    cta: { label: "Book a Session", href: "/contact?plan=advisory" },
     highlighted: false,
   },
 ];
@@ -933,27 +1000,25 @@ export const pricing = [
 export const contact = {
   responseTime: "I reply within 24 hours",
   location: "Based in India · Available worldwide",
-  upworkBadge: "Top Rated on Upwork", // TODO(JAY): not in resume — confirm before showing
   availability: "Currently accepting new projects", // shown with pulsing dot
-  // Genuine ordered flow (numbers are earned here, not scaffolding).
   whatNext: [
-    { title: "You send the brief", desc: "What you're building, the problem it solves, and any timeline." },
-    { title: "I reply within 24 hours", desc: "Usually same day, with first questions or a quick call to align." },
-    { title: "We scope it and I ship", desc: "Clear plan, clear price, then I start building, not a month of meetings." },
+    { title: "You send the brief", desc: "What you're building, the problem it solves, and any timeline. A WhatsApp message works too." },
+    { title: "I reply within 24 hours", desc: "Usually the same day, with first questions or a quick call to align." },
+    { title: "We scope it and I ship", desc: "A clear plan and a clear quote, then the build starts. No month of meetings." },
   ],
   budgetOptions: [
-    "Under $1k",
-    "$1k-$5k",
+    "Under $5k",
     "$5k-$15k",
-    "$15k+",
+    "$15k-$50k",
+    "$50k+",
     "Let's discuss",
   ],
   projectTypes: [
-    "AI Agent / Automation",
-    "LLM / RAG Chatbot",
-    "Data Pipeline / Scraping",
-    "API Development",
-    "Web App / SaaS",
+    "AI Agent / Voice Agent",
+    "LLM / RAG / Document AI",
+    "Applied ML (forecasting, scoring, vision)",
+    "AI Lead / Architecture",
+    "Data Pipeline",
     "Other",
   ],
 };
@@ -961,47 +1026,43 @@ export const contact = {
 // ──────────────────────────────────────────────────────────── Section copy ──
 
 export const sections = {
-  stats: { eyebrow: "", heading: "" }, // stats bar renders without header
   featuredWork: {
     eyebrow: "MY WORK",
-    heading: "Projects That Moved the Needle",
+    heading: "AI Systems That Moved the Needle",
     viewAll: { label: "View All Work", href: "/work" },
   },
   services: {
     eyebrow: "WHAT I DO",
-    heading: "End-to-End Digital Execution",
+    heading: "AI Systems, End to End",
   },
   capabilities: {
-    // No eyebrow (keeps the page's eyebrow budget low — the heading carries it).
-    heading: "Production Systems, End to End",
+    heading: "Production AI, End to End",
     subheading:
-      "From multi-agent automation to APIs that scale, this is what I design, build, and ship.",
+      "From voice agents to calibrated ML models: this is what I design, lead, and ship.",
     viewAll: { label: "Explore Services", href: "/services" },
   },
   process: {
     eyebrow: "MY PROCESS",
     heading: "From Idea to Live Product",
   },
-  testimonials: {
-    eyebrow: "CLIENT LOVE",
-    heading: "Words from People I've Shipped With",
-  },
   techStack: {
     eyebrow: "BUILT WITH",
     heading: "My Toolkit",
   },
   ctaBanner: {
-    heading: "Have a project in mind?",
-    subheading: "I take on 2-3 new projects a month. Let's see if we're a good fit.",
+    heading: "Have an AI project in mind?",
+    subheading: "Tell me what you're building. I reply within 24 hours.",
     cta: { label: "Start a Project", href: "/contact" },
     altContact: "Or reach me directly at",
+    whatsappLabel: "Message me on WhatsApp",
   },
   workPage: {
     eyebrow: "ALL PROJECTS",
     heading: "Work That Speaks For Itself",
     subheading:
-      "Production systems shipped across AI agents, data pipelines, and high-performance APIs.",
-    filters: ["All", "AI & Agents", "Data Pipelines", "APIs"] as const,
+      "AI agents, document AI, applied ML and the data infrastructure behind them.",
+    filters: ["All", "AI Agents & Voice", "LLM & Document AI", "Applied ML", "Data Infrastructure"] as const,
+    alsoBuiltHeading: "Also built",
   },
   caseStudy: {
     backLabel: "All Work",
@@ -1015,35 +1076,22 @@ export const sections = {
   },
   aboutPage: {
     eyebrow: "ABOUT ME",
-    heading: "Builder. Problem Solver. Shipping Machine.",
+    heading: "AI Lead. Team Lead. Shipping Machine.",
     subheading:
-      "I'm Jay Dhakan, a Python & AI/ML engineer shipping production-grade systems. I'm not an agency. You talk directly to me, I build directly for you.",
+      "I'm Jay Dhakan, an AI Lead and Team Lead. I architect AI systems, lead the teams that build them, and stay accountable until they work in production.",
     storyEyebrow: "HOW I GOT HERE",
     platformsLabel: "Find me on",
   },
-  // Camera-flight "training run" (V3 P10 / S8). Career as a converging run:
-  // captions resolve char-by-char as the camera flies through the data graph.
-  trainingRun: {
-    eyebrow: "THE TRAINING RUN",
-    heading: "How the Model Converged",
-    epochs: [
-      { tag: "EPOCH 01", title: "High loss", body: "Bespoke builds, scraped data by hand, everything from scratch." },
-      { tag: "EPOCH 02", title: "Finding gradients", body: "Pipelines, APIs, and agents that scale past one-off engagements." },
-      { tag: "EPOCH 03", title: "Descending", body: "15M+ queries a day, 99.9% uptime, an 18h ETL cut to 1.2." },
-      { tag: "CONVERGED", title: "Shipping machine", body: "Production systems, end to end. You talk to the person writing your code." },
-    ],
-  },
   servicesPage: {
     eyebrow: "SERVICES",
-    heading: "What I Build & How I Charge",
-    subheading: "Clear scope, clear pricing. No surprises.",
-    coverageHeading: "What Each Service Covers",
+    heading: "How We Can Work Together",
+    subheading: "Every engagement is scoped on a call. Tell me the problem and I'll propose the right shape and a clear quote.",
+    coverageHeading: "What I Build",
   },
   contactPage: {
     eyebrow: "GET IN TOUCH",
     heading: "Let's Build Something Together",
-    subheading: "I take on 2-3 new projects a month. Tell me what you're building.",
-    // GPU particle finale (V3 P11 / S12) — the closing wordmark the cloud forms.
+    subheading: "Tell me what you're building. Send the form, email me, or message me on WhatsApp.",
     finale: {
       wordmark: "LET'S BUILD",
       tagline: "Tens of thousands of particles, one idea: ship it.",
@@ -1055,28 +1103,28 @@ export const sections = {
 
 export const seo = {
   home: {
-    title: "Jay Dhakan, Full-Stack & AI/ML Developer",
+    title: "Jay Dhakan, AI Lead & Team Lead",
     description:
-      "Python & AI/ML engineer building LLM chatbots, multi-agent automation, data pipelines, and web apps. Based in India, working worldwide.",
+      "AI Lead and Team Lead building voice agents, LLM and document-AI systems, and applied ML that ship to production. Based in India, working worldwide.",
   },
   work: {
     title: "My Work",
     description:
-      "Case studies across AI agents, data pipelines, and high-performance APIs: 15M+ queries a day, 70M records harvested, 99.9% uptime.",
+      "Case studies in voice AI, document AI, compliance screening, applied ML and data infrastructure: 100% call QA coverage, 25 document types automated, 20–30× cheaper farm assessments.",
   },
   about: {
     title: "About Jay Dhakan",
     description:
-      "Python & AI/ML engineer, youngest winner of the 2024 Mr Perfectionist award. Direct communication, full accountability, shipped products.",
+      "AI Lead and Team Lead with 5+ years shipping production systems. Youngest winner of the 2024 Mr Perfectionist award.",
   },
   services: {
-    title: "Services & Pricing",
+    title: "Services",
     description:
-      "AI agents, LLM chatbots, data pipelines, APIs, and web apps. Clear scope, clear pricing, no surprises.",
+      "AI builds, an AI lead for your team, and advisory. Voice agents, LLM and document AI, applied ML, scoped on a call.",
   },
   contact: {
     title: "Start a Project",
     description:
-      "Tell me what you're building. I reply within 24 hours and take on 2-3 new projects a month.",
+      "Tell me what you're building. I reply within 24 hours, by email or WhatsApp.",
   },
 };

@@ -87,7 +87,7 @@ export default function OpengraphImage() {
           }}
         >
           <div style={{ color: INK, fontSize: 30, fontWeight: 700 }}>{siteConfig.name}</div>
-          <div style={{ color: INK_DIM, fontSize: 26 }}>jaydhakan.com</div>
+          <div style={{ color: INK_DIM, fontSize: 26 }}>{siteConfig.siteUrl.replace("https://", "")}</div>
         </div>
       </div>
     ),

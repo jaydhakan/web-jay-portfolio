@@ -32,12 +32,12 @@ export const metadata: Metadata = {
 /* Each service tile opens the contact form with its project type pre-selected
    (ContactForm reads ?type=). Keyed by icon, so data/content stays untouched. */
 const projectTypeFor: Record<string, string> = {
-  Bot: "AI Agent / Automation",
-  MessageSquareText: "LLM / RAG Chatbot",
-  Database: "Data Pipeline / Scraping",
-  Zap: "API Development",
-  Globe: "Web App / SaaS",
-  Server: "Other",
+  Bot: "AI Agent / Voice Agent",
+  MessageSquareText: "LLM / RAG / Document AI",
+  Zap: "Applied ML (forecasting, scoring, vision)",
+  Globe: "Other",
+  Server: "AI Lead / Architecture",
+  Database: "Data Pipeline",
 };
 
 const iconMap: Record<string, LucideIcon> = {

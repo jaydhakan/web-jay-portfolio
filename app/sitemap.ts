@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
-import { projects } from "@/data/content";
+import { projects, siteConfig } from "@/data/content";
 
-const base = process.env.NEXT_PUBLIC_SITE_URL ?? "https://jaydhakan.com";
+const base = process.env.NEXT_PUBLIC_SITE_URL ?? siteConfig.siteUrl;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages: MetadataRoute.Sitemap = ["", "/work", "/about", "/services", "/contact"].map(

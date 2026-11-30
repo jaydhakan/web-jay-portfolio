@@ -22,12 +22,12 @@ const fieldClasses =
 const labelClasses = "block text-sm font-medium text-ink";
 const hintClasses = "mt-2 text-xs text-ink-dim";
 
-/** /contact?plan=growth pre-selects the matching budget (read client-side so the
+/** /contact?plan=lead pre-selects the matching budget (read client-side so the
     page stays static). */
 const planToBudget: Record<string, string> = {
-  starter: "$1k-$5k",
-  growth: "$5k-$15k",
-  custom: "Let's discuss",
+  build: "Let's discuss",
+  lead: "Let's discuss",
+  advisory: "Under $5k",
 };
 
 /** Inline field error: icon + message, linked via aria-describedby. */

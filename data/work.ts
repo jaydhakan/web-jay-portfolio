@@ -1,7 +1,7 @@
 /**
  * /work as flight stations.
  *
- * DERIVED, not duplicated: the nine projects live in data/content.ts and this
+ * DERIVED, not duplicated: the projects live in data/content.ts and this
  * file is a typed projection of them onto the FlightItem contract. Editing a
  * project's copy in one place updates the flight, the fallback list and the
  * case study together.
@@ -22,7 +22,7 @@ import type { FlightFilter, FlightItem } from "@/lib/flight/types";
  * words ("Live chatbot in <5 minutes"), and guessing where the number ends
  * produced wrong headlines. Structured data in, structured data out.
  */
-function formatStat(s: Stat): string {
+export function formatStat(s: Stat): string {
   const value = s.decimals ? s.value.toFixed(s.decimals) : String(s.value);
   return `${s.prefix ?? ""}${value}${s.suffix ?? ""}`;
 }
@@ -57,7 +57,7 @@ function toItem(p: Project, i: number): FlightItem {
       metricLabel: head?.label ?? "OUTCOME",
       description: p.description,
       href,
-      meta: `${p.client} · ${p.year}`,
+      meta: [p.client, p.year].filter(Boolean).join(" · "),
       category: p.category,
       // Projects in the same category arc to each other in the canvas.
       links: [p.category],
@@ -77,7 +77,7 @@ function toItem(p: Project, i: number): FlightItem {
   };
 }
 
-/** The nine /work stations, in content order. */
+/** The /work stations, in content order. */
 export const workFlightItems: FlightItem[] = projects.map(toItem);
 
 /** Category filter — reuses the page's existing filter vocabulary. */
@@ -89,8 +89,8 @@ export const workFlightFilter: FlightFilter = {
 export const workFlightCopy = {
   eyebrow: sections.workPage.eyebrow,
   /** Two lines; the second gets the iridescent gradient treatment. */
-  headline: [`${projects.length} systems in production.`, "Fly through them."],
-  indexEyebrow: `INDEX — ALL ${projects.length}`,
-  indexHeading: "Prefer to skim?",
-  indexBlurb: "Same content, no flying. Every project above, readable end to end.",
+  headline: [`${projects.length} systems, shipped.`, "Fly through them."],
+  indexEyebrow: `ALL ${projects.length} PROJECTS`,
+  indexHeading: sections.workPage.heading,
+  indexBlurb: sections.workPage.subheading,
 } as const;

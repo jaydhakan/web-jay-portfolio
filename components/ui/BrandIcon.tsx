@@ -1,4 +1,4 @@
-import { siGithub, siUpwork } from "simple-icons";
+import { siGithub, siUpwork, siWhatsapp } from "simple-icons";
 
 type IconProps = { className?: string };
 
@@ -28,4 +28,8 @@ export function LinkedInIcon({ className }: IconProps) {
 
 export function UpworkIcon({ className }: IconProps) {
   return <BrandSvg path={siUpwork.path} className={className} />;
+}
+
+export function WhatsAppIcon({ className }: IconProps) {
+  return <BrandSvg path={siWhatsapp.path} className={className} />;
 }

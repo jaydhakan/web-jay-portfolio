@@ -58,6 +58,15 @@ export function CTABanner() {
           >
             {siteConfig.email}
           </a>
+          {" · "}
+          <a
+            href={siteConfig.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded font-medium text-accent transition-colors duration-200 hover:text-ink"
+          >
+            {banner.whatsappLabel}
+          </a>
         </FadeUp>
       </div>
     </section>

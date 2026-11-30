@@ -98,7 +98,7 @@ export function TechStack() {
     "radial-gradient(200px circle at var(--mx) var(--my), #000 0%, #000 35%, transparent 75%)";
 
   return (
-    <section className="py-24 lg:py-32">
+    <section className="overflow-x-clip py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-6">
         <RevealText
           as="h2"

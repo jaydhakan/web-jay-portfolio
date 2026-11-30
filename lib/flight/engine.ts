@@ -77,7 +77,7 @@ const EDGE_PAD = 22;
 /** Bottom exclusion: the HUD strip lives here and cards must clear it. */
 const HUD_BAND = 58;
 /** Scroll runway per station, in vh. */
-const VH_PER_STATION = 105;
+const VH_PER_STATION = 80;
 /** Extra runway so the last station gets a full dwell before the section ends. */
 const VH_TAIL = 60;
 
@@ -643,6 +643,7 @@ export class FlightEngine {
     this.size();
     this.measure();
     this.ready = true;
+    this.opt.root.dataset.flightLive = this.mobile ? "0" : "1";
 
     // Re-measure once webfonts land, so card clamping uses final metrics.
     document.fonts?.ready
@@ -684,6 +685,7 @@ export class FlightEngine {
     const stage = this.el.stage;
     this.sv(stage, "display", m ? "none" : "block");
     this.opt.root.style.height = m ? "0px" : `${this.n * VH_PER_STATION + VH_TAIL}vh`;
+    if (this.ready) this.opt.root.dataset.flightLive = m ? "0" : "1";
 
     // Coarse pointers get 44px rail targets (the gap shrinks, padding grows).
     for (const r of this.rails) {

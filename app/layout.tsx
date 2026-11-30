@@ -44,7 +44,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 /* Single canonical fallback — matches sitemap.ts and robots.ts (plan.md §8) */
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://jaydhakan.com";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? siteConfig.siteUrl;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { projects, sections } from "@/data/content";
 import { publicImageExists } from "@/lib/images";
+import { MetricCover } from "@/components/work/MetricCover";
 import { blurProps } from "@/lib/blur";
 import { FlowImage } from "@/components/media/FlowImage";
 import { Tag } from "@/components/ui/Tag";
@@ -51,7 +52,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
     { label: "Timeline", value: caseStudy.timeline },
     { label: "My Role", value: caseStudy.role },
     { label: "Category", value: project.category },
-  ];
+  ].filter((item): item is { label: string; value: string } => Boolean(item.value));
 
   return (
     <main id="main-content" tabIndex={-1} className="pb-24 pt-32">
@@ -78,7 +79,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
             <header>
               <div className="flex items-center gap-3">
                 <Tag>{project.industry}</Tag>
-                <span className="text-xs text-ink-dim">{project.year}</span>
+                {project.year && <span className="text-xs text-ink-dim">{project.year}</span>}
               </div>
               <RevealText
                 as="h1"
@@ -119,15 +120,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                     imageClassName="ken-burns"
                   />
                 ) : (
-                  // TODO(JAY): drop the real screenshot at public{project.coverImage}
-                  <div
-                    aria-hidden
-                    className="size-full bg-elevated"
-                    style={{
-                      backgroundImage:
-                        "radial-gradient(ellipse 80% 90% at 70% 20%, color-mix(in oklab, var(--accent) 14%, transparent), transparent 65%)",
-                    }}
-                  />
+                  <MetricCover project={project} />
                 )}
               </div>
             </header>
@@ -177,11 +170,11 @@ export default async function CaseStudyPage({ params }: PageProps) {
                     scale up + brighten through the viewport as a cinematic beat. */}
                 <ScrubReveal
                   as="dl"
-                  className="mt-10 grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-4"
+                  className="mt-10 grid grid-cols-2 gap-x-8 gap-y-12"
                 >
                   {caseStudy.results.map((stat) => (
                     <div key={stat.label}>
-                      <dd className="font-mono text-[clamp(3rem,8vw,5rem)] font-semibold leading-none tracking-tight text-accent">
+                      <dd className="whitespace-nowrap font-mono text-[clamp(2.25rem,6vw,3.75rem)] font-semibold leading-none tracking-tight text-accent">
                         <Counter
                           value={stat.value}
                           prefix={stat.prefix}

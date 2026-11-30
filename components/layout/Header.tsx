@@ -143,6 +143,9 @@ export function Header() {
     }
   }, [menuOpen]);
 
+  // On /contact itself, "Let's Talk" jumps to the form instead of a no-op
+  // same-page navigation.
+  const talkHref = pathname === "/contact" ? "#contact-name" : "/contact";
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
@@ -191,7 +194,7 @@ export function Header() {
               </Link>
             ))}
             <div className="ml-3 flex items-center gap-2">
-              <Button href="/contact" size="sm">
+              <Button href={talkHref} size="sm">
                 Let&apos;s Talk
               </Button>
             </div>
@@ -263,8 +266,9 @@ export function Header() {
               <div
                 className="anim-rise mt-6"
                 style={{ animationDelay: `${0.05 + navLinks.length * 0.06}s` }}
+                onClick={() => setMenuOpen(false)}
               >
-                <Button href="/contact" size="lg" withArrow>
+                <Button href={talkHref} size="lg" withArrow>
                   Let&apos;s Talk
                 </Button>
               </div>

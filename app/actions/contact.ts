@@ -31,10 +31,11 @@ export async function sendContactMessage(input: ContactInput): Promise<ContactRe
 
   try {
     const resend = new Resend(apiKey);
-    // TODO(JAY): switch `from` to your verified domain sender once
-    // jaydhakan.com is verified in Resend (onboarding@resend.dev works for testing).
+    // Resend's shared test sender only delivers to the Resend account owner.
+    // Set CONTACT_FROM_EMAIL to an address on a domain verified in Resend
+    // (e.g. "Portfolio <contact@vectanix.com>") for reliable delivery.
     const { error } = await resend.emails.send({
-      from: "Portfolio <onboarding@resend.dev>",
+      from: process.env.CONTACT_FROM_EMAIL ?? "Portfolio <onboarding@resend.dev>",
       to: siteConfig.email,
       replyTo: email,
       subject: `New inquiry from ${name}: ${projectType}`,

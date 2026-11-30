@@ -3,13 +3,11 @@
 import { useRef } from "react";
 import Link from "next/link";
 import { ArrowUpRight, TrendingUp } from "lucide-react";
+import { MetricCover } from "@/components/work/MetricCover";
 import type { Project } from "@/data/content";
 import { gsap, useGSAP, ScrollTrigger } from "@/lib/gsap";
 import { FlowImage } from "@/components/media/FlowImage";
 import { Tag } from "@/components/ui/Tag";
-
-const PLACEHOLDER_BG =
-  "radial-gradient(ellipse 85% 90% at 70% 25%, oklch(63% 0.21 272 / 0.18), transparent 60%)";
 
 /**
  * Horizontal cinematic work reel (V3 P7 / S6) — the featured projects as a film,
@@ -146,14 +144,14 @@ export function WorkReel({
                       sizes="(min-width: 768px) 55vw, 100vw"
                     />
                   ) : (
-                    <div aria-hidden className="size-full" style={{ backgroundImage: PLACEHOLDER_BG }} />
+                    <MetricCover project={project} size="md" />
                   )}
                 </div>
 
                 <div data-reel-copy style={{ willChange: "transform" }}>
                   <div className="flex items-center gap-3">
                     <Tag>{project.industry}</Tag>
-                    <span className="text-xs text-ink-dim">{project.year}</span>
+                    {project.year && <span className="text-xs text-ink-dim">{project.year}</span>}
                   </div>
                   <h3 className="mt-4 font-display text-3xl font-bold tracking-tight text-ink md:text-5xl">
                     {project.title}

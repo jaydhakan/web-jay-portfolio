@@ -32,7 +32,8 @@ export function AnchorScroll() {
       e.preventDefault();
       // Skip link must land instantly; section nav glides.
       const immediate = target.id === "main-content";
-      lenis.scrollTo(target, { immediate, offset: 0 });
+      // Clear the fixed header (64px) plus breathing room, except for the skip link.
+      lenis.scrollTo(target, { immediate, offset: immediate ? 0 : -112 });
       // Make the target programmatically focusable without a layout-affecting
       // tabindex left behind.
       if (!target.hasAttribute("tabindex")) {

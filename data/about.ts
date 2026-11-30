@@ -9,7 +9,7 @@
  *
  * DERIVED, not duplicated — same contract as data/work.ts.
  */
-import { timeline, type TimelineEntry } from "@/data/content";
+import { sections, timeline, type TimelineEntry } from "@/data/content";
 import type { FlightItem } from "@/lib/flight/types";
 
 /** First and last loss values of the run — the curve is fitted between them. */
@@ -66,7 +66,7 @@ export const aboutFlightCopy = {
   eyebrow: "ABOUT — THE TRAINING RUN",
   /** Two lines; the second gets the iridescent gradient treatment. */
   headline: [`${timeline.length} epochs.`, "One converging orbit."],
-  indexEyebrow: `INDEX — ALL ${timeline.length} EPOCHS`,
-  indexHeading: "The run, as a list.",
-  indexBlurb: "Same content, no flying. The whole career, readable end to end.",
+  indexEyebrow: sections.aboutPage.storyEyebrow,
+  indexHeading: "From first pipeline to AI Lead.",
+  indexBlurb: "The career so far, milestone by milestone.",
 } as const;

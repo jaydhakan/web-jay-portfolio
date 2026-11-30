@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Mail } from "lucide-react";
-import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcon";
+import { GitHubIcon, LinkedInIcon, UpworkIcon, WhatsAppIcon } from "@/components/ui/BrandIcon";
 import { SlideText } from "@/components/ui/SlideText";
 import { ScrambleText } from "@/components/ui/ScrambleText";
 import { AvailabilityBadge } from "@/components/ui/AvailabilityBadge";
@@ -76,6 +76,24 @@ export function Footer() {
                 className={iconLinkClasses}
               >
                 <LinkedInIcon className="size-[18px]" />
+              </a>
+              <a
+                href={siteConfig.upworkUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Upwork profile"
+                className={iconLinkClasses}
+              >
+                <UpworkIcon className="size-[18px]" />
+              </a>
+              <a
+                href={siteConfig.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Message on WhatsApp"
+                className={iconLinkClasses}
+              >
+                <WhatsAppIcon className="size-[18px]" />
               </a>
               <a
                 href={`mailto:${siteConfig.email}`}

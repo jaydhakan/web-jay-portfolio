@@ -132,7 +132,7 @@ export default function AboutPage() {
         fallbackId="about-index"
         />
 
-      <div className="relative z-10 bg-gradient-to-b from-transparent to-base to-[14%] pb-24 pt-[22vh]">
+      <div className="flight-index relative z-10 bg-gradient-to-b from-transparent to-base to-[14%] pb-24 pt-16 min-[680px]:pt-[22vh]">
         <FlightFallback
           id="about-index"
         items={aboutFlightItems}
