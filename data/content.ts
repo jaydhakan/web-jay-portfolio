@@ -11,7 +11,8 @@
  * the figures are measured. Figures his own documents labelled "assumption",
  * "illustrative", "modelled", "projection" or "target" are deliberately left out.
  *
- * Client naming: only CinqCare, Kinetiq and Markerr may be named. Every other
+ * Client naming: only BobiHealth, Call2Let (testimonials), CinqCare, Kinetiq
+ * and Markerr may be named. Every other
  * client is described, never named — including their product names.
  *
  * This repository is PUBLIC. Never add client credentials, contact details,
@@ -307,6 +308,43 @@ export const capabilities: Capability[] = [
 // Featured projects become the homepage set and the "deep" /work cards.
 
 export const projects: Project[] = [
+  {
+    slug: "bobihealth-maternal-health-ai",
+    title: "Maternal Health AI Platform",
+    client: "BobiHealth",
+    industry: "Maternal Health",
+    year: "2025–Now",
+    category: "AI Agents & Voice",
+    featured: true,
+    description:
+      "The Python backend and AI companion behind BobiHealth's pregnancy and postpartum app: a safety-first chat and voice assistant built on the mother's own health data.",
+    tech: ["Python", "FastAPI", "LangGraph", "OpenAI", "LiveKit", "Azure AI Speech", "PostgreSQL", "Celery"],
+    result: "AI companion across chat and voice",
+    coverImage: "/images/projects/bobihealth-maternal-health-ai.png",
+    caseStudy: {
+      role: "AI Lead",
+      timeline: "July 2025 – present",
+      problem: [
+        "BobiHealth's app helps expecting and new mothers, including high-risk and underserved pregnancies, track vitals and get early warning of risk. Between appointments, mothers needed support they could actually talk to, and care teams needed signals early.",
+        "A health companion can't behave like a general chatbot: it has to recognise risk and crisis language, stay inside safe medical boundaries, and act on the mother's real data rather than generic advice.",
+      ],
+      approach: [
+        "Took ownership of the Python backend and reworked core parts of the architecture so the platform could scale, including permission-based access control for every route and a back office for the team.",
+        "Built the companion as a LangGraph agent with explicit guardrails: a risk classifier and safety prompts run before anything else, and crisis signals route the mother to real crisis resources instead of a model-generated answer.",
+        "Gave the same agent a voice: live calls share the chat agent's memory and tools, with capacity limits so a spike in calls can't take down the rest of the platform.",
+      ],
+      built: [
+        "An AI companion that answers questions, logs vitals, medications and check-ins straight from conversation, streams its responses and sends gentle, policy-driven nudges.",
+        "Real-time voice calls with the companion over LiveKit, with Azure neural voices and fast speech-to-text for voice journal entries.",
+        "A retrieval knowledge base over curated maternal-health content, plus crawlers that keep local support resources up to date by ZIP code.",
+        "Permission-based RBAC with audit trails, and a React back office for content, providers, feature releases and subscription offers.",
+        "Pregnancy, postpartum and baby tracking APIs, health alerts, reminders on Celery, and subscriptions through Stripe and Apple.",
+      ],
+      results: [],
+      narrative:
+        "Mothers get a companion they can text or call that knows their history, logs what they tell it, and knows when to hand them to real help, running on a backend built to scale with the app.",
+    },
+  },
   {
     slug: "travel-agency-ai-platform",
     title: "Travel Agency AI Platform",
@@ -804,6 +842,33 @@ export const alsoBuilt = [
   },
 ];
 
+// ──────────────────────────────────────────────────────────── Testimonials ──
+// Real client quotes, verbatim, supplied by Jay. Never add invented ones.
+
+export type Testimonial = {
+  name: string;
+  title: string;
+  company: string;
+  quote: string;
+};
+
+export const testimonials: Testimonial[] = [
+  {
+    name: "Mohit S.",
+    title: "CTO",
+    company: "BobiHealth",
+    quote:
+      "Jay did a great job working on our health tech platform. He took ownership of the Python backend development, contributed to core improvements in the architecture, and worked on AI and chatbot solutions with scalability in mind. He was reliable, technically strong, and able to handle backend challenges independently. Would be happy to work with him again.",
+  },
+  {
+    name: "Luke Muscat",
+    title: "CEO",
+    company: "Call2Let",
+    quote:
+      "I had a fantastic experience working with Jay. He was professional and communicative. The quality of his work exceeded my expectations, and he was quick to accommodate any adjustments I requested. I highly recommend Jay to anyone looking for reliable and efficient data scraping services and AI Development. He’s someone you can trust to get the job done right!",
+  },
+];
+
 // ───────────────────────────────────────────────────────────────── Process ──
 
 export const process: ProcessStep[] = [
@@ -1044,6 +1109,9 @@ export const sections = {
   process: {
     eyebrow: "MY PROCESS",
     heading: "From Idea to Live Product",
+  },
+  testimonials: {
+    heading: "What Clients Say",
   },
   techStack: {
     eyebrow: "BUILT WITH",
