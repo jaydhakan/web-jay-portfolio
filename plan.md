@@ -128,10 +128,10 @@ sidebar link.
 
 | | Item | Owner | Notes |
 |---|---|---|---|
-| ⬜ | **Cut effect-stacking**: drop the preloader, page-wipe transition and film grain; native scroll instead of Lenis. **Keep** the Descent Arena and The Flight as the two signature moments | Code | |
-| ⬜ | **Lighter JavaScript**: load three.js only where used; self-host or drop the jsDelivr devicons; consider `zod/mini` client-side | Code | ~753 KiB JS on desktop home; 17 third-party icon requests |
-| ⬜ | Small text (9–11px) and form-field borders up to WCAG AA contrast | Code | From the November audit. Also: `text-base` collides with the `--color-base` token, so it sets `color: var(--base)` instead of 16px (21 uses; hidden today only by class order) |
-| ⬜ | **Run Lighthouse** (desktop + mobile, every route, serial runs) before and after; get a PageSpeed API key for field data | Code | Gate: Performance ≥ 90 mobile, Accessibility 100, CLS < 0.1 |
+| ✅ | **Cut effect-stacking**: drop the preloader, page-wipe transition and film grain; native scroll instead of Lenis. **Keep** the Descent Arena and The Flight as the two signature moments | Code | 2026-12-01: all four removed with their CSS and the `lenis` package. Anchors glide via CSS `scroll-behavior` (instant under reduced motion); `data-scroll-behavior` keeps route changes at the top. Flight camera glide back to the prototype's 6.5. Anchors, Flight wheel/arrow keys/deep links verified |
+| ✅ | **Lighter JavaScript**: load three.js only where used; self-host or drop the jsDelivr devicons; consider `zod/mini` client-side | Code | 2026-12-01: three.js was already split per canvas (`next/dynamic`, `ssr:false`) and gated to desktop + motion + WebGL, so phones never load it; removed the unused `@react-three/drei`. Devicons self-hosted (`public/icons/devicon`, MIT), jsDelivr dropped from the CSP. Contact schema on `zod/mini` (+ tests). See §7 |
+| ✅ | Small text (9–11px) and form-field borders up to WCAG AA contrast | Code | 2026-12-01: measured every 9–11px style: all ≥ 5.5:1 except the error-page reference (3.5:1, fixed). Field borders 1.2:1 → 3.1:1 via a new `--line-strong` token (WCAG 1.4.11). `text-base` (a colour utility here, not 16px) replaced by `text-[1rem]` everywhere |
+| 🔶 | **Run Lighthouse** (desktop + mobile, every route, serial runs) before and after; get a PageSpeed API key for field data | Code + Jay (API key) | 2026-12-01: lab before/after in §7. Field data still needs a PageSpeed API key and real traffic |
 | ⬜ | **Real-device test**: a mid-range Android phone and a mid-range laptop (Chrome + Safari). Check the Arena/Flight frame rate, the contact form, WhatsApp and booking links | Jay + Code | |
 | ⬜ | Cloudflare HTML caching (TTFB ~0.6 s today) | Jay | |
 
@@ -230,3 +230,27 @@ cookies, Calendly's own JS). It now loads only once scrolled into view.
 
 All 19 routes × 375 / 768 / 1440 px: no horizontal overflow, no console errors,
 all 28 internal links 200, CLS < 0.02.
+
+**P2 before → after (2026-12-01).** Same setup; "before" is the build after
+P1, "after" is the final P2 build. JS = script transfer on that route.
+
+| Route | Mobile P | Mobile LCP | Mobile JS | Desktop P | Desktop JS | CLS (mob / desk) |
+|---|---|---|---|---|---|---|
+| `/` | 88 → 91 | 3.5 → 3.4 s | 320 → 311 KiB | 99 → 99 | 769 → 705 KiB | 0 / 0 |
+| `/work` | 96 → 93 | 2.8 → 3.2 s | 327 → 318 KiB | 100 → 100 | 432 → 369 KiB | 0 / 0.005 |
+| `/about` | 91 → 92 | 3.5 → 3.4 s | 322 → 313 KiB | 100 → 100 | 427 → 364 KiB | 0 / 0 |
+| `/services` | 88 → 94 | 3.6 → 3.1 s | 396 → 333 KiB | 100 → 100 | 664 → 601 KiB | 0 / 0 |
+| `/contact` | 88 → 91* | 3.8 → 3.2–3.7 s | 392 → 329 KiB | 100 → 100 | 427 → 364 KiB | 0 / 0 |
+| `/work/bobihealth-…` | 92 → 96 | 3.4 → 2.7 s | 327 → 318 KiB | 100 → 100 | 432 → 369 KiB | 0 / 0 |
+
+\* /contact mobile over four runs: 89, 90, 92, 93 (median 91). Mobile lab
+runs vary by ±3 points run to run; single-run deltas of that size are noise.
+
+- Accessibility 100 and Best Practices 100 on every route, both form factors.
+- Main-thread work on /contact mobile: 1.7 s → 1.3 s; JS boot-up 740 → 480 ms.
+- Third-party requests on first load: 1 → 0 (the devicons; Calendly loads only on use).
+- Desktop home still carries three.js for the Descent Arena (705 KiB JS);
+  phones never download it.
+- Found and fixed during P2: the `loading.tsx` skeletons made static pages
+  paint a skeleton before the real content (late LCP, footer shift on /contact).
+
