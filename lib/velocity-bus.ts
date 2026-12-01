@@ -1,8 +1,8 @@
 "use client";
 
 /**
- * The velocity bus (V3 P1). ONE shared, per-frame motion signal read off Lenis
- * and broadcast to everything that should "move with the page" — the marquee
+ * The velocity bus (V3 P1). ONE shared, per-frame motion signal read off the
+ * page's native scroll and broadcast to everything that should "move with the page" — the marquee
  * streak, headline skew, shader uniforms, etc. (plan.md S2, "one velocity bus").
  *
  * Design: imperative, NOT React state. Consumers subscribe a per-frame callback
@@ -11,7 +11,7 @@
  * (eased toward the raw scroll velocity) and decays to 0 when scrolling stops, so
  * a consumer can lerp without bookkeeping.
  *
- * The decay tick rides the GSAP ticker (the same loop that drives Lenis) and runs
+ * The decay tick rides the GSAP ticker, and it and the scroll listener run
  * only while there is at least one subscriber, so it costs nothing on routes that
  * don't use it. Under reduced motion nothing subscribes and the signal stays 0.
  */
@@ -39,11 +39,21 @@ function tick() {
   for (const l of listeners) l(signal);
 }
 
-/** Feed the bus from the scroll source (the SmoothScrollProvider Lenis callback). */
-export function publishScroll(data: Partial<VelocitySignal>) {
-  if (data.velocity !== undefined) rawVelocity = data.velocity;
-  if (data.progress !== undefined) signal.progress = data.progress;
-  if (data.direction !== undefined) signal.direction = data.direction;
+// Native scroll source: raw velocity in px per 60 Hz frame (the unit the
+// consumers were tuned for), plus progress and direction.
+let lastY = 0;
+let lastT = 0;
+function onScroll() {
+  const y = window.scrollY;
+  const t = performance.now();
+  const frames = Math.max((t - lastT) / (1000 / 60), 1);
+  const dy = y - lastY;
+  rawVelocity = dy / frames;
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  signal.progress = max > 0 ? y / max : 0;
+  signal.direction = Math.sign(dy);
+  lastY = y;
+  lastT = t;
 }
 
 /** Current snapshot (mutated in place; treat as read-only). */
@@ -64,12 +74,16 @@ export function velocityListenerCount() {
 export function subscribeVelocity(cb: (s: VelocitySignal) => void) {
   listeners.add(cb);
   if (!running) {
+    lastY = window.scrollY;
+    lastT = performance.now();
+    window.addEventListener("scroll", onScroll, { passive: true });
     gsap.ticker.add(tick);
     running = true;
   }
   return () => {
     listeners.delete(cb);
     if (listeners.size === 0 && running) {
+      window.removeEventListener("scroll", onScroll);
       gsap.ticker.remove(tick);
       running = false;
     }

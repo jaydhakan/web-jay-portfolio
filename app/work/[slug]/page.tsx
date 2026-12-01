@@ -113,7 +113,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
               </dl>
 
               {/* Cinematic cover hero — duotone overlay + subtle scale on hover
-                  (ken-burns proper lands in P11); grain is global. */}
+                  (ken-burns proper lands in P11). */}
               <div className="group relative mt-10 aspect-video w-full overflow-hidden rounded-2xl border border-line">
                 <span
                   aria-hidden

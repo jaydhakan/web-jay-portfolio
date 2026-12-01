@@ -42,16 +42,14 @@ export const HOLD_DEFAULT = 0.5;
 /**
  * Camera follow stiffness (exponential damping lambda).
  *
- * TUNING NOTE (port deviation): the prototype read raw `window.scrollY` and used
- * 6.5. This site scrolls through Lenis (lerp 0.09), which ALREADY smooths the
- * position we read — so 6.5 here stacks a second smoothing pass on top and the
- * camera lags the page noticeably. Raised to 11 so the total response matches
- * the prototype's feel. Under native scroll (reduced motion) the camera snaps
- * anyway, so this only ever applies to the Lenis path.
+ * TUNING NOTE: the site scrolls natively (Lenis was removed in P2), so the
+ * camera reads raw `window.scrollY`, as the original prototype did, and uses
+ * its 6.5. (11 was only needed to offset Lenis's own smoothing.) Under reduced
+ * motion the camera snaps anyway.
  */
 export const GLIDE_MIN = 3;
 export const GLIDE_MAX = 16;
-export const GLIDE_DEFAULT = 11;
+export const GLIDE_DEFAULT = 6.5;
 
 const clamp = (v: number, lo: number, hi: number) => (v < lo ? lo : v > hi ? hi : v);
 

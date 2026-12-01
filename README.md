@@ -10,7 +10,7 @@ bold but functional (static posters for every heavy canvas).
 
 - **Next.js 16** (App Router) · **React 19** · **TypeScript** · **Tailwind CSS 4**
 - **GSAP** (ScrollTrigger, SplitText, Flip, DrawSVG, ScrambleText, CustomEase) for all motion
-- **Lenis** smooth scroll, driven off the GSAP ticker
+- Native scrolling (CSS smooth anchor jumps when motion is allowed)
 - **three / @react-three/fiber** for the page-wide WebGL set-pieces — the `DescentArena`
   gradient-descent playground on home, `LatentField` elsewhere, plus the ARGMAX timeline
   canvas (governed: lazy + armed-after-paint, DPR-capped, FPS-guarded; static poster on
@@ -59,8 +59,7 @@ contact form just can't send mail).
 ```
 app/                 routes (App Router) + globals.css + opengraph-image + error/not-found
 components/
-  layout/            Header, Footer, SmoothScrollProvider, FilmGrain,
-                     OpeningChoreo, PageTransition, ScrollProgress, AnchorScroll
+  layout/            Header, Footer, ScrollProgress
   motion/            reveal primitives: RevealText, FadeUp, Parallax, Pin, LineDraw,
                      Counter, ClipReveal, Spotlight, Teleprompter
   sections/ ui/ work/ contact/   page sections + UI atoms

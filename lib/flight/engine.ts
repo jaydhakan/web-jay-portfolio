@@ -95,7 +95,7 @@ export type FlightEngineOptions = {
   dwell?: number;
   /** Camera follow stiffness. */
   glide?: number;
-  /** Read the current scroll position. Injected so Lenis stays the one authority. */
+  /** Read the current scroll position (injected; window.scrollY in the app). */
   getScroll?: () => number;
   /** Scroll to an absolute document position through the active authority. */
   scrollTo?: (y: number, immediate: boolean) => void;

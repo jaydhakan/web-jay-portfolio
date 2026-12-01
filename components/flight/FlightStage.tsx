@@ -79,8 +79,8 @@ export function FlightStage({
   /**
    * Deep links: /work#station-3 (or ?station=3) lands the camera on a station.
    *
-   * Runs once, deferred past the route-reset that PageTransition performs on
-   * every navigation (it scrolls to top) — otherwise the restore is immediately
+   * Runs once, deferred past the scroll-to-top Next performs on
+   * every navigation — otherwise the restore is immediately
    * undone. Only fires when a station is actually requested.
    */
   useEffect(() => {

@@ -1,17 +1,14 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { useLenisInstance } from "@/components/layout/SmoothScrollProvider";
 
 /**
  * Reading-progress hairline at the very top of the viewport (catalog #8).
- * Scroll-linked 1:1 with position, so it stays on under reduced motion (just
- * sourced from native scroll instead of Lenis). scaleX is written straight to
+ * Scroll-linked 1:1 with position, so it stays on under reduced motion. scaleX is written straight to
  * the DOM in the scroll callback — never React state — so a continuous value
  * doesn't re-render the tree (spec R10).
  */
 export function ScrollProgress() {
-  const lenis = useLenisInstance();
   const barRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -19,13 +16,6 @@ export function ScrollProgress() {
       const bar = barRef.current;
       if (bar) bar.style.transform = `scaleX(${Math.min(Math.max(progress, 0), 1)})`;
     };
-
-    if (lenis) {
-      const handler = ({ progress }: { progress: number }) => set(progress);
-      lenis.on("scroll", handler);
-      set(lenis.progress ?? 0);
-      return () => lenis.off("scroll", handler);
-    }
 
     const handler = () => {
       const doc = document.documentElement;
@@ -39,7 +29,7 @@ export function ScrollProgress() {
       window.removeEventListener("scroll", handler);
       window.removeEventListener("resize", handler);
     };
-  }, [lenis]);
+  }, []);
 
   return (
     <div

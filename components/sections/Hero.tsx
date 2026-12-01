@@ -12,9 +12,8 @@ import { HeroHeadlineKinetic } from "@/components/sections/HeroHeadlineKinetic";
  * gradient-descent run the visitor can perturb and seed. The old static "console"
  * mock was removed: a real system replaced the picture of one.
  *
- * All copy is server-rendered with CSS entrance choreography; the only client
- * island is the magnetic CTA wrapper. Elements carry both `data-hero-rise` (the
- * desktop GSAP opening) and `.anim-rise` (the CSS entrance everywhere else).
+ * All copy is server-rendered with a CSS entrance (`.anim-rise`); the client
+ * islands are the booking button and the magnetic CTA wrapper.
  */
 export function Hero() {
   return (
@@ -23,7 +22,6 @@ export function Hero() {
         <div className="hero-parallax">
           <div className="max-w-2xl">
             <p
-              data-hero-rise
               className="anim-rise flex items-center gap-2.5 text-sm font-medium text-ok"
               style={{ animationDelay: "0.05s" }}
             >
@@ -31,13 +29,9 @@ export function Hero() {
               {siteConfig.availabilityNote}
             </p>
 
-            {/* H1 ships server-rendered at opacity:1 in final position -- it is the
-                LCP element (non-negotiable / D-9). The desktop opening only animates
-                the inner [data-hero-line] spans (a masked-line rise inside
-                overflow-hidden), and only AFTER first paint while covered by the
-                preloader, so the H1's opacity:1 paint still registers first. No-JS /
-                reduced-motion / mobile / repeat visit leave the lines at rest =
-                fully visible. */}
+            {/* H1 ships server-rendered at opacity:1 in final position: it is the
+                LCP element. [data-hero-line] spans are the hook for the kinetic
+                letter-weight effect (HeroHeadlineKinetic). */}
             <h1 className="mt-6 font-display text-[clamp(2.75rem,8vw,4.9rem)] font-bold leading-[1.04] tracking-[-0.03em] text-ink">
               <span className="sr-only">
                 {hero.h1Line1} {hero.h1Line2}
@@ -52,7 +46,6 @@ export function Hero() {
             <HeroHeadlineKinetic />
 
             <p
-              data-hero-rise
               className="anim-rise mt-6 max-w-lg text-base leading-relaxed text-ink-dim sm:text-lg"
               style={{ animationDelay: "0.4s" }}
             >
@@ -60,7 +53,6 @@ export function Hero() {
             </p>
 
             <div
-              data-hero-rise
               className="anim-rise mt-10 flex flex-wrap items-center gap-4"
               style={{ animationDelay: "0.55s" }}
             >
@@ -90,7 +82,6 @@ export function Hero() {
             {/* Credibility proof — visible on every breakpoint (the console is xl+
                 only, so this carries the proof on mobile/tablet). */}
             <ul
-              data-hero-rise
               className="anim-rise mt-12 grid max-w-xl grid-cols-2 gap-x-8 gap-y-6 border-t border-line pt-8 sm:grid-cols-4"
               style={{ animationDelay: "0.7s" }}
             >

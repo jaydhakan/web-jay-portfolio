@@ -7,7 +7,6 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { SlideText } from "@/components/ui/SlideText";
-import { useLenisInstance } from "@/components/layout/SmoothScrollProvider";
 import { profile, siteConfig } from "@/data/content";
 import { cn } from "@/lib/utils";
 
@@ -20,7 +19,6 @@ const navLinks = [
 
 export function Header() {
   const pathname = usePathname();
-  const lenis = useLenisInstance();
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -57,15 +55,14 @@ export function Header() {
     };
   }, [pathname]);
 
-  // Scroll-driven chrome (scrolled bg + smart-hide), sourced from Lenis when
-  // smooth scroll is active, else native window scroll (reduced motion). Read
+  // Scroll-driven chrome (scrolled bg + smart-hide) from native scroll. Read
   // menuOpen via ref so the subscription never needs to re-bind.
   const menuOpenRef = useRef(menuOpen);
   useEffect(() => {
     menuOpenRef.current = menuOpen;
   }, [menuOpen]);
   useEffect(() => {
-    let prevY = lenis?.scroll ?? window.scrollY;
+    let prevY = window.scrollY;
     const onScroll = (y: number) => {
       setScrolled(y > 60);
       // Smart-hide: scrolling down past the hero margin hides; any upward
@@ -73,16 +70,11 @@ export function Header() {
       setHidden(y > prevY && y > 160 && !menuOpenRef.current);
       prevY = y;
     };
-    if (lenis) {
-      const handler = ({ scroll }: { scroll: number }) => onScroll(scroll);
-      lenis.on("scroll", handler);
-      return () => lenis.off("scroll", handler);
-    }
     const handler = () => onScroll(window.scrollY);
     window.addEventListener("scroll", handler, { passive: true });
     handler();
     return () => window.removeEventListener("scroll", handler);
-  }, [lenis]);
+  }, []);
 
   // Close the overlay on navigation (state adjustment during render, per
   // react.dev "adjusting state when props change" — no effect needed).
@@ -92,20 +84,13 @@ export function Header() {
     setMenuOpen(false);
   }
 
-  // Lock scroll behind the mobile overlay. With Lenis active, stop()/start()
-  // is the canonical lock; without it (reduced motion / native), fall back to
-  // an overflow lock on <html>.
+  // Lock scroll behind the mobile overlay.
   useEffect(() => {
-    if (lenis) {
-      if (menuOpen) lenis.stop();
-      else lenis.start();
-      return () => lenis.start();
-    }
     document.documentElement.style.overflow = menuOpen ? "hidden" : "";
     return () => {
       document.documentElement.style.overflow = "";
     };
-  }, [menuOpen, lenis]);
+  }, [menuOpen]);
   useEffect(() => {
     if (!menuOpen) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);

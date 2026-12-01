@@ -16,7 +16,7 @@ type CaseStudySidebarProps = {
  * slides along the rail to the section in view — the active-item line indicator
  * formalizing the scrollytelling. IntersectionObserver drives the active id;
  * the indicator transform/height are written straight to the DOM (no per-frame
- * state). Anchor clicks route through the global Lenis handler.
+ * state). Anchor clicks are native jumps (scroll-mt clears the header).
  */
 export function CaseStudySidebar({ title, items }: CaseStudySidebarProps) {
   const [activeId, setActiveId] = useState<string | null>(items[0]?.id ?? null);

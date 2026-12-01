@@ -203,35 +203,8 @@ html {
     var(--base);
 }
 
-/* Semantic z-scale (plan.md §4.6 — closed, no new values):
-   grain 30 < header 40 < scroll-progress 45 < mobile-overlay/skip-link 50
-   < transition-curtain/preloader 55 */
-
-/* Choreographed opening (Phase 8, D-7). The preloader overlay is display:none by
-   default, so no-JS / crawlers / repeat visits / reduced motion / mobile never
-   see it and the hero H1 underneath stays the LCP element. The pre-paint inline
-   script in layout.tsx flips html[data-preloader="pending"] BEFORE first paint,
-   only on a first visit on a >=768px fine-pointer viewport with motion allowed
-   (DESKTOP-ONLY — mobile keeps the LCP-safe CSS entrance, R4/R9). */
-#jd-preloader {
-  display: none;
-}
-[data-preloader="pending"] #jd-preloader {
-  display: flex;
-  /* Failsafe: if the opening JS throws, the overlay can never strand a user. */
-  animation: jd-preloader-failsafe 0s linear 3.2s forwards;
-}
-@keyframes jd-preloader-failsafe {
-  to {
-    visibility: hidden;
-    pointer-events: none;
-  }
-}
-/* Under the gate the GSAP opening owns the hero entrance — silence the CSS
-   .anim-rise so the two never double up (the elements stay visible if JS dies). */
-[data-preloader="pending"] .anim-rise {
-  animation: none !important;
-}
+/* Semantic z-scale (closed, no new values):
+   header 40 < scroll-progress 45 < mobile-overlay/skip-link 50 */
 
 /* ---------------------------------------------------------------------------
    Shared premium surface system (P3). ONE card language site-wide: a dark
@@ -269,13 +242,19 @@ html {
 }
 
 @layer base {
-  /* Smooth scroll is owned by Lenis (motion-allowed) or native instant
-     (reduced motion). No CSS `scroll-behavior: smooth` — it double-smooths
-     against Lenis and overrides the RM instant path (plan.md §6.2, risk #4). */
-
+  /* Native scrolling. In-page links (#id) glide when motion is allowed and
+     jump under reduced motion; anchor targets carry scroll-margin (scroll-mt-*)
+     to clear the fixed header. Next turns smooth off during route changes
+     (data-scroll-behavior on <html>). */
   html {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   body {
@@ -481,6 +460,11 @@ html {
   color-scheme: light;
 }
 
+/* The header's "Let's Talk" on /contact jumps here; clear the fixed header. */
+#contact-name {
+  scroll-margin-top: 7rem;
+}
+
 /* The flight's list view duplicates what the flight already shows. Once the
    flight is actually running (desktop, canvas built), the list is hidden
    visually but kept for screen readers, crawlers and the skip link. Phones,
@@ -497,7 +481,3 @@ main:has([data-flight-live="1"]) .flight-index:not(:focus-within) {
   border: 0;
 }
 
-/* Native (non-Lenis) jumps to the contact form also clear the fixed header. */
-#contact-name {
-  scroll-margin-top: 7rem;
-}

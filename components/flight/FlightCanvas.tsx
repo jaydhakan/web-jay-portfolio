@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from "react";
 import { FlightEngine } from "@/lib/flight/engine";
-import { useLenisInstance } from "@/components/layout/SmoothScrollProvider";
 import type { FlightItem } from "@/lib/flight/types";
 
 /**
@@ -12,11 +11,9 @@ import type { FlightItem } from "@/lib/flight/types";
  * constructs the engine once, and tears it down on unmount. All rendering lives
  * in lib/flight/engine.ts.
  *
- * SCROLL AUTHORITY: reads and writes go through Lenis when it is active, so the
- * flight shares one scroll authority with the rest of the site (Header
- * smart-hide, ScrollProgress, AnchorScroll) instead of racing it with raw
- * window.scrollY / scrollTo. Under reduced motion Lenis is absent by design and
- * both fall back to native scroll.
+ * SCROLL: native window scroll. Jumps pass an explicit behavior, because the
+ * page sets CSS `scroll-behavior: smooth` (motion allowed) and an "immediate"
+ * snap must not glide.
  *
  * The engine is created ONCE per mount and is deliberately NOT re-created when
  * `filter` changes — the filter is pushed in imperatively. Re-creating it would
@@ -42,14 +39,11 @@ export function FlightCanvas({
 
   // Latest-value refs, declared and synced BEFORE the mount effect that closes
   // over them. The engine reads them lazily every frame, so neither a new
-  // callback identity nor Lenis attaching late can re-create the engine — and
+  // callback identity can re-create the engine — and
   // re-creating it would rebuild every beacon and restart the flight mid-scroll.
   const onStationRef = useRef(onStation);
-  const lenis = useLenisInstance();
-  const lenisRef = useRef(lenis);
   useEffect(() => {
     onStationRef.current = onStation;
-    lenisRef.current = lenis;
   });
 
   useEffect(() => {
@@ -61,12 +55,9 @@ export function FlightCanvas({
       root,
       canvas,
       items,
-      getScroll: () => (lenisRef.current ? lenisRef.current.scroll : window.scrollY),
-      scrollTo: (y, immediate) => {
-        const lenis = lenisRef.current;
-        if (lenis) lenis.scrollTo(y, { immediate });
-        else window.scrollTo({ top: y, behavior: immediate ? "auto" : "smooth" });
-      },
+      getScroll: () => window.scrollY,
+      scrollTo: (y, immediate) =>
+        window.scrollTo({ top: y, behavior: immediate ? "instant" : "smooth" }),
       onStation: (i, item) => onStationRef.current?.(i, item),
       getDebugEl: () => debugRef.current,
     });

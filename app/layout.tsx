@@ -6,19 +6,7 @@ import { siteUrl } from "@/lib/site";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
-import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
-import { AnchorScroll } from "@/components/layout/AnchorScroll";
-import { FilmGrain } from "@/components/layout/FilmGrain";
-import { OpeningChoreo } from "@/components/layout/OpeningChoreo";
 import { ScrollTriggerLeakCounter } from "@/components/motion/ScrollTriggerLeakCounter";
-
-/* Pre-paint gate for the choreographed opening (Phase 8). Runs before first paint
-   and sets html[data-preloader="pending"] only on a first visit on a >=768px
-   fine-pointer viewport with motion allowed — DESKTOP-ONLY, because any full-
-   screen first-load overlay covers the LCP hero text and sinks mobile Perf below
-   the 95 gate (R4/R9). Touch / mobile / reduced motion / repeat visit / no-JS
-   never set it (LCP fires on the painted H1). */
-const openingGate = `(function(){try{var m=window.matchMedia;if(m("(min-width:768px)").matches&&m("(pointer:fine)").matches&&!m("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.getItem("jd-seen")){document.documentElement.dataset.preloader="pending"}}catch(e){}})();`;
 
 // Loaded as the VARIABLE font (no static `weight` array) so the wght axis is
 // continuous — required for the footer kinetic-weight statement
@@ -80,18 +68,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      // The pre-paint opening-gate script sets html[data-preloader] before React
-      // hydrates; suppress the (expected, one-level) attribute mismatch warning —
-      // the canonical pattern for pre-hydration <html> mutations (cf. next-themes).
-      suppressHydrationWarning
+      // Lets Next turn off CSS smooth scrolling during route changes (Next 16
+      // no longer does this by default), so new pages start at the top instantly.
+      data-scroll-behavior="smooth"
       className={`${syne.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}
     >
       <body className="font-body">
-        {/* Pre-paint: flip the desktop opening gate before anything paints. */}
-        <script
-          id="jd-opening-init"
-          dangerouslySetInnerHTML={{ __html: openingGate }}
-        />
         {/* Skip link: first focusable element on every page (a11y spec) */}
         <a
           href="#main-content"
@@ -99,18 +81,11 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <SmoothScrollProvider>
-          {/* Static film grain at z-30. */}
-          <FilmGrain />
-          {/* Session-once choreographed opening (z-55 overlay, desktop-gated). */}
-          <OpeningChoreo />
-          <AnchorScroll />
-          <ScrollTriggerLeakCounter />
-          <ScrollProgress />
-          <Header />
-          {children}
-          <Footer />
-        </SmoothScrollProvider>
+        <ScrollTriggerLeakCounter />
+        <ScrollProgress />
+        <Header />
+        {children}
+        <Footer />
       </body>
     </html>
   );

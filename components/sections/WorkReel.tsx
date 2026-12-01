@@ -13,7 +13,7 @@ import { Tag } from "@/components/ui/Tag";
  * Horizontal cinematic work reel (V3 P7 / S6) — the featured projects as a film,
  * not a list. On desktop + motion the section PINS and the vertical wheel drives
  * a lateral journey: a track of full-height panels scrolls horizontally via a
- * scrubbed ScrollTrigger (Lenis stays the single scroll source). Inside each
+ * scrubbed ScrollTrigger on native scroll. Inside each
  * panel the cover and the copy parallax at different rates as the panel crosses
  * the viewport (depth), the cover clip-reveals on entry, and a giant ambient
  * index sits behind it. A progress bar tracks the journey so it never feels

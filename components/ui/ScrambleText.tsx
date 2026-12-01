@@ -4,8 +4,7 @@ import { useRef } from "react";
 import { gsap, useExtraPlugins } from "@/lib/gsap";
 
 /**
- * Scramble-on-hover (new_plan 2.2 / 6.4) — a sitewide echo of the preloader
- * signature. On pointer-enter the glyphs cycle, then resolve left-to-right to
+ * Scramble-on-hover (new_plan 2.2 / 6.4). On pointer-enter the glyphs cycle, then resolve left-to-right to
  * `text`, via the lazy ScrambleText plugin (a no-op until it has loaded). The
  * visible copy is aria-hidden, so the enclosing link/element MUST carry the
  * real accessible name (aria-label). Reduced motion: no-op (text stays static).
