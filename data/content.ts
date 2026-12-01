@@ -1373,7 +1373,8 @@ export const privacyPolicy: LegalPage = {
         "Contact form: your name, email address, budget range, project type and message. That is all the form asks for.",
         "Booking a call: Calendly collects your name, email and, if you choose, what you'd like to talk about. Calendly handles that booking under its own privacy policy.",
         "Email and WhatsApp: if you write to me directly, I receive what you send.",
-        "This site sets no cookies of its own and runs no analytics or advertising trackers.",
+        "Visit statistics: Cloudflare Web Analytics counts anonymous visits (pages viewed, referring site, country and page speed). It sets no cookies and doesn't identify you.",
+        "This site sets no cookies of its own and runs no advertising trackers.",
       ],
     },
     {
