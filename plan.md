@@ -146,10 +146,10 @@ sidebar link.
 
 | | Item | Owner | Notes |
 |---|---|---|---|
-| ⬜ | Google Search Console: verify `jay.vectanix.com`, submit the fixed sitemap | Jay | The site looks unindexed |
-| ⬜ | Canonical tags; JSON-LD `Person`, `ProfessionalService`, `BreadcrumbList`; `Article` per case study. No self-review star markup | Code | |
-| ⬜ | Per-case-study OG image showing the headline metric | Code | |
-| ⬜ | Sitemap `lastmod` from real dates, not build time | Code | |
+| ⬜ | Google Search Console: verify `jay.vectanix.com`, submit the fixed sitemap | Jay | The site looks unindexed. Do it after redeploying (so the live sitemap has the real domain). Steps in the 2026-12-01 Phase 5 summary |
+| ✅ | Canonical tags; JSON-LD `Person`, `ProfessionalService`, `BreadcrumbList`; `Article` per case study. No self-review star markup | Code | 2026-12-01: canonicals since P0. `lib/structured-data.ts`: site-wide `WebSite` + `Person` + `ProfessionalService` graph, `BreadcrumbList` below home, `Article` per case study and note. Validated on all 19 routes (parses, required fields, images 200, no ratings) |
+| ✅ | Per-case-study OG image showing the headline metric | Code | 2026-12-01: `app/work/[slug]/opengraph-image.tsx` via shared `lib/og-card.tsx`; no-number projects show their outcome line |
+| ✅ | Sitemap `lastmod` from real dates, not build time | Code | 2026-12-01: from dates in the data (`contentDates`, project `datePublished`/`dateModified`, note and legal dates). **Bump the date when you change a page's copy** |
 
 ### Waiting on Jay (content)
 
