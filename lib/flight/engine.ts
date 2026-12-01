@@ -99,8 +99,13 @@ export type FlightEngineOptions = {
   getScroll?: () => number;
   /** Scroll to an absolute document position through the active authority. */
   scrollTo?: (y: number, immediate: boolean) => void;
-  /** Fires when the SETTLED station changes — drives the URL hash. Never per-frame. */
-  onStation?: (index: number, item: FlightItem) => void;
+  /**
+   * Fires when the SETTLED station changes — drives the URL hash. Never
+   * per-frame. `null` means the camera left the station span (still in the
+   * intro, past the last station, or the flight is off-screen), so the page
+   * can clear the hash: a reload there must not jump into the flight.
+   */
+  onStation?: (index: number | null, item: FlightItem | null) => void;
   /**
    * Dev FPS overlay target, read LAZILY: the overlay is mounted from an effect
    * (after the URL flag is read), so it does not exist when the engine does.
@@ -193,6 +198,8 @@ export class FlightEngine {
   private fine = true;
   private mobile = false;
   private settled = -1;
+  /** Camera is inside the station span (see onStation). Set once per frame. */
+  private inFlight = false;
   private frameCount = 0;
 
   /** Hyperspace burst, 0..1, decaying — fired by a multi-station jump. */
@@ -798,11 +805,19 @@ export class FlightEngine {
       this.killBoot();
     }
 
+    const past = fp >= 1 && sy > this.sectionTop + this.range + this.vh * 0.35;
+    // Outside the station span the URL must not name a station (FL-01). This
+    // runs before the park checks, so the frame that parks still clears it.
+    this.inFlight = this.onScreen && !this.mobile && fp > LEAD && !past;
+    if (!this.inFlight && this.settled !== -1) {
+      this.settled = -1;
+      this.opt.onStation?.(null, null);
+    }
+
     // ---- park conditions: stop scheduling entirely ----
     if (this.mobile) return false; // below the breakpoint the list carries the page
     if (!this.onScreen) return false; // canvas out of view
 
-    const past = fp >= 1 && sy > this.sectionTop + this.range + this.vh * 0.35;
     if (past) {
       if (!this.parked) {
         this.parked = true;
@@ -1208,18 +1223,20 @@ export class FlightEngine {
       if (!dot) continue;
       const active = i === nearest && nearestEnv > 0.35;
       const near = Math.abs(u - i) < 1.6;
-      this.sv(dot, "color", active ? "var(--accent-cyan)" : near ? "var(--ink-dim)" : "var(--muted)");
+      // Idle ticks: --ink-dim at >= 0.5 opacity keeps them >= 3:1 (FL-13; the
+      // old var(--muted) never existed, so they silently inherited ink).
+      this.sv(dot, "color", active ? "var(--accent-cyan)" : "var(--ink-dim)");
       const num = dot.firstElementChild as HTMLElement | null;
       const tick = dot.lastElementChild as HTMLElement | null;
       this.sv(num, "opacity", active ? "1" : "0");
       // scaleX, never width — the rail must stay on the compositor.
       this.sv(tick, "transform", `scaleX(${active ? 1 : near ? 0.65 : 0.4})`);
       if (active) this.sv(dot, "opacity", this.beacons[i].dim.toFixed(2));
-      else this.sv(dot, "opacity", Math.max(0.35, this.beacons[i].dim).toFixed(2));
+      else this.sv(dot, "opacity", Math.max(0.5, this.beacons[i].dim).toFixed(2));
     }
 
     // Settled-station callback (deep links). Fires on CHANGE only, never per frame.
-    if (nearestEnv > 0.6 && nearest !== this.settled) {
+    if (this.inFlight && nearestEnv > 0.6 && nearest !== this.settled) {
       this.settled = nearest;
       this.opt.onStation?.(nearest, this.beacons[nearest].item);
     }

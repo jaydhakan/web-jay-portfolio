@@ -56,7 +56,7 @@ export function CTABanner() {
           {banner.altContact}{" "}
           <a
             href={`mailto:${siteConfig.email}`}
-            className="rounded font-medium text-accent transition-colors duration-200 hover:text-ink"
+            className="link-inline font-medium"
           >
             {siteConfig.email}
           </a>
@@ -65,7 +65,7 @@ export function CTABanner() {
             href={siteConfig.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded font-medium text-accent transition-colors duration-200 hover:text-ink"
+            className="link-inline font-medium"
           >
             {banner.whatsappLabel}
           </a>

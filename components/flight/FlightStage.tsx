@@ -35,8 +35,12 @@ export type FlightStageProps = {
   /** Copy for the intro headline. */
   eyebrow: string;
   headline: readonly [string, string];
-  /** h1 on /work (the flight IS the page header); h2 on /about (h1 is above). */
-  headingLevel?: "h1" | "h2";
+  /**
+   * h2 on /about (its h1 is above). On /work the intro is a styled `p`: the
+   * stage is display:none below 680px, so the page's h1 lives in the list
+   * heading instead, which every viewport and screen reader gets (FL-03).
+   */
+  headingLevel?: "h2" | "p";
   /** Category filter — omit for /about. */
   filter?: FlightFilter;
   /** Anchor of the fallback list, for the skip link. */
@@ -48,7 +52,7 @@ export function FlightStage({
   items,
   eyebrow,
   headline,
-  headingLevel = "h1",
+  headingLevel = "h2",
   filter,
   fallbackId,
   className,
@@ -113,10 +117,12 @@ export function FlightStage({
   /**
    * Keep the URL pointed at the station in view, so the address bar is always
    * shareable. replaceState (never pushState) — flying must not fill the
-   * history stack with nine entries you then have to back out of.
+   * history stack with nine entries you then have to back out of. Outside the
+   * station span (`null`: the intro, below the flight, off-screen) the hash is
+   * cleared, so a reload there stays where the reader was (FL-01).
    */
-  const onStation = useCallback((index: number) => {
-    const hash = `#station-${index + 1}`;
+  const onStation = useCallback((index: number | null) => {
+    const hash = index === null ? "" : `#station-${index + 1}`;
     if (window.location.hash !== hash) {
       window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}${hash}`);
     }

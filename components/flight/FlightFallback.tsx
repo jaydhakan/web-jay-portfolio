@@ -29,11 +29,11 @@ export function FlightFallback({
   eyebrow: string;
   heading: string;
   blurb: string;
-  /** h2 when the page already owns an h1 above the flight. */
-  headingLevel?: "h2" | "h3";
+  /** h1 on /work (the page's only h1, FL-03); h2 when the page owns an h1. */
+  headingLevel?: "h1" | "h2" | "h3";
 }) {
   const Heading = headingLevel;
-  const Item = headingLevel === "h2" ? "h3" : "h4";
+  const Item = headingLevel === "h1" ? "h2" : headingLevel === "h2" ? "h3" : "h4";
 
   return (
     <section
@@ -68,7 +68,7 @@ export function FlightFallback({
                 </span>
               </span>
               {item.metric && (
-                <span className="shrink-0 whitespace-nowrap font-mono text-[15px] font-semibold text-accent-cyan">
+                <span className="basis-full font-mono text-[15px] font-semibold text-accent-cyan sm:basis-auto sm:shrink-0">
                   {item.metric}
                 </span>
               )}

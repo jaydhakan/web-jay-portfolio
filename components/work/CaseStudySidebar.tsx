@@ -23,20 +23,52 @@ export function CaseStudySidebar({ title, items }: CaseStudySidebarProps) {
   const listRef = useRef<HTMLUListElement>(null);
   const indicatorRef = useRef<HTMLSpanElement>(null);
 
+  /* Active = the LAST section (in document order) inside the top 40% of the
+     viewport, so the one being entered wins over the one being left. At the
+     very bottom of the page the last section is forced: a short final section
+     ("The Results") can never reach that band on its own (CS-00). */
   useEffect(() => {
+    const visible = new Set<string>();
+    let atBottom = false;
+    const pick = () => {
+      if (atBottom) return setActiveId(items[items.length - 1]?.id ?? null);
+      for (let i = items.length - 1; i >= 0; i--) {
+        if (visible.has(items[i].id)) return setActiveId(items[i].id);
+      }
+    };
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) setActiveId(entry.target.id);
+          if (entry.isIntersecting) visible.add(entry.target.id);
+          else visible.delete(entry.target.id);
         }
+        pick();
       },
-      { rootMargin: "-25% 0px -65% 0px" },
+      { rootMargin: "0px 0px -60% 0px" },
     );
     for (const item of items) {
       const el = document.getElementById(item.id);
       if (el) observer.observe(el);
     }
-    return () => observer.disconnect();
+    let raf = 0;
+    const onScroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const root = document.documentElement;
+        const bottom = window.scrollY + window.innerHeight >= root.scrollHeight - 2;
+        if (bottom !== atBottom) {
+          atBottom = bottom;
+          pick();
+        }
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(raf);
+    };
   }, [items]);
 
   // Slide the accent indicator to the active item.

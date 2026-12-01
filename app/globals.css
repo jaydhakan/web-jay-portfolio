@@ -232,6 +232,20 @@ html {
     box-shadow: 0 1px 0 0 var(--line);
   }
 
+  /* Links inside sentences (DS-02, WCAG 1.4.1): an underline, not colour
+     alone, tells them apart from the surrounding text. */
+  .link-inline {
+    color: var(--accent);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in oklab, var(--accent) 40%, transparent);
+    text-underline-offset: 0.2em;
+    transition: text-decoration-color 150ms ease;
+  }
+  .link-inline:hover {
+    text-decoration-color: currentColor;
+  }
+
   .surface-card {
     position: relative;
     border-radius: 18px;

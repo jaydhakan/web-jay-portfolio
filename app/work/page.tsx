@@ -13,9 +13,10 @@ export const metadata: Metadata = pageMetadata({ path: "/work", ...seo.work });
 /**
  * /work — The Flight.
  *
- * The flight IS the page header here, so its intro carries the page's only h1.
- * Below it, <FlightFallback> is always in the DOM: it is the accessible,
- * no-JS, sub-680px and skip-link destination, never conditionally removed.
+ * The flight is the visual page header, but its intro is a styled `p`: the
+ * stage is display:none below 680px, so the h1 is the list heading, which
+ * every viewport gets (FL-03). <FlightFallback> is always in the DOM: it is
+ * the accessible, no-JS, sub-680px and skip-link destination.
  */
 export default function WorkPage() {
   return (
@@ -25,7 +26,7 @@ export default function WorkPage() {
         items={workFlightItems}
         eyebrow={workFlightCopy.eyebrow}
         headline={workFlightCopy.headline}
-        headingLevel="h1"
+        headingLevel="p"
         filter={workFlightFilter}
         fallbackId="work-index"
         />
@@ -36,6 +37,7 @@ export default function WorkPage() {
         items={workFlightItems}
         eyebrow={workFlightCopy.indexEyebrow}
           heading={workFlightCopy.indexHeading}
+          headingLevel="h1"
           blurb={workFlightCopy.indexBlurb}
         />
       </div>

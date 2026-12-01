@@ -259,20 +259,17 @@ export const impact = {
   },
   stats: [
     {
-      value: 30,
-      suffix: "×",
+      value: "20–30×",
       label: "cheaper farm credit assessments",
       context: "a $40–70 agronomist visit becomes a scored decision in under a minute",
     },
     {
-      value: 500,
-      suffix: "×",
+      value: "500×",
       label: "fewer portal logins",
       context: "for compliance checks, 500 clients screened in one session",
     },
     {
-      value: 95,
-      suffix: "%",
+      value: "95%",
       label: "faster content production",
       context: "for an AI content SaaS I led, with SEO scores up from 45 to 85+",
     },
@@ -1256,6 +1253,21 @@ export const sections = {
     subheading:
       "From voice agents to calibrated ML models: this is what I design, lead, and ship.",
     viewAll: { label: "Explore Services", href: "/services" },
+    /** Bento proof figures. Real (confirmed by Jay, 2026-12-01, Q4); each
+        names the build it comes from in `alsoBuilt`. */
+    proof: {
+      live: {
+        status: "Live in production",
+        value: "15M+",
+        label: "queries handled per day, at",
+        uptime: "99.9% uptime",
+        source: "High-throughput search API",
+      },
+      chatbots: {
+        label: "deploys in minutes",
+        source: "1-click WhatsApp & web chatbot creator",
+      },
+    },
   },
   process: {
     eyebrow: "MY PROCESS",

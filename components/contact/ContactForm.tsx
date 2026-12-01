@@ -124,7 +124,7 @@ export function ContactForm() {
               {contact.responseTime}. If it&apos;s urgent, reach me at{" "}
               <a
                 href={`mailto:${siteConfig.email}`}
-                className="font-medium text-accent hover:text-ink"
+                className="link-inline font-medium"
               >
                 {siteConfig.email}
               </a>
@@ -301,7 +301,6 @@ export function ContactForm() {
                 "text-[1rem] font-semibold text-white",
                 "transition-[scale,filter,box-shadow,opacity] duration-[520ms] ease-spring",
                 "hover:shadow-glow hover:brightness-110 active:scale-[0.97] active:duration-100 active:ease-out",
-                "focus-visible:outline-none",
                 "disabled:pointer-events-none disabled:opacity-60",
               )}
             >

@@ -6,6 +6,7 @@ import { siteUrl } from "@/lib/site";
 import { hasVisibleNotes } from "@/lib/notes";
 import { JsonLd } from "@/lib/json-ld";
 import { siteGraph } from "@/lib/structured-data";
+import { hex } from "@/lib/tokens";
 import { Analytics } from "@/components/analytics/Analytics";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -61,7 +62,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b0b11",
+  themeColor: hex.base,
 };
 
 export default function RootLayout({

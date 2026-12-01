@@ -30,7 +30,7 @@ export function FlightCanvas({
   rootRef: React.RefObject<HTMLElement | null>;
   items: FlightItem[];
   filter: string;
-  onStation?: (index: number, item: FlightItem) => void;
+  onStation?: (index: number | null, item: FlightItem | null) => void;
   engineRef?: React.RefObject<FlightEngine | null>;
   debug?: boolean;
 }) {

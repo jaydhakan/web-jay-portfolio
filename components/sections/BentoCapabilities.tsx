@@ -5,7 +5,6 @@ import { cn } from "@/lib/utils";
 import { RevealText } from "@/components/motion/RevealText";
 import { VelocityText } from "@/components/motion/VelocityText";
 import { ClipReveal } from "@/components/motion/ClipReveal";
-import { Counter } from "@/components/motion/Counter";
 
 /**
  * "What I Build" bento (P4 / Big Swing 4) — the home's capability showcase. A
@@ -201,6 +200,7 @@ export function BentoCapabilities() {
   const pipelines = byKey("pipelines");
   const apis = byKey("apis");
   const chatbots = byKey("chatbots");
+  const proof = sections.capabilities.proof;
 
   return (
     <section className="py-24 lg:py-32">
@@ -241,32 +241,19 @@ export function BentoCapabilities() {
             <CapabilityBody cap={agents} href={sections.capabilities.viewAll.href} />
           </article>
 
-          {/* Live metric tile */}
+          {/* Live metric tile. Figures and their source: content.ts sections.capabilities.proof */}
           <article className={cn(tileBase, "min-h-[13.5rem] justify-between sm:col-span-2")}>
             <TopHighlight />
             <div className="flex items-center gap-2">
-              <span className="size-2 animate-pulse-dot rounded-full bg-ok" />
-              <span className="font-mono text-[0.65rem] uppercase tracking-[0.2em] text-ink-dim">
-                Live in production
+              <span aria-hidden className="size-2 rounded-full bg-ok" />
+              <span className="font-mono text-xs uppercase tracking-[0.1em] text-ink-dim">
+                {proof.live.status}
               </span>
             </div>
-            <svg
-              viewBox="0 0 240 60"
-              aria-hidden
-              preserveAspectRatio="none"
-              className="pointer-events-none absolute inset-x-0 bottom-16 h-12 w-full text-accent/25"
-            >
-              <polyline
-                points="0,48 24,40 48,44 72,30 96,34 120,20 144,26 168,12 192,18 216,6 240,10"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-              />
-            </svg>
             <div className="relative">
-              <Counter value={15} suffix="M+" className="font-display text-5xl font-bold text-ink" />
+              <p className="font-display text-5xl font-bold text-ink tabular-nums">{proof.live.value}</p>
               <p className="mt-1 text-sm text-ink-dim">
-                queries handled per day, at <span className="text-ok">99.9% uptime</span>
+                {proof.live.label} <span className="text-ok">{proof.live.uptime}</span>
               </p>
             </div>
           </article>
@@ -295,7 +282,7 @@ export function BentoCapabilities() {
               <div className="flex items-center gap-2 rounded-full bg-base px-4 py-2.5 ring-1 ring-white/[0.06]">
                 <TypingDots />
               </div>
-              <span className="font-mono text-xs text-ink-dim">deploys in minutes</span>
+              <span className="font-mono text-xs text-ink-dim">{proof.chatbots.label}</span>
             </div>
           </article>
         </ClipReveal>

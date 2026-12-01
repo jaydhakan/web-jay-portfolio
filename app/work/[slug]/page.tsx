@@ -208,7 +208,9 @@ export default async function CaseStudyPage({ params }: PageProps) {
                   className="mt-10 grid grid-cols-2 gap-x-8 gap-y-12"
                 >
                   {caseStudy.results.map((stat) => (
-                    <div key={stat.label}>
+                    // dt before dd (valid <dl>, term read first); reversed visually.
+                    <div key={stat.label} className="flex flex-col-reverse">
+                      <dt className="mt-3 text-sm leading-snug text-ink-dim">{stat.label}</dt>
                       <dd className="whitespace-nowrap font-mono text-[clamp(2.25rem,6vw,3.75rem)] font-semibold leading-none tracking-tight text-accent">
                         <Counter
                           value={stat.value}
@@ -217,7 +219,6 @@ export default async function CaseStudyPage({ params }: PageProps) {
                           decimals={stat.decimals}
                         />
                       </dd>
-                      <dt className="mt-3 text-sm leading-snug text-ink-dim">{stat.label}</dt>
                     </div>
                   ))}
                 </ScrubReveal>

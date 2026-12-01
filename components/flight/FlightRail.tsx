@@ -33,7 +33,7 @@ export function FlightRail({
           onClick={() => onJump(i)}
           aria-label={`Fly to station ${i + 1}: ${item.title}`}
           title={item.title}
-          className="flex cursor-pointer items-center justify-end gap-2.5 border-none bg-transparent py-2.5 pl-4 font-mono text-[9.5px] font-semibold tracking-[0.14em] text-muted transition-colors duration-300 hover:text-accent-cyan focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          className="flex cursor-pointer items-center justify-end gap-2.5 border-none bg-transparent py-2.5 pl-4 font-mono text-[9.5px] font-semibold tracking-[0.14em] text-ink-dim transition-colors duration-300 hover:text-accent-cyan focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         >
           <span className="opacity-0 transition-opacity duration-300">{item.num}</span>
           <span className="block h-0.5 w-10 origin-right scale-x-[0.4] rounded-sm bg-current transition-transform duration-[350ms] ease-[cubic-bezier(.16,1,.3,1)]" />

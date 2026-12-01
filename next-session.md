@@ -1,7 +1,7 @@
 # next-session.md: full UI / UX / motion audit and fix plan
 
 **Stamp:** written 2026-12-01 against commit `8a02afe`. Before you start, run `git log 8a02afe..HEAD --stat`. If the files below have changed since, re-check each finding's line numbers first.
-**Status:** audit only. No source file has been changed.
+**Status:** executing on branch `ui-overhaul`, one commit per batch. Progress is in the §11 Status column; notes per batch are in §12.
 **Relationship to `plan.md`:** `plan.md` stays the master roadmap. This file is the detailed frontend backlog. As batches land, tick them off here and record them in `plan.md` §2 / §7. Delete this file when it's empty.
 
 ---
@@ -81,12 +81,12 @@
 
 | ID | Sev | Where | Finding | Fix |
 |---|---|---|---|---|
-| BR-01 | **P0** | `app/favicon.ico` `[live]` | The favicon is Vercel's logo, on every tab, bookmark, search result and link preview. | Replace it with Jay's own mark (Q9). Use Next.js file conventions: `app/icon.svg` (scalable, modern browsers) plus a new `app/favicon.ico` (16 + 32 + 48 px, for old browsers and crawlers) generated from the same artwork. Delete the old file. The mark must read at 16 px: a bold "JD" monogram (Syne 700) in `--ink` on `--accent-solid`, or the reverse on `--base`, with a ~20% rounded square. |
-| BR-02 | P1 | missing `app/apple-icon.png` `[live]` | iOS home screen, iMessage and many link-preview crawlers look for `apple-touch-icon` (180×180) and currently get a 404. | `app/apple-icon.png` 180×180, the same mark, solid background (iOS adds its own rounding; no transparency). |
-| BR-03 | P2 | missing `app/manifest.ts` | No web manifest, so Android/Chrome "Add to home screen" and some crawlers have no icons. | `app/manifest.ts`: name "Jay Dhakan, AI Lead & Team Lead", short_name "Jay Dhakan", `background_color`/`theme_color` = the corrected `--base` hex (DS-21), icons 192 + 512 PNG (`purpose: "any"`) + a 512 maskable with ~20% safe padding. |
-| BR-04 | P2 | `app/layout.tsx:64` | `themeColor: "#0b0b11"` uses the stale hex twin (DS-21); the real `--base` is `#090a0f`. Mobile browser chrome is slightly off. | Import from `lib/tokens.ts` (DS-21). |
-| BR-05 | P2 | share previews | Messaging apps cache previews per URL for days or weeks. After deploying, previews already shared won't change on their own. | After the deploy, Jay refreshes the caches: LinkedIn Post Inspector (`linkedin.com/post-inspector`) and Facebook Sharing Debugger "Scrape Again" (WhatsApp uses Meta's cache). New shares pick up the new icon; for a quick test, share `https://jay.vectanix.com/?v=2`. |
-| BR-06 | P3 | `vercel.json` | Leftover from Vercel hosting. The site now runs in Docker and these headers already come from `next.config.mjs`. Harmless, but it's dead config that keeps Vercel in the repo. | Delete `vercel.json` after confirming `next.config.mjs` sets the same three headers (it sets a stricter set). |
+| ~~BR-01~~ | **P0** | `app/favicon.ico` `[live]` | The favicon is Vercel's logo, on every tab, bookmark, search result and link preview. | Replace it with Jay's own mark (Q9). Use Next.js file conventions: `app/icon.svg` (scalable, modern browsers) plus a new `app/favicon.ico` (16 + 32 + 48 px, for old browsers and crawlers) generated from the same artwork. Delete the old file. The mark must read at 16 px: a bold "JD" monogram (Syne 700) in `--ink` on `--accent-solid`, or the reverse on `--base`, with a ~20% rounded square. |
+| ~~BR-02~~ | P1 | missing `app/apple-icon.png` `[live]` | iOS home screen, iMessage and many link-preview crawlers look for `apple-touch-icon` (180×180) and currently get a 404. | `app/apple-icon.png` 180×180, the same mark, solid background (iOS adds its own rounding; no transparency). |
+| ~~BR-03~~ | P2 | missing `app/manifest.ts` | No web manifest, so Android/Chrome "Add to home screen" and some crawlers have no icons. | `app/manifest.ts`: name "Jay Dhakan, AI Lead & Team Lead", short_name "Jay Dhakan", `background_color`/`theme_color` = the corrected `--base` hex (DS-21), icons 192 + 512 PNG (`purpose: "any"`) + a 512 maskable with ~20% safe padding. |
+| ~~BR-04~~ | P2 | `app/layout.tsx:64` | `themeColor: "#0b0b11"` uses the stale hex twin (DS-21); the real `--base` is `#090a0f`. Mobile browser chrome is slightly off. | Import from `lib/tokens.ts` (DS-21). |
+| ~~BR-05~~ | P2 | share previews | Messaging apps cache previews per URL for days or weeks. After deploying, previews already shared won't change on their own. | After the deploy, Jay refreshes the caches: LinkedIn Post Inspector (`linkedin.com/post-inspector`) and Facebook Sharing Debugger "Scrape Again" (WhatsApp uses Meta's cache). New shares pick up the new icon; for a quick test, share `https://jay.vectanix.com/?v=2`. |
+| ~~BR-06~~ | P3 | `vercel.json` | Leftover from Vercel hosting. The site now runs in Docker and these headers already come from `next.config.mjs`. Harmless, but it's dead config that keeps Vercel in the repo. | Delete `vercel.json` after confirming `next.config.mjs` sets the same three headers (it sets a stricter set). |
 
 **Verify BR-01…03:**
 - `curl -s https://localhost…/ | grep -E 'rel="(icon|apple-touch-icon|manifest)"'` shows all three.
@@ -98,7 +98,7 @@
 
 | ID | Sev | Where | Finding | Fix |
 |---|---|---|---|---|
-| G-01 | P1 | `app/about/page.tsx:53`, `app/services/page.tsx:69-73`, `components/motion/ScrambleHeading.tsx` | The page **H1** shows `-_+[O+ <<[/]>>…` glyph noise for 1+ s. It's a "hacker" costume on the page's most important text. | Plain `<h1>` with the same classes. Delete `ScrambleHeading.tsx`. |
+| ~~G-01~~ | P1 | `app/about/page.tsx:53`, `app/services/page.tsx:69-73`, `components/motion/ScrambleHeading.tsx` | The page **H1** shows `-_+[O+ <<[/]>>…` glyph noise for 1+ s. It's a "hacker" costume on the page's most important text. | Plain `<h1>` with the same classes. Delete `ScrambleHeading.tsx`. |
 | G-02 | P1 | `components/sections/Hero.tsx:23,35` | H1 written as 2 lines renders as 4 at 1440 px because `max-w-2xl` (672 px) is too narrow for 78 px Syne. The proof labels wrap to 3 lines. | Move `max-w-2xl` off the wrapper onto the sub, CTA and proof blocks. H1 `max-w-[17ch] text-(--text-display)`. Remove the unused `overflow-hidden pb-[0.12em]` line masks (:39, :42). Verify 2 lines at 1280/1440/1920. |
 | G-03 | P1 | All `RevealText`, `FadeUp`, `ClipReveal` users | Content isn't readable until a long GSAP reveal finishes. Above-the-fold items paint, vanish on hydration, then fade back (CV-13). | §4 motion grammar: one `FadeUp` (opacity + 8 px, 400 ms, `power3.out`, start `top 90%`). Above the fold: CSS `.anim-rise` or nothing. |
 | G-04 | P2 | Home | 14 distinct font sizes on one page; 75 of 156 text nodes are **14 px**. Body copy on a marketing page should be 16–17 px. | §5 type scale: body `text-base`/`text-lg`; `text-sm` only for meta. |
@@ -113,10 +113,10 @@
 
 | ID | Sev | Where | Finding | Fix |
 |---|---|---|---|---|
-| FL-01 | P1 | `FlightStage.tsx:118-123` `[live]` | `onStation` writes `#station-1` as soon as the page loads, so reloading /about lands mid-flight, past the H1, photo and bio. While you read "Also built" the hash stays `#station-13`. | Only `replaceState` when the flight is in view and progress is past the intro window. Clear the hash (`replaceState(null,"",pathname+search)`) above or below the flight. Keep the mount-only deep link (:86). |
+| ~~FL-01~~ | P1 | `FlightStage.tsx:118-123` `[live]` | `onStation` writes `#station-1` as soon as the page loads, so reloading /about lands mid-flight, past the H1, photo and bio. While you read "Also built" the hash stays `#station-13`. | Only `replaceState` when the flight is in view and progress is past the intro window. Clear the hash (`replaceState(null,"",pathname+search)`) above or below the flight. Keep the mount-only deep link (:86). |
 | FL-02 | P1 | `FlightHUD.tsx`, `FlightStage.tsx` sticky stage `[live]` | After the last station, the HUD ("13 / 14 SOCIAL VIDEO DATA PLATFORM") and progress bar sit **on top of the "Also built" heading** on desktop. | Fade the HUD out over the last 5% of progress (the engine already has fp), or end the sticky stage before the list. |
-| FL-03 | P1 | `app/work/page.tsx:24-31` `[live]` | On phones the stage is `display:none`, so the page's only H1 ("14 systems, shipped…") is gone. The visible heading is an H2. Screen readers get no H1. | Make the `FlightFallback` heading the H1 on /work and turn the flight intro into a `<p role="presentation">` styled heading. Or keep the H1 in `.flight-index` and hide it visually on desktop with `sr-only`. |
-| FL-04 | P1 | `FlightFallback.tsx:71` `[live]` | `whitespace-nowrap` metric: "AI companion across chat and voice" runs past the card edge at 375 px. | Drop `whitespace-nowrap`; `basis-full sm:basis-auto` for text metrics. |
+| ~~FL-03~~ | P1 | `app/work/page.tsx:24-31` `[live]` | On phones the stage is `display:none`, so the page's only H1 ("14 systems, shipped…") is gone. The visible heading is an H2. Screen readers get no H1. | Make the `FlightFallback` heading the H1 on /work and turn the flight intro into a `<p role="presentation">` styled heading. Or keep the H1 in `.flight-index` and hide it visually on desktop with `sr-only`. |
+| ~~FL-04~~ | P1 | `FlightFallback.tsx:71` `[live]` | `whitespace-nowrap` metric: "AI companion across chat and voice" runs past the card edge at 375 px. | Drop `whitespace-nowrap`; `basis-full sm:basis-auto` for text metrics. |
 | FL-05 | P2 | `FlightFallback.tsx:70-74` `[live]` | The list shows bare metrics ("25", "100%", "30 min") with **no label**. "25" means nothing. | Render `metricLabel` under the metric (`text-xs text-ink-dim`). |
 | FL-06 | P3 | `/work` phone `[live]` | The category filter exists only inside the hidden flight, so phones can't filter. | Render the same `FilterChip` row above the list on phones. |
 | FL-07 | P1 | engine runway (`lib/flight/engine.ts` + `path.ts`) `[live]` | /work runway **10,620 px** for 14 items; /about **4,140 px** for 5. Founders skim, so later projects go unseen. | Cut per-station spacing 35–40%; cap runway at `n × 55vh`. Re-run `npm test`. |
@@ -125,7 +125,7 @@
 | FL-10 | P2 | `FlightStage.tsx:227-241` | Boot overlay ("JD◆", sweep bar, "PREPARING FLIGHT PATH"): loading theatre for a canvas that builds in under 100 ms. | Delete it; the canvas fades in at 200 ms over the nebula. |
 | FL-11 | P3 | `FlightStage.tsx:173` | Gradient headline text ("Fly through them."), the only one on the site and a template tell. | Solid `text-ink-dim` or `text-accent`. |
 | FL-12 | P2 | `FlightStage.tsx:195-220` `[live]` | Filter pills wrap to 2 rows at 1440 px ("Data Infrastructure" alone), sit over the card zone, are about 33 px tall, use 11 px mono, and the selected state is **cyan** while every other "current" is indigo. | One row. `FilterChip` (§6): `min-h-11 text-sm`, selected = `accent-subtle / accent-edge / text-accent`. Move it into the intro or next to the HUD. |
-| FL-13 | P2 | `engine.ts:1211`; `globals.css:79-81` | `var(--muted)` doesn't exist (only `--color-muted`), so idle rail ticks inherit `ink`. If fixed as written, `muted` would be 2.14:1, below 3:1 for a control. | Define `--ink-decor`; idle ticks `--ink-dim` at ≥0.5 opacity (≥3:1). |
+| ~~FL-13~~ | P2 | `engine.ts:1211`; `globals.css:79-81` | `var(--muted)` doesn't exist (only `--color-muted`), so idle rail ticks inherit `ink`. If fixed as written, `muted` would be 2.14:1, below 3:1 for a control. | Define `--ink-decor`; idle ticks `--ink-dim` at ≥0.5 opacity (≥3:1). |
 | FL-14 | P2 | `FlightRail.tsx:38` | Rail numerals are opacity 0 until active, so the rail is unlabelled ticks; `title` is the only hint. | Show the numeral on hover/focus as well as when active. |
 | FL-15 | P2 | `FlightHUD.tsx:30` + `ScrollProgress.tsx` | Two progress bars at once on /work (global top bar + HUD), each with a different fill. | Hide `ScrollProgress` on Flight pages; HUD fill `bg-accent`. |
 | FL-16 | P2 | `HoloCard.tsx:57,96,124`; `engine.ts:1239-1245` | Coloured zero-offset glows on every card (0 0 60px), plus a 90 px cyan flash on ignite. | `--shadow-float` on all cards; glow (≤24 px, 25%) on the active card only; ignite flash ≤40 px. |
@@ -161,7 +161,7 @@
 | HM-22 | P3 | TrustedBy / Marquee / ImpactStats | Stacked `border-y` give doubled hairlines. | Fixed by §7 order. |
 | HM-23 | P1 | `Marquee.tsx:35,45-54` | Infinite ticker, no pause, duplicates the bento titles, reverses and skews with scroll, and runs every frame for the whole visit. | **Cut the section.** |
 | HM-24 | P2 | `lib/velocity-bus.ts:35-39,74-91`; `VelocityText.tsx` | Velocity bus calls listeners every frame forever; headings visibly lean as you scroll. | Cut `VelocityText` (ImpactStats:22, Bento:210). Bus: stop calling listeners while velocity is 0. |
-| HM-25 | **P0** | `data/content.ts:262` vs `:352,:542` | "30× cheaper" vs the sourced "20–30×". | `value: 30, prefix: "20–"` or static "20–30×". |
+| ~~HM-25~~ | **P0** | `data/content.ts:262` vs `:352,:542` | "30× cheaper" vs the sourced "20–30×". | `value: 30, prefix: "20–"` or static "20–30×". |
 | HM-26 | P2 | `Counter.tsx:33-41` | The final value shows, snaps to 0, then counts up. "21d → 3d" counts **up** 0 → 3, the wrong direction for a reduction. Ranges count through nonsense ("5–0×", CS-02). | **Cut counters** (static numbers). If kept: `fromTo` + `immediateRender`, 0.8 s, skip ranges and prefixes. |
 | HM-27 | P3 | `ImpactStats.tsx:37` | `items-end` across mixed sizes misaligns the baselines. | `items-baseline`; arrow `self-center`. |
 | HM-28 | P3 | `content.ts:248-250` | "Numbers That Held Up in Production / Not vanity metrics." Defensive filler. | "Results from production"; drop the first sentence. |
@@ -170,8 +170,8 @@
 | HM-31 | P2 | `WorkReel.tsx:70-87,127-138,151` | Copy drifts ±14% against the cover while you read it; 9 extra triggers; 11 permanent `will-change` layers. | Cut. |
 | HM-32 | P2 | `FeaturedWork.tsx:16` | Every panel falls back to `MetricCover`, which repeats `result` from the copy column. 5 chips per panel. The strongest story (insurance payer) is dropped by `slice(0,3)`. | Static 2×2 grid, all 4 featured: category, title, result, one line, link. No tech chips. |
 | HM-33 | P3 | `WorkReel.tsx:173` | Hard-coded "View case study", identical link text ×3. | content.ts + `sr-only` title. |
-| HM-34 | P1 | `BentoCapabilities.tsx:245-272,298` | "99.9% uptime", "Live in production" (pulsing), "deploys in minutes" and a sparkline are hard-coded in the component. Jay confirmed the figures are real (Q4). | Move all three figures into `data/content.ts` next to the 15M+ entry (`content.ts:904/911`), with their source project. Delete the sparkline (decorative, not data). Static dot, no pulse. |
-| HM-35 | P2 | `Bento:249` | "Live in production" is 10.4 px. | Goes with HM-34. |
+| ~~HM-34~~ | P1 | `BentoCapabilities.tsx:245-272,298` | "99.9% uptime", "Live in production" (pulsing), "deploys in minutes" and a sparkline are hard-coded in the component. Jay confirmed the figures are real (Q4). | Move all three figures into `data/content.ts` next to the 15M+ entry (`content.ts:904/911`), with their source project. Delete the sparkline (decorative, not data). Static dot, no pulse. |
+| ~~HM-35~~ | P2 | `Bento:249` | "Live in production" is 10.4 px. | Goes with HM-34. |
 | HM-36 | P2 | `Bento:85,96,125` | Agent graph and pipeline lanes animate `stroke-dashoffset` forever (repaint every frame, even off-screen). | `motion-safe:group-hover:` only. |
 | HM-37 | P3 | `Bento:21-26,148` | Motifs no longer match the tiles (API ripples for "Applied ML", typing dots for "LLM & RAG"); cyan glow dot. | Re-match the motifs or use static icons; drop the glow. |
 | HM-38 | P2 | `Bento:35-39,178` | Hover lift −4 px on a 520 ms spring, not reduced-motion gated ("every card lifts" tell). | `bg + ring` only, 150 ms; keep press `scale-[0.985]`. |
@@ -200,9 +200,9 @@
 
 | ID | Sev | Where | Finding | Fix |
 |---|---|---|---|---|
-| CS-00 | P1 | `CaseStudySidebar.tsx` `[live]` | The section tracker stays on "What I Built" even at the very bottom, so "The Results" never activates. | IntersectionObserver `rootMargin:"0px 0px -60% 0px"`, and force the last item when `scrollY + innerHeight ≥ scrollHeight - 2`. |
+| ~~CS-00~~ | P1 | `CaseStudySidebar.tsx` `[live]` | The section tracker stays on "What I Built" even at the very bottom, so "The Results" never activates. | IntersectionObserver `rootMargin:"0px 0px -60% 0px"`, and force the last item when `scrollY + innerHeight ≥ scrollHeight - 2`. |
 | CS-R1 | P2 | `app/work/[slug]/page.tsx` structure `[live]` | Results come last. A skimming founder reads three sections before the outcome. | Add a 2–4 stat "Outcome" strip under the meta row (reuse the results data); keep the full Results section. |
-| CS-01 | P2 | `:210-221` | `<dd>` before `<dt>` in the results `<dl>` is invalid HTML; screen readers read the value before the term. | `<dt>` first; `flex-col-reverse` for the visual order. |
+| ~~CS-01~~ | P2 | `:210-221` | `<dd>` before `<dt>` in the results `<dl>` is invalid HTML; screen readers read the value before the term. | `<dt>` first; `flex-col-reverse` for the visual order. |
 | CS-02 | P2 | `Counter.tsx` + `content.ts:525,562,564,601,681` | Counting ranges show "5–0×", "20–3×", "<0 days" mid-count. | No counter when `prefix` matches `/[–<≤~]/`, or drop counters (HM-26). |
 | CS-03 | P3 | `Counter.tsx:33-41` | Final value shows, snaps to 0, then climbs. | See HM-26. |
 | CS-04 | P2 | `:212` `[suspect]` | `whitespace-nowrap` 36 px results in ~147 px cells at 375 px overflow ("80–100%"). | `text-[clamp(1.875rem,7vw,3.75rem)]`, no `nowrap`; or `grid-cols-1 min-[420px]:grid-cols-2`. |
@@ -240,7 +240,7 @@
 
 | ID | Sev | Where | Finding | Fix |
 |---|---|---|---|---|
-| CV-01 | P1 | `ContactForm.tsx:304` | **No focus ring on Send.** | Use the shared `Button` (DS-20). |
+| ~~CV-01~~ | P1 | `ContactForm.tsx:304` | **No focus ring on Send.** | Use the shared `Button` (DS-20). |
 | CV-02 | P1 | `content.ts:1158` → `services/page.tsx:135` | Advisory "Book a Session" opens the form and pre-fills "Under $5k". | `BookingButton`, or relabel "Ask about advisory". "Book" only on Calendly buttons. |
 | CV-03 | P1 | `services/page.tsx:119-125` `[live]` | The price-sized text is "Fixed scope / Monthly / Per session"; no number or timeline anywhere. | Jay: `fromPrice` + one timeline line per tier. Until then, show the model as a small label, not in the price slot. |
 | CV-04 | P1 | `Faq.tsx:13`, `content.ts:1195-1212` | 8 FAQ answers empty, so the section is hidden. The sprint has no price, so it's hidden too. | Jay: answer at least hours overlap, IP and NDA; set the sprint price. |
@@ -286,11 +286,11 @@
 
 | ID | Sev | Where | Finding | Fix |
 |---|---|---|---|---|
-| DS-01 | P1 | `ContactForm.tsx:297-306` | See CV-01. | – |
-| DS-02 | P1 | CTABanner:57-71; not-found:257-262; error:340-345; ContactForm:125-130 | Inline links in sentences differ by colour only (accent vs ink-dim 1.50:1; WCAG 1.4.1). | `.link-inline`: underline, `decoration-(--accent-edge)`, offset 0.2em. |
+| ~~DS-01~~ | P1 | `ContactForm.tsx:297-306` | See CV-01. | – |
+| ~~DS-02~~ | P1 | CTABanner:57-71; not-found:257-262; error:340-345; ContactForm:125-130 | Inline links in sentences differ by colour only (accent vs ink-dim 1.50:1; WCAG 1.4.1). | `.link-inline`: underline, `decoration-(--accent-edge)`, offset 0.2em. |
 | DS-03 | P2 | Header (5), Footer (5), AvailabilityBadge, WorkReel, case study, Bento, services | Focus drawn with `ring` (box-shadow) + `outline-none`, which **disappears in Windows High Contrast**. | Delete these groups; use the global outline. Stretched cards: `has-[a:focus-visible]:outline-2`. |
 | DS-04 | P2 | `globals.css:290-299` + above | 6 focus implementations; the global rule adds `border-radius:4px`, which reshapes elements when focused. | One `--focus` outline (2 px, offset 3; pills 4); drop that `border-radius`. |
-| DS-05 | P2 | see FL-13 | Undefined `--muted`. | – |
+| ~~DS-05~~ | P2 | see FL-13 | Undefined `--muted`. | – |
 | DS-06 | P2 | `layout.tsx:24-36` | JetBrains Mono loaded at 400/500 only, so 17 places render faux-bold 600/700. DM Sans 300 is loaded and never used. | JetBrains `["400","500","600"]`; mono bold → semibold; drop DM Sans 300. |
 | DS-07 | P2 | `globals.css:235-247` + 15 card sites | `.surface-card` ("ONE card language") is **used 0 times**; cards hand-built with 4 radii, 4 rings, 2 highlights. | Rebuild `.surface-card` / `.surface-card-link` (§5) and use them everywhere. |
 | DS-08 | P2 | 12 values (`ring-white/[0.06]` ×6, `[0.04]`, `[0.05]`, `border-white/[0.14]`, `ring-white/15`, `bg-white/[0.02]`, `[0.04]`, `[0.08]`, `/10`, `/15`) | Hairlines and fills outside the tokens. | `--line-subtle / line / line-control / fill-hover / fill-press / track` (§5). |
@@ -611,19 +611,34 @@ Values come from the design-system review. Existing OKLCH colours don't change; 
 
 Gates for **every** batch (`plan.md` §5): `npm run lint`, `npm test`, `npm run build` green; no horizontal overflow at 375 / 768 / 1440; Accessibility 100; CLS < 0.02. Run a feel-check at 25% speed for any changed motion.
 
-| Batch | Contents | Depends on | Done when |
-|---|---|---|---|
-| **B0: Truth + blockers** | **BR-01…06 (site icon, ask Q9 first)**, HM-25, HM-34 (figures into content.ts, sparkline out), CV-01, DS-02, FL-01, FL-03, FL-04, G-01, CS-00, CS-01, FL-13 | – | No unsourced numbers; Send shows focus; /about reload stays at top; /work has an H1 at 375; no overflow; tracker reaches Results |
-| **B1: Tokens** | §5 block, DS-15 rename (`bg-base` → `bg-canvas` codemod), DS-06 fonts, DS-21 `lib/tokens.ts`, DS-08, DS-18, DS-29 | B0 | `grep -E "white/\[0\.|duration-\[520ms\]|text-\[1rem\]|text-\[9|text-\[10"` returns nothing outside documented exceptions |
-| **B2: Primitives** | §6 seven primitives, DS-03/04/12/13/17/20/23/24/27/33/35/36, CV-30/31 | B1 | One focus style; no `ring` focus; inventory reduced to 7 |
-| **B3: Type + layout system** | DS-07 (`.surface-card` everywhere), DS-09/10/11, DS-14/16/28/30/31/32/37, G-04, HM-52/53 | B1 | Floor 12 px; ≤11 sizes; one card language |
-| **B4: Motion cut + grammar** | §4 CUT list, FadeUp tune, G-02/G-03, HM-15…19/23/24/26/36/38/41/43/45/47/54/55/57/58, CV-12/13/18/34, CS-02/03/08/20, DS-19, G-06, G-09 | B2, Q3 | ≤8 ScrollTriggers on home; nothing readable waits >0.5 s; no infinite loop beside text |
-| **B5: Home restructure** | §7 home order, HM-21/22/27/28/29…33/39/40/44/46/48…51 | B4, Q2, Q7 | Home ≈6,000 px; booking primary in hero and CTA |
-| **B6: Descent Arena** | HM-01…09 | – (parallel with B1–B5) | Canvas idle after the fold; pause toggle; nothing bright behind the H1 |
-| **B7: The Flight** | FL-02, FL-05…12, FL-14…19 | B2, Q1 | Runway ≤ n × 55vh; 12 px floor; "View as list" visible; no boot overlay |
-| **B8: Conversion pages** | CV-02…11, CV-14…17, CV-19, CV-21…29, CV-32, CV-36/37, CV-L1…L3 | B2, Q5, Q6 | Every "Book" opens a calendar; tiers show model + timeline; contact rows ≥44 px |
-| **B9: Case studies + notes** | CS-R1, CS-04…07, CS-09, CS-13…35, CS-32/33 | B3 | Outcome strip on top; next-project thumb filled; notes measure fixed |
-| **B10: Copy + content rules** | All hard-coded strings (FL-18, CS-10/11/12, CV-20, HM-33, about page headings), casing (DS-25, CV-21), copy rewrites (Q7), G-08 | B5, B8 | `grep` for quoted English in `components/**` finds only aria-free tokens |
-| **B11: Verify + record** | Lighthouse every route, mobile + desktop; 375 / 768 / 1440 / 1920; reduced motion; keyboard-only through /work and /contact; Windows High Contrast spot check; a real mid-range Android | all | Numbers recorded in `plan.md` §7; this file deleted |
+| Batch | Contents | Depends on | Done when | Status |
+|---|---|---|---|---|
+| **B0: Truth + blockers** | **BR-01…06 (site icon, ask Q9 first)**, HM-25, HM-34 (figures into content.ts, sparkline out), CV-01, DS-02, FL-01, FL-03, FL-04, G-01, CS-00, CS-01, FL-13 | – | No unsourced numbers; Send shows focus; /about reload stays at top; /work has an H1 at 375; no overflow; tracker reaches Results | **DONE** (2026-12-01) |
+| **B1: Tokens** | §5 block, DS-15 rename (`bg-base` → `bg-canvas` codemod), DS-06 fonts, DS-21 `lib/tokens.ts`, DS-08, DS-18, DS-29 | B0 | `grep -E "white/\[0\.|duration-\[520ms\]|text-\[1rem\]|text-\[9|text-\[10"` returns nothing outside documented exceptions | |
+| **B2: Primitives** | §6 seven primitives, DS-03/04/12/13/17/20/23/24/27/33/35/36, CV-30/31 | B1 | One focus style; no `ring` focus; inventory reduced to 7 | |
+| **B3: Type + layout system** | DS-07 (`.surface-card` everywhere), DS-09/10/11, DS-14/16/28/30/31/32/37, G-04, HM-52/53 | B1 | Floor 12 px; ≤11 sizes; one card language | |
+| **B4: Motion cut + grammar** | §4 CUT list, FadeUp tune, G-02/G-03, HM-15…19/23/24/26/36/38/41/43/45/47/54/55/57/58, CV-12/13/18/34, CS-02/03/08/20, DS-19, G-06, G-09 | B2, Q3 | ≤8 ScrollTriggers on home; nothing readable waits >0.5 s; no infinite loop beside text | |
+| **B5: Home restructure** | §7 home order, HM-21/22/27/28/29…33/39/40/44/46/48…51 | B4, Q2, Q7 | Home ≈6,000 px; booking primary in hero and CTA | |
+| **B6: Descent Arena** | HM-01…09 | – (parallel with B1–B5) | Canvas idle after the fold; pause toggle; nothing bright behind the H1 | |
+| **B7: The Flight** | FL-02, FL-05…12, FL-14…19 | B2, Q1 | Runway ≤ n × 55vh; 12 px floor; "View as list" visible; no boot overlay | |
+| **B8: Conversion pages** | CV-02…11, CV-14…17, CV-19, CV-21…29, CV-32, CV-36/37, CV-L1…L3 | B2, Q5, Q6 | Every "Book" opens a calendar; tiers show model + timeline; contact rows ≥44 px | |
+| **B9: Case studies + notes** | CS-R1, CS-04…07, CS-09, CS-13…35, CS-32/33 | B3 | Outcome strip on top; next-project thumb filled; notes measure fixed | |
+| **B10: Copy + content rules** | All hard-coded strings (FL-18, CS-10/11/12, CV-20, HM-33, about page headings), casing (DS-25, CV-21), copy rewrites (Q7), G-08 | B5, B8 | `grep` for quoted English in `components/**` finds only aria-free tokens | |
+| **B11: Verify + record** | Lighthouse every route, mobile + desktop; 375 / 768 / 1440 / 1920; reduced motion; keyboard-only through /work and /contact; Windows High Contrast spot check; a real mid-range Android | all | Numbers recorded in `plan.md` §7; this file deleted | |
 
 **Jay-only items (run in parallel):** Q1–Q7 answered 2026-12-01 (§10). Still open (Q8): tier prices and timelines; 3+ FAQ answers; sprint price; project screenshots and diagrams (`plan.md` §3); testimonial photos.
+
+---
+
+## 12. Execution log (notes the findings didn't cover)
+
+**B0 (2026-12-01)**
+- Q9 answered: JD monogram. The glyphs are real Syne 700 outlines (not live text), slightly emboldened so they survive 16 px. Files: `app/favicon.ico` (16/32/48), `app/icon.svg`, `app/apple-icon.png` (180, square), `public/icon-192.png`, `public/icon-512.png`, `public/icon-maskable-512.png`, `app/manifest.ts`. All return 200 and appear in `<head>`. **Jay, after the deploy:** run BR-05 (LinkedIn Post Inspector + Facebook Sharing Debugger "Scrape Again").
+- `lib/tokens.ts` was created here (BR-03/04 needed the corrected `--base` hex). B1 points the other hex consumers at it.
+- HM-34: the bento figures live in `sections.capabilities.proof`; each names its `alsoBuilt` source. The impact stats are now static strings (no Counter), so "20–30×" never counts through nonsense.
+- CV-01: only the `focus-visible:outline-none` override was removed, so the global outline shows. Moving Send onto the shared `Button` + `loading` is still DS-20 (B2).
+- DS-02: the line numbers in the finding were stale (`not-found.tsx:68`, `error.tsx:76`). New `.link-inline` class in `globals.css`.
+- FL-01: the engine now reports `null` outside the station span (intro, past the end, off-screen) and FlightStage clears the hash. Verified: no hash on load, `#station-N` while flying, cleared at top and bottom; the `/work#station-3` deep link still lands on station 3.
+- FL-03: the /work flight intro is a styled `<p>`; the list heading is the h1 (visually hidden on desktop once the flight runs, like the rest of the list).
+- **Pre-existing, not B0:** home CLS ≈ 1.98 at ≥768 px during a scripted scroll; every shift is `.reel-root` (the WorkReel pin). Goes away with the reel in B5. The 404 shows CLS 0.01–0.03 at 768/1440; re-check after the B4 motion cuts.
+

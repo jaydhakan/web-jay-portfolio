@@ -68,11 +68,9 @@ export function ImpactStats() {
         >
           {impact.stats.map((stat) => (
             <li key={stat.label} className="bg-base p-8 lg:p-10">
-              <Counter
-                value={stat.value}
-                suffix={stat.suffix}
-                className="font-mono text-[clamp(2.75rem,6vw,3.75rem)] font-semibold leading-none tracking-tight text-ink"
-              />
+              <p className="font-mono text-[clamp(2.75rem,6vw,3.75rem)] font-semibold leading-none tracking-tight text-ink tabular-nums">
+                {stat.value}
+              </p>
               <p className="mt-5 font-display text-[1rem] font-semibold text-ink">{stat.label}</p>
               <p className="mt-1.5 text-sm leading-relaxed text-ink-dim">{stat.context}</p>
             </li>

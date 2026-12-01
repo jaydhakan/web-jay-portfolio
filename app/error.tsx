@@ -73,7 +73,7 @@ export default function Error({
         Or reach me at{" "}
         <a
           href={`mailto:${siteConfig.email}`}
-          className="rounded text-accent transition-colors duration-200 hover:text-ink"
+          className="link-inline"
         >
           {siteConfig.email}
         </a>
