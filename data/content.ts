@@ -1295,6 +1295,23 @@ export const sections = {
   },
 };
 
+// ─────────────────────────────────────────────────────────────── Notes ──
+// UI copy for /notes. The articles themselves live in data/notes.ts.
+
+export const notesCopy = {
+  navLabel: "Notes",
+  eyebrow: "NOTES",
+  heading: "How I Think About AI Systems",
+  intro:
+    "Short write-ups from real projects: the design decision, the tradeoff behind it, and what it bought. Client details stay out; the engineering stays in.",
+  readingTime: "min read",
+  publishedPrefix: "Published",
+  updatedPrefix: "Updated",
+  backLabel: "All notes",
+  relatedLabel: "Read the case study",
+  draftBanner: "Draft: visible only in local development, never on the live site.",
+};
+
 // ─────────────────────────────────────────────────────── Privacy & terms ──
 // DRAFTS. Each page (and its footer link and sitemap entry) stays off the site
 // until `published` is true. Lines marked [JAY: …] need Jay's facts first.

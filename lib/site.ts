@@ -28,12 +28,22 @@ export function pageMetadata({
   title,
   description,
   type = "website",
+  ownShareImage = false,
+  publishedTime,
+  modifiedTime,
 }: {
   path: string;
   title: string;
   description: string;
   type?: "website" | "article";
+  /** True when the route has its own opengraph-image file: leave the image
+      fields out so that file supplies them. */
+  ownShareImage?: boolean;
+  /** ISO dates for type "article". */
+  publishedTime?: string;
+  modifiedTime?: string;
 }): Metadata {
+  const images = ownShareImage ? {} : { images: [defaultShareImage] };
   return {
     title,
     description,
@@ -45,8 +55,9 @@ export function pageMetadata({
       siteName: siteConfig.name,
       locale: "en_US",
       type,
-      images: [defaultShareImage],
+      ...images,
+      ...(publishedTime ? { publishedTime, modifiedTime: modifiedTime ?? publishedTime } : {}),
     },
-    twitter: { card: "summary_large_image", title, description, images: [defaultShareImage] },
+    twitter: { card: "summary_large_image", title, description, ...images },
   };
 }

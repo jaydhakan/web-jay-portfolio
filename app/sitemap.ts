@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/lib/site";
 import { privacyPolicy, projects, termsOfUse } from "@/data/content";
+import { publishedNotes } from "@/lib/notes";
 
 const base = siteUrl;
 
@@ -25,5 +26,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...pages, ...caseStudies];
+  const notes = publishedNotes();
+  const notePages: MetadataRoute.Sitemap = [
+    ...(notes.length > 0 ? [{ url: `${base}/notes`, lastModified: new Date(notes.map((n) => n.updated ?? n.date).sort().at(-1)!), changeFrequency: "monthly" as const, priority: 0.7 }] : []),
+    ...notes.map((n) => ({
+      url: `${base}/notes/${n.slug}`,
+      lastModified: new Date(n.updated ?? n.date),
+      changeFrequency: "yearly" as const,
+      priority: 0.6,
+    })),
+  ];
+
+  return [...pages, ...caseStudies, ...notePages];
 }

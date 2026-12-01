@@ -3,6 +3,7 @@ import { Syne, DM_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { seo, siteConfig } from "@/data/content";
 import { siteUrl } from "@/lib/site";
+import { hasVisibleNotes } from "@/lib/notes";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
@@ -83,9 +84,9 @@ export default function RootLayout({
         </a>
         <ScrollTriggerLeakCounter />
         <ScrollProgress />
-        <Header />
+        <Header showNotes={hasVisibleNotes()} />
         {children}
-        <Footer />
+        <Footer showNotes={hasVisibleNotes()} />
       </body>
     </html>
   );

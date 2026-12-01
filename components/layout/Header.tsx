@@ -7,17 +7,24 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { SlideText } from "@/components/ui/SlideText";
-import { profile, siteConfig } from "@/data/content";
+import { notesCopy, profile, siteConfig } from "@/data/content";
 import { cn } from "@/lib/utils";
 
-const navLinks = [
+const baseNavLinks = [
   { label: "Work", href: "/work" },
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Contact", href: "/contact" },
-] as const;
+];
 
-export function Header() {
+const notesLink = { label: notesCopy.navLabel, href: "/notes" };
+
+/** `showNotes` comes from the server layout: the Notes link appears only once
+    at least one note is visible (published, or any note in `next dev`). */
+export function Header({ showNotes = false }: { showNotes?: boolean }) {
+  const navLinks = showNotes
+    ? [...baseNavLinks.slice(0, 3), notesLink, baseNavLinks[3]]
+    : baseNavLinks;
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -53,7 +60,9 @@ export function Header() {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", measure);
     };
-  }, [pathname]);
+    // navLinks changes only with showNotes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname, showNotes]);
 
   // Scroll-driven chrome (scrolled bg + smart-hide) from native scroll. Read
   // menuOpen via ref so the subscription never needs to re-bind.

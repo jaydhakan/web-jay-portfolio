@@ -6,14 +6,14 @@ import { SlideText } from "@/components/ui/SlideText";
 import { ScrambleText } from "@/components/ui/ScrambleText";
 import { AvailabilityBadge } from "@/components/ui/AvailabilityBadge";
 import { KineticHeadline } from "@/components/ui/KineticHeadline";
-import { siteConfig, profile, privacyPolicy, termsOfUse } from "@/data/content";
+import { notesCopy, siteConfig, profile, privacyPolicy, termsOfUse } from "@/data/content";
 
-const footerNav = [
+const baseFooterNav = [
   { label: "Work", href: "/work" },
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Contact", href: "/contact" },
-] as const;
+];
 
 /** Legal pages appear here only once published (data/content.ts). */
 const legalNav = [
@@ -26,7 +26,11 @@ const iconLinkClasses =
   "active:scale-90 active:duration-100 hover:bg-elevated hover:text-ink focus-visible:outline-none focus-visible:ring-2 " +
   "focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-base";
 
-export function Footer() {
+/** `showNotes`: the Notes link appears only once a note is visible. */
+export function Footer({ showNotes = false }: { showNotes?: boolean }) {
+  const footerNav = showNotes
+    ? [...baseFooterNav.slice(0, 3), { label: notesCopy.navLabel, href: "/notes" }, baseFooterNav[3]]
+    : baseFooterNav;
   const year = new Date().getFullYear();
 
   return (
