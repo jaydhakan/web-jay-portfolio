@@ -1294,6 +1294,107 @@ export const sections = {
   },
 };
 
+// ─────────────────────────────────────────────────────── Privacy & terms ──
+// DRAFTS. Each page (and its footer link and sitemap entry) stays off the site
+// until `published` is true. Lines marked [JAY: …] need Jay's facts first.
+
+export type LegalSection = { heading: string; body: string[] };
+export type LegalPage = {
+  published: boolean;
+  title: string;
+  description: string;
+  updated: string; // ISO date shown as "Last updated"
+  intro: string;
+  sections: LegalSection[];
+};
+
+export const privacyPolicy: LegalPage = {
+  published: false,
+  title: "Privacy Policy",
+  description: "What this site collects when you contact or book a call with Jay Dhakan, and what happens to it.",
+  updated: "2026-12-01",
+  intro:
+    "This site is run by Jay Dhakan [JAY: trading as …, if any], based in India. This page explains what personal data the site collects, why, and what happens to it. Contact: jaydhakan11@gmail.com.",
+  sections: [
+    {
+      heading: "What I collect",
+      body: [
+        "Contact form: your name, email address, budget range, project type and message. That is all the form asks for.",
+        "Booking a call: Calendly collects your name, email and, if you choose, what you'd like to talk about. Calendly handles that booking under its own privacy policy.",
+        "Email and WhatsApp: if you write to me directly, I receive what you send.",
+        "This site sets no cookies of its own and runs no analytics or advertising trackers.",
+      ],
+    },
+    {
+      heading: "Why I use it",
+      body: [
+        "Only to reply to your inquiry, discuss your project and, if we work together, run that engagement. I never sell your data or add you to a mailing list.",
+      ],
+    },
+    {
+      heading: "Who processes it",
+      body: [
+        "Resend (resend.com) delivers contact-form messages to my inbox. The form's contents pass through Resend to send the email; this site does not store them in a database.",
+        "Calendly (calendly.com) runs the booking calendar. Its calendar loads only when you open it, and it may set its own cookies.",
+        "Google (Gmail and Google Meet) hosts my email and the video calls. [JAY: confirm, and name the site's hosting provider, e.g. the server and Cloudflare.]",
+      ],
+    },
+    {
+      heading: "How long I keep it",
+      body: ["[JAY: e.g. inquiries that don't become projects are deleted after 12 months; client correspondence is kept for as long as the law requires.]"],
+    },
+    {
+      heading: "Your rights",
+      body: [
+        "You can ask me to see, correct or delete the personal data I hold about you at any time. Email jaydhakan11@gmail.com and I'll act on it within 30 days.",
+      ],
+    },
+    {
+      heading: "Changes",
+      body: ["If this policy changes, the date at the top changes with it."],
+    },
+  ],
+};
+
+export const termsOfUse: LegalPage = {
+  published: false,
+  title: "Terms",
+  description: "The short terms for using this site and how project engagements are agreed.",
+  updated: "2026-12-01",
+  intro: "These terms cover your use of this website. Project work is always covered by a separate written agreement.",
+  sections: [
+    {
+      heading: "This site",
+      body: [
+        "The content here describes my work and services and is for information only. It is not an offer or a quote.",
+        "Case studies describe real projects. Client names appear only with permission; other clients are described, not named, and figures are the ones measured on those projects.",
+        "Text, design and code on this site are mine unless stated otherwise. Please don't republish them without asking.",
+      ],
+    },
+    {
+      heading: "Working together",
+      body: [
+        "Scope, price, timeline, payment terms, confidentiality and ownership of the work are set out in a written proposal or contract before any work starts. [JAY: e.g. IP transfers to the client on payment.]",
+        "A free consultation does not commit either of us to anything.",
+      ],
+    },
+    {
+      heading: "Liability",
+      body: [
+        "The site is provided as is. I'm not liable for decisions made only on the basis of its content.",
+      ],
+    },
+    {
+      heading: "Law",
+      body: ["[JAY: governing law and jurisdiction, e.g. the laws of India.]"],
+    },
+  ],
+};
+
+export const legalCopy = {
+  updatedPrefix: "Last updated",
+};
+
 // ─────────────────────────────────────────────────────────── SEO metadata ──
 
 export const seo = {

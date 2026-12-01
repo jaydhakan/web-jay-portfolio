@@ -6,7 +6,7 @@ import { SlideText } from "@/components/ui/SlideText";
 import { ScrambleText } from "@/components/ui/ScrambleText";
 import { AvailabilityBadge } from "@/components/ui/AvailabilityBadge";
 import { KineticHeadline } from "@/components/ui/KineticHeadline";
-import { siteConfig, profile } from "@/data/content";
+import { siteConfig, profile, privacyPolicy, termsOfUse } from "@/data/content";
 
 const footerNav = [
   { label: "Work", href: "/work" },
@@ -14,6 +14,12 @@ const footerNav = [
   { label: "Services", href: "/services" },
   { label: "Contact", href: "/contact" },
 ] as const;
+
+/** Legal pages appear here only once published (data/content.ts). */
+const legalNav = [
+  { label: privacyPolicy.title, href: "/privacy", published: privacyPolicy.published },
+  { label: termsOfUse.title, href: "/terms", published: termsOfUse.published },
+].filter((l) => l.published);
 
 const iconLinkClasses =
   "inline-flex size-11 items-center justify-center rounded-full text-ink-dim transition-[color,background-color,scale] duration-[520ms] ease-spring " +
@@ -126,10 +132,23 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 border-t border-line pt-6">
+        <div className="mt-14 flex flex-col gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-ink-dim">
             &copy; {year} Jay Dhakan. Built with Next.js, deployed on Vercel.
           </p>
+          {legalNav.length > 0 && (
+            <nav aria-label="Legal" className="-my-2 flex gap-5">
+              {legalNav.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="rounded py-2 text-xs text-ink-dim transition-colors duration-200 hover:text-ink"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+          )}
         </div>
       </div>
     </footer>

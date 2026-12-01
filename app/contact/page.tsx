@@ -119,7 +119,7 @@ export default function ContactPage() {
             <h2 id="book-heading" className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
               {booking.heading}
             </h2>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-ink-dim">{booking.intro}</p>
+            <p className="mt-4 max-w-xl text-[1rem] leading-relaxed text-ink-dim">{booking.intro}</p>
             <BookingInline />
           </section>
         )}

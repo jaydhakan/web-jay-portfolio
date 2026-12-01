@@ -1,11 +1,15 @@
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/lib/site";
-import { projects } from "@/data/content";
+import { privacyPolicy, projects, termsOfUse } from "@/data/content";
 
 const base = siteUrl;
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages: MetadataRoute.Sitemap = ["", "/work", "/about", "/services", "/contact"].map(
+  const legal = [
+    ...(privacyPolicy.published ? ["/privacy"] : []),
+    ...(termsOfUse.published ? ["/terms"] : []),
+  ];
+  const pages: MetadataRoute.Sitemap = ["", "/work", "/about", "/services", "/contact", ...legal].map(
     (path) => ({
       url: `${base}${path}`,
       lastModified: new Date(),
