@@ -10,6 +10,7 @@ import { Spotlight } from "@/components/motion/Spotlight";
 import { KineticHeadline } from "@/components/ui/KineticHeadline";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { ParticleFinale } from "@/components/contact/ParticleFinale";
+import { Testimonials } from "@/components/sections/Testimonials";
 
 export const metadata: Metadata = pageMetadata({ path: "/contact", ...seo.contact });
 
@@ -141,6 +142,11 @@ export default function ContactPage() {
           </FadeUp>
         </section>
 
+      </div>
+
+      <Testimonials className="mt-24 border-t border-line" />
+
+      <div className="mx-auto max-w-7xl px-6">
         {/* GPU particle finale (V3 P11 / S12) — the closing argument. */}
         <ParticleFinale
           text={sections.contactPage.finale.wordmark}

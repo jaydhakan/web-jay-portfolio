@@ -23,6 +23,7 @@ import { LineDraw } from "@/components/motion/LineDraw";
 import { LatentField } from "@/components/three/LatentField";
 import { ServiceMotif } from "@/components/sections/ServiceMotif";
 import { CTABanner } from "@/components/sections/CTABanner";
+import { Testimonials } from "@/components/sections/Testimonials";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = pageMetadata({ path: "/services", ...seo.services });
@@ -211,6 +212,8 @@ export default function ServicesPage() {
           </ClipReveal>
         </section>
       </div>
+
+      <Testimonials className="border-t border-line" />
 
       <CTABanner />
     </main>

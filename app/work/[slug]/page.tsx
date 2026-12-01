@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
-import { projects, sections } from "@/data/content";
+import { projects, sections, testimonials } from "@/data/content";
 import { publicImageExists } from "@/lib/images";
 import { pageMetadata } from "@/lib/site";
 import { MetricCover } from "@/components/work/MetricCover";
@@ -16,6 +16,7 @@ import { Counter } from "@/components/motion/Counter";
 import { RevealText } from "@/components/motion/RevealText";
 import { ScrubReveal } from "@/components/motion/ScrubReveal";
 import { CaseStudySidebar } from "@/components/work/CaseStudySidebar";
+import { Testimonials } from "@/components/sections/Testimonials";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -53,6 +54,9 @@ export default async function CaseStudyPage({ params }: PageProps) {
     { id: "built", label: labels.built },
     ...(hasDemo ? [{ id: "demo", label: labels.demo }] : []),
     ...(caseStudy.results.length > 0 ? [{ id: "results", label: labels.results }] : []),
+    ...(testimonials.some((t) => t.projectSlug === project.slug)
+      ? [{ id: "testimonial", label: sections.testimonials.caseStudyHeading }]
+      : []),
   ];
 
   const meta = [
@@ -204,6 +208,8 @@ export default async function CaseStudyPage({ params }: PageProps) {
             <p className="mt-12 max-w-[60ch] text-lg font-medium leading-relaxed text-ink sm:text-xl">
               {caseStudy.narrative}
             </p>
+
+            <Testimonials projectSlug={project.slug} className="mt-14" />
 
             {/* Contact path below lg, where the sidebar (and its CTA) is hidden —
                 every case study should end on a way to start one. */}

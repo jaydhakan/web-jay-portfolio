@@ -901,6 +901,13 @@ export type Testimonial = {
   title: string;
   company: string;
   quote: string;
+  /** Square headshot in /public, e.g. "/images/testimonials/mohit.jpg".
+      Shown only when the file exists. Only with the client's permission. */
+  photo?: string;
+  /** The client's public LinkedIn profile. Only with their permission. */
+  linkedinUrl?: string;
+  /** Slug of the matching case study; the quote also appears there. */
+  projectSlug?: string;
 };
 
 export const testimonials: Testimonial[] = [
@@ -908,6 +915,7 @@ export const testimonials: Testimonial[] = [
     name: "Mohit S.",
     title: "CTO",
     company: "BobiHealth",
+    projectSlug: "bobihealth-maternal-health-ai",
     quote:
       "Jay did a great job working on our health tech platform. He took ownership of the Python backend development, contributed to core improvements in the architecture, and worked on AI and chatbot solutions with scalability in mind. He was reliable, technically strong, and able to handle backend challenges independently. Would be happy to work with him again.",
   },
@@ -1163,6 +1171,8 @@ export const sections = {
   },
   testimonials: {
     heading: "What Clients Say",
+    caseStudyHeading: "What the Client Said",
+    linkedinLabel: "on LinkedIn",
   },
   techStack: {
     eyebrow: "BUILT WITH",
