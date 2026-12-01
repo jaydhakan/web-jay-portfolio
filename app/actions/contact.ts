@@ -35,7 +35,7 @@ export async function sendContactMessage(input: ContactInput): Promise<ContactRe
     // Set CONTACT_FROM_EMAIL to an address on a domain verified in Resend
     // (e.g. "Portfolio <contact@vectanix.com>") for reliable delivery.
     const { error } = await resend.emails.send({
-      from: process.env.CONTACT_FROM_EMAIL ?? "Portfolio <onboarding@resend.dev>",
+      from: process.env.CONTACT_FROM_EMAIL || "Portfolio <onboarding@resend.dev>",
       to: siteConfig.email,
       replyTo: email,
       subject: `New inquiry from ${name}: ${projectType}`,

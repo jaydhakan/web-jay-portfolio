@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -24,10 +25,7 @@ import { ServiceMotif } from "@/components/sections/ServiceMotif";
 import { CTABanner } from "@/components/sections/CTABanner";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  title: seo.services.title,
-  description: seo.services.description,
-};
+export const metadata: Metadata = pageMetadata({ path: "/services", ...seo.services });
 
 /* Each service tile opens the contact form with its project type pre-selected
    (ContactForm reads ?type=). Keyed by icon, so data/content stays untouched. */

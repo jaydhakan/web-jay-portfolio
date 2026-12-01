@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import Image from "next/image";
 import {
   MessagesSquare,
@@ -22,10 +23,7 @@ import { FlightFallback } from "@/components/flight/FlightFallback";
 import { CTABanner } from "@/components/sections/CTABanner";
 import { aboutFlightCopy, aboutFlightItems } from "@/data/about";
 
-export const metadata: Metadata = {
-  title: seo.about.title,
-  description: seo.about.description,
-};
+export const metadata: Metadata = pageMetadata({ path: "/about", ...seo.about });
 
 const howIconMap: Record<string, LucideIcon> = {
   MessagesSquare,

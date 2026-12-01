@@ -39,8 +39,8 @@ The image uses Next's `standalone` output (`node server.js`), so it stays small
 # build + run on http://localhost:3000
 docker compose up --build
 
-# with a working contact form (Resend) + a real public URL:
-RESEND_API_KEY=re_... NEXT_PUBLIC_SITE_URL=https://yourdomain.com \
+# with a working contact form (Resend):
+RESEND_API_KEY=re_... CONTACT_FROM_EMAIL="Portfolio <contact@yourdomain>" \
   docker compose up --build
 
 # or plain docker:
@@ -48,8 +48,10 @@ docker build -t jay-portfolio .
 docker run -p 3000:3000 -e RESEND_API_KEY=re_... jay-portfolio
 ```
 
-`NEXT_PUBLIC_SITE_URL` is a **build arg** (Next inlines `NEXT_PUBLIC_*` at build
-time); `RESEND_API_KEY` is a **runtime** env (the site runs without it — the
+Canonical, OG, robots and sitemap URLs come from `siteConfig.siteUrl`
+(`https://jay.vectanix.com`). `NEXT_PUBLIC_SITE_URL` is an optional **build arg**
+that overrides it (only for a different domain; never set it to localhost for a
+deploy). `RESEND_API_KEY` is a **runtime** env (the site runs without it — the
 contact form just can't send mail).
 
 ## Structure
@@ -83,5 +85,4 @@ lib/gsap.ts          single GSAP registration point (core eager, heavy plugins l
 ## Owner to-dos
 
 See the "Waiting on Jay" and P0 items in `plan.md` (booking link, Resend domain +
-`RESEND_API_KEY` + `CONTACT_FROM_EMAIL`, `NEXT_PUBLIC_SITE_URL=https://jay.vectanix.com`
-at build time, diagrams/screenshots/videos).
+`RESEND_API_KEY` + `CONTACT_FROM_EMAIL`, diagrams/screenshots/videos).

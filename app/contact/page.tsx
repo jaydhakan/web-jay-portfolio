@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import { Clock, Mail, MapPin } from "lucide-react";
 import { contact, sections, seo, siteConfig } from "@/data/content";
 import { GitHubIcon, LinkedInIcon, UpworkIcon, WhatsAppIcon } from "@/components/ui/BrandIcon";
@@ -9,10 +10,7 @@ import { KineticHeadline } from "@/components/ui/KineticHeadline";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { ParticleFinale } from "@/components/contact/ParticleFinale";
 
-export const metadata: Metadata = {
-  title: seo.contact.title,
-  description: seo.contact.description,
-};
+export const metadata: Metadata = pageMetadata({ path: "/contact", ...seo.contact });
 
 const socialLinks = [
   { label: "GitHub", href: siteConfig.githubUrl, Icon: GitHubIcon },

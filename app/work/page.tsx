@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import { alsoBuilt, sections, seo } from "@/data/content";
 import { workFlightCopy, workFlightFilter, workFlightItems } from "@/data/work";
 import { FlightStage } from "@/components/flight/FlightStage";
 import { FlightFallback } from "@/components/flight/FlightFallback";
 import { CTABanner } from "@/components/sections/CTABanner";
 
-export const metadata: Metadata = {
-  title: seo.work.title,
-  description: seo.work.description,
-};
+export const metadata: Metadata = pageMetadata({ path: "/work", ...seo.work });
 
 /**
  * /work — The Flight.

@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { projects, sections } from "@/data/content";
 import { publicImageExists } from "@/lib/images";
+import { pageMetadata } from "@/lib/site";
 import { MetricCover } from "@/components/work/MetricCover";
 import { ArchitectureSection, DemoSection, availableImages, availableVideo } from "@/components/work/CaseStudyMedia";
 import { blurProps } from "@/lib/blur";
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
   if (!project) return {};
-  return { title: project.title, description: project.description };
+  return pageMetadata({ path: `/work/${project.slug}`, title: project.title, description: project.description, type: "article" });
 }
 
 export default async function CaseStudyPage({ params }: PageProps) {

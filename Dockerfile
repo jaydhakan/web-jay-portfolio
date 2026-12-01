@@ -20,9 +20,10 @@ RUN apk add --no-cache libc6-compat
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
-# NEXT_PUBLIC_* vars are inlined at build time. Pass a real URL at build for
-# correct absolute URLs in metadata/OG (defaults to localhost otherwise).
-ARG NEXT_PUBLIC_SITE_URL=http://localhost:3000
+# NEXT_PUBLIC_* vars are inlined at build time. Leave NEXT_PUBLIC_SITE_URL unset
+# and siteConfig.siteUrl (https://jay.vectanix.com) is used for canonical, OG,
+# robots and sitemap URLs. Pass it only to build for a different domain.
+ARG NEXT_PUBLIC_SITE_URL=
 ENV NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL}
 RUN npm run build
 
