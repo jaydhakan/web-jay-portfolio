@@ -115,14 +115,14 @@ sidebar link.
 | | Item | Owner | Notes |
 |---|---|---|---|
 | ✅ | **Hero names the buyer** ("for startup founders and CTOs shipping voice agents and LLM features") | Code (Jay approves copy) | 2026-12-01: Jay picked "I help startup founders and CTOs ship voice agents, LLM and document-AI features, and applied ML, then lead the team that runs them in production." |
-| ⬜ | **FAQ + "Working with me from India"**: overlap hours (US ET/PT, UK, AU), weekly written/Loom updates, reply time, NDA before the first call, IP transfer on payment, payment terms/currency, who does the work, data/PHI handling | Jay (answers) + Code | Offshore buyers' main worries |
-| ⬜ | **Paid first step**: fixed-fee "AI Feasibility Sprint" (1–2 weeks, fee credited to the build) on /services | Jay (price) + Code | Peer pattern: audit → build → retainer |
-| ⬜ | **Optional "from" price anchors** on the three engagement models | Jay decides | Buyers rank transparent pricing #1; optional |
-| ⬜ | **Checkable testimonials**: client photo, full name, LinkedIn link (with permission); also show quotes on /services, /contact and the matching case study | Jay (asks clients) + Code | Ask Call2Let for an AI-focused line too |
-| ⬜ | **Privacy page** (form data, Resend as processor, retention, contact) and short engagement-terms page; business identity (what "Vectanix" is) | Jay (details) + Code | `/privacy` is 404 today |
+| 🔶 | **FAQ + "Working with me from India"**: overlap hours (US ET/PT, UK, AU), weekly written/Loom updates, reply time, NDA before the first call, IP transfer on payment, payment terms/currency, who does the work, data/PHI handling | Jay (answers) + Code | 2026-12-01: built on /services (`faq` in `data/content.ts`, `components/sections/Faq.tsx`), 8 questions drafted, answers empty so it stays hidden. **Jay:** fill in the answers |
+| 🔶 | **Paid first step**: fixed-fee "AI Feasibility Sprint" (1–2 weeks, fee credited to the build) on /services | Jay (price) + Code | 2026-12-01: block built on /services (`feasibilitySprint`), hidden until `price` is set. **Jay:** price, and check the drafted copy |
+| 🔶 | **Optional "from" price anchors** on the three engagement models | Jay decides | 2026-12-01: `fromPrice` per model in `pricing`; shows "From …" only when set |
+| 🔶 | **Checkable testimonials**: client photo, full name, LinkedIn link (with permission); also show quotes on /services, /contact and the matching case study | Jay (asks clients) + Code | 2026-12-01: code done: optional `photo` + `linkedinUrl` per quote; quotes now on home, /services, /contact and the BobiHealth case study (`projectSlug`). **Jay:** photos/LinkedIn URLs with permission; ask Call2Let for an AI-focused line |
+| 🔶 | **Privacy page** (form data, Resend as processor, retention, contact) and short engagement-terms page; business identity (what "Vectanix" is) | Jay (details) + Code | 2026-12-01: `/privacy` and `/terms` drafted (`privacyPolicy`, `termsOfUse` in `data/content.ts`), unpublished: 404, no footer link, not in sitemap. **Jay:** fill the `[JAY: …]` lines, then set `published: true` |
 | ⬜ | **Domain email** (e.g. `jay@vectanix.com`) instead of Gmail | Jay | Then update `siteConfig.email` |
 | 🅿️ | **Cookieless analytics** (Plausible, Umami or Cloudflare Web Analytics) with events: `contact_sent`, `booking_click`, `whatsapp_click`, `email_click`, case-study views. UTM-tag links from Upwork/LinkedIn | Code + Jay (UTMs) | Parked by Jay 2026-12-01: do it together with the backend work. (Cloudflare = free, page views only; Plausible = custom events, paid) |
-| ⬜ | **Security headers** in `next.config.mjs` (CSP, HSTS, Referrer-Policy, Permissions-Policy, nosniff, frame-ancestors), `poweredByHeader: false`; Cloudflare "Always Use HTTPS" | Code + Jay (toggle) | `vercel.json` headers do nothing on this Docker host |
+| 🔶 | **Security headers** in `next.config.mjs` (CSP, HSTS, Referrer-Policy, Permissions-Policy, nosniff, frame-ancestors), `poweredByHeader: false`; Cloudflare "Always Use HTTPS" | Code + Jay (toggle) | 2026-12-01: code done in `next.config.mjs` (CSP, HSTS, Referrer-Policy, Permissions-Policy, nosniff, X-Frame-Options/frame-ancestors, no `X-Powered-By`); all routes, Calendly popup + inline, the form and video iframes verified with no violations. **Jay:** Cloudflare "Always Use HTTPS" |
 
 ### P2: speed and polish (agreed)
 
@@ -130,7 +130,7 @@ sidebar link.
 |---|---|---|---|
 | ⬜ | **Cut effect-stacking**: drop the preloader, page-wipe transition and film grain; native scroll instead of Lenis. **Keep** the Descent Arena and The Flight as the two signature moments | Code | |
 | ⬜ | **Lighter JavaScript**: load three.js only where used; self-host or drop the jsDelivr devicons; consider `zod/mini` client-side | Code | ~753 KiB JS on desktop home; 17 third-party icon requests |
-| ⬜ | Small text (9–11px) and form-field borders up to WCAG AA contrast | Code | From the November audit |
+| ⬜ | Small text (9–11px) and form-field borders up to WCAG AA contrast | Code | From the November audit. Also: `text-base` collides with the `--color-base` token, so it sets `color: var(--base)` instead of 16px (21 uses; hidden today only by class order) |
 | ⬜ | **Run Lighthouse** (desktop + mobile, every route, serial runs) before and after; get a PageSpeed API key for field data | Code | Gate: Performance ≥ 90 mobile, Accessibility 100, CLS < 0.1 |
 | ⬜ | **Real-device test**: a mid-range Android phone and a mid-range laptop (Chrome + Safari). Check the Arena/Flight frame rate, the contact form, WhatsApp and booking links | Jay + Code | |
 | ⬜ | Cloudflare HTML caching (TTFB ~0.6 s today) | Jay | |
