@@ -139,8 +139,8 @@ sidebar link.
 
 | | Item | Owner | Notes |
 |---|---|---|---|
-| ⬜ | `/notes` route: list + article pages from MDX or `data/notes.ts`, linked from the header and footer, each with its own OG image and `Article` JSON-LD | Code | |
-| ⬜ | First 3 articles, drafted from the case studies (no confidential detail): (1) scoring 100% of sales calls with evidence-backed LLM grading, (2) why the payer-call agent never gives up its place in the hold queue, (3) gates, not averages: credit scoring for smallholder farms | Claude drafts → Jay approves | Then 1–2 a month, cross-posted to LinkedIn |
+| ✅ | `/notes` route: list + article pages from MDX or `data/notes.ts`, linked from the header and footer, each with its own OG image and `Article` JSON-LD | Code | 2026-12-01: typed `data/notes.ts` (no MDX dependency). Per-article canonical, OG article tags, metric share card (`lib/og-card.tsx`), `Article` + `BreadcrumbList` JSON-LD. Header/footer link, `/notes` and the sitemap entries appear only once a note is published. Lighthouse (temporarily published): mobile 96–97, A11y 100 |
+| 🔶 | First 3 articles, drafted from the case studies (no confidential detail): (1) scoring 100% of sales calls with evidence-backed LLM grading, (2) why the payer-call agent never gives up its place in the hold queue, (3) gates, not averages: credit scoring for smallholder farms | Claude drafts → Jay approves | 2026-12-01: all three drafted in `data/notes.ts`, unpublished. **Jay:** read them with `npm run dev` → `/notes`, resolve the 5 `[JAY: …]` markers, then per note set `published: true` and `date`. Then 1–2 a month, cross-posted to LinkedIn |
 
 ### P4: discoverability
 
