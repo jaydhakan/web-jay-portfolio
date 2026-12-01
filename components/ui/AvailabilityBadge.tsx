@@ -19,7 +19,7 @@ export function AvailabilityBadge() {
     <Link
       href="/contact"
       aria-label={`${siteConfig.availabilityNote}. Get in touch.`}
-      className="group relative grid size-28 shrink-0 place-items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-base"
+      className="group relative grid size-28 shrink-0 place-items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
     >
       <svg
         viewBox="0 0 100 100"

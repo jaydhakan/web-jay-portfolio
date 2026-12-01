@@ -59,16 +59,16 @@ function DeepCard({ item }: { item: Extract<FlightItem, { variant: "deep" }> }) 
       )}
     >
       <div className="flex items-baseline justify-between gap-3">
-        <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-accent-cyan">
+        <span className="font-mono text-label font-semibold uppercase tracking-[0.2em] text-accent-cyan">
           {item.tag}
         </span>
-        <span className="font-mono text-[9.5px] tracking-[0.12em] text-ink-dim">{item.meta}</span>
+        <span className="font-mono text-label tracking-[0.12em] text-ink-dim">{item.meta}</span>
       </div>
 
       <p className="mt-3.5 font-display text-5xl font-bold leading-none tracking-[-0.035em] text-ink">
         {item.metric}
       </p>
-      <p className="mt-1.5 font-mono text-[10.5px] tracking-[0.14em] text-ink-dim">
+      <p className="mt-1.5 font-mono text-label tracking-[0.14em] text-ink-dim">
         {item.metricLabel}
       </p>
 
@@ -98,7 +98,7 @@ function LogCard({ item }: { item: Extract<FlightItem, { variant: "log" }> }) {
       )}
     >
       <div className="flex items-baseline justify-between gap-2.5">
-        <span className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.18em] text-ink-dim">
+        <span className="font-mono text-label font-semibold uppercase tracking-[0.18em] text-ink-dim">
           {item.tag}
         </span>
         {/* Collapses entirely when the project has no quantified outcome. */}
@@ -125,10 +125,10 @@ function EpochCard({ item }: { item: Extract<FlightItem, { variant: "epoch" }> }
       )}
     >
       <div className="flex items-baseline justify-between gap-3">
-        <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-accent-violet">
+        <span className="font-mono text-label font-semibold uppercase tracking-[0.2em] text-accent-violet">
           {item.tag}
         </span>
-        <span className="font-mono text-[10.5px] font-semibold text-accent-cyan">
+        <span className="font-mono text-label font-semibold text-accent-cyan">
           LOSS {item.loss}
         </span>
       </div>

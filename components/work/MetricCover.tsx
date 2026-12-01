@@ -30,7 +30,7 @@ export function MetricCover({
         backgroundSize: "auto, 48px 48px, 48px 48px",
       }}
     >
-      <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-accent-violet">
+      <span className="font-mono text-label font-semibold uppercase tracking-[0.2em] text-accent-violet">
         {project.category}
       </span>
 

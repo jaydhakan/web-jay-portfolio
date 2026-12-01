@@ -1,50 +1,72 @@
 @import "tailwindcss";
 
 /* ---------------------------------------------------------------------------
-   Design tokens — OKLCH, dark-only (D-3, D-4).
-   Hex twins are kept as comments for THREE.Color / email templates that can't
-   parse oklch(). Keep in sync manually when accent is updated.
-
-   Hex-twin table:
-     --base           #0b0b11
-     --surface        #14141c
-     --elevated       #1a1a26
-     --ink            #ebecfa
-     --ink-dim        #a3a4c4
-     --accent         #6b7cff   electric indigo (primary, unchanged)
-     --accent-solid   #4356ee   CTA fills
-     --accent-violet  #8b7cff   iridescent duotone — The Field + hero glow (P2/P3)
-     --accent-cyan    #67e8f9   iridescent duotone — faint far stop
-     --ok             #5eead4   mint/teal (was green #72c98a — palette v2)
-     --err            #e07a6a  (approx)
-     --line           rgba(235,236,250,0.08)
+   Design tokens: OKLCH, dark-only. One source of truth (next-session.md §5).
+   Canvases, GSAP, themeColor, the manifest, OG images and emails can't read
+   CSS variables: they import the hex twins from lib/tokens.ts, which is
+   computed from these values. Change a colour here -> recompute it there.
 --------------------------------------------------------------------------- */
 :root {
-  --base:         oklch(14.5% 0.012 278);  /* #0b0b11 */
-  --surface:      oklch(18.5% 0.014 278);  /* #14141c */
-  --elevated:     oklch(22.5% 0.016 278);  /* #1a1a26 */
-  --ink:          oklch(94.5% 0.012 280);  /* #ebecfa */
-  --ink-dim:      oklch(72%   0.028 278);  /* #a3a4c4 */
-  --accent:        oklch(63%   0.21  272);  /* #6b7cff  — electric indigo, primary */
-  --accent-solid:  oklch(54%   0.215 272);  /* #4356ee  — CTA fills (white-on-solid ≥5:1 AA) */
-  /* Iridescent duotone (palette v2, Direction A). The Field + hero glow read as
-     one cool light shifting indigo -> violet -> faint cyan (adjacent hues, not a
-     rainbow). Consumed by the shader / glow in P2-P3; ≤5% of any viewport. */
-  --accent-violet: oklch(66%   0.19  285);  /* #8b7cff  — duotone middle stop */
-  --accent-cyan:   oklch(86%   0.115 207);  /* #67e8f9  — duotone far stop (faint) */
-  --ok:            oklch(85.5% 0.125 181);  /* #5eead4  — mint/teal: availability + result metrics (~13:1 on base) */
-  --err:          oklch(68%   0.18   25);  /* form errors */
-  --line:         oklch(94.5% 0.012 280 / 8%);  /* hairline rings / rules (decorative only) */
-  /* Boundaries of interactive controls (form fields): >=3:1 against both
-     --surface (3.1:1) and --base (3.4:1), per WCAG 1.4.11. */
+  /* Surfaces */
+  --base:      oklch(14.5% 0.012 278);  /* #090a0f */
+  --surface:   oklch(18.5% 0.014 278);  /* #111219 */
+  --elevated:  oklch(22.5% 0.016 278);  /* #1a1b23 */
+  /* Text */
+  --ink:       oklch(94.5% 0.012 280);  /* #ebecf5 */
+  --ink-dim:   oklch(72% 0.028 278);    /* #a0a3b7 · 7.9 base / 7.5 surface / 6.9 elevated */
+  --ink-decor: oklch(40% 0.018 278);    /* #454752 · 2.1:1, decorative only, never text */
+  /* Accent: ONE interactive hue */
+  --accent:        oklch(63% 0.21 272);    /* #6077ff */
+  --accent-solid:  oklch(54% 0.215 272);   /* #4959e9 · white-on 5.4:1 */
+  --accent-violet: oklch(66% 0.19 285);    /* #8a7bff · canvas / gradient only */
+  --accent-cyan:   oklch(86% 0.115 207);   /* #66e6f7 · Flight canvas only */
+  --positive:      oklch(85.5% 0.125 181); /* #5eead4 · availability, success, +deltas */
+  --err:           oklch(68% 0.18 25);     /* #f3625d */
+  --focus:         var(--accent);
+  /* Hairlines and fills */
+  --line-subtle:  oklch(94.5% 0.012 280 / 5%);
+  --line:         oklch(94.5% 0.012 280 / 8%);   /* decorative rules and rings */
+  --line-control: oklch(94.5% 0.012 280 / 14%);  /* edges of quiet controls */
+  /* Boundaries of form fields: >=3:1 against --surface (3.1) and --base (3.4). */
   --line-strong:  oklch(72% 0.028 278 / 55%);
-  --glow:         0 0 40px -12px oklch(63% 0.21 272 / 35%);
+  --highlight:    oklch(94.5% 0.012 280 / 10%);
+  --fill-hover:   oklch(94.5% 0.012 280 / 4%);
+  --fill-press:   oklch(94.5% 0.012 280 / 8%);
+  --track:        oklch(94.5% 0.012 280 / 10%);
+  --accent-subtle:       color-mix(in oklab, var(--accent) 12%, transparent);
+  --accent-subtle-hover: color-mix(in oklab, var(--accent) 20%, transparent);
+  --accent-edge:         color-mix(in oklab, var(--accent) 40%, transparent);
+  --scrim:               color-mix(in oklab, var(--base) 50%, transparent);
+  /* Primary CTA hover ONLY. */
+  --glow: 0 0 40px -12px color-mix(in oklab, var(--accent) 35%, transparent);
 
-  /* Motion vocabulary (spec §4.3) */
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --dur-1: 0.4s;   /* micro */
-  --dur-2: 0.8s;   /* standard */
-  --dur-3: 1.2s;   /* hero */
+  /* Motion. Use as duration-(--duration-hover) etc. */
+  --duration-press:  100ms;
+  --duration-hover:  150ms;
+  --duration-ui:     200ms;
+  --duration-enter:  400ms;
+  --duration-spring: 520ms;  /* settle time of --ease-spring: press release + chrome show/hide */
+  /* Legacy entrance durations, retuned in B4 (§4 motion grammar). */
+  --dur-1: 0.4s;
+  --dur-2: 0.8s;
+  --dur-3: 1.2s;
+
+  /* Layout */
+  --section-y: 6rem;
+  --section-y-lg: 8rem;
+  --measure: 65ch;
+  --icon-sm: 1rem;
+  --icon-md: 1.25rem;
+  --icon-lg: 1.5rem;
+
+  /* Z scale (closed). Use as z-(--z-header). Local stacking inside a component
+     (z-[5], z-10 over its own canvas) stays numeric. */
+  --z-raised: 10;
+  --z-float: 20;
+  --z-header: 40;
+  --z-progress: 45;
+  --z-overlay: 50;
+  --z-skip: 60;
 }
 
 /* dark-only: no .light block, no color-scheme toggle */
@@ -55,30 +77,28 @@ html {
 /* Tailwind 4 theme registration — utilities read these token names */
 @theme inline {
   --color-*: initial;
-  /* NOTE: --color-base makes `text-[1rem]` a COLOUR utility here (it shadows the
-     16px font-size). For 16px text use `text-[1rem]`, never `text-[1rem]`. */
-  --color-base:          var(--base);
+  /* `canvas`, not `base`: a colour named base would take over the text-base
+     font-size utility. */
+  --color-canvas:        var(--base);
   --color-surface:       var(--surface);
   --color-elevated:      var(--elevated);
   --color-ink:           var(--ink);
   --color-ink-dim:       var(--ink-dim);
+  --color-ink-decor:     var(--ink-decor);
   --color-accent:        var(--accent);
   --color-accent-solid:  var(--accent-solid);
   --color-accent-violet: var(--accent-violet);
   --color-accent-cyan:   var(--accent-cyan);
-  --color-ok:            var(--ok);
+  --color-positive:      var(--positive);
   --color-err:           var(--err);
+  --color-line-subtle:   var(--line-subtle);
   --color-line:          var(--line);
+  --color-line-control:  var(--line-control);
   --color-line-strong:   var(--line-strong);
-  /* Keywords reset by `--color-*: initial` above — restore them or text-white /
-     bg-white/[x] / ring-white/[x] (primary buttons, bezel cards) resolve to an
-     invalid color and fall back to black. */
+  /* Keywords reset by `--color-*: initial` above. */
   --color-white:         #ffffff;
   --color-black:         #000000;
   --color-transparent:   transparent;
-  /* text-muted: decorative only — the Flight rail's idle ticks (its numerals stay
-     opacity-0 until active). Never a readable token (≈2.3:1 on base). */
-  --color-muted:          oklch(40% 0.018 278);
 
   /* Font stacks — CSS vars set by next/font in layout.tsx */
   --font-display: var(--font-syne), system-ui, sans-serif;
@@ -87,26 +107,50 @@ html {
 }
 
 @theme {
-  --shadow-glow: var(--glow);
+  --radius-inline:  0.25rem;
+  --radius-control: 0.5rem;
+  --radius-field:   0.75rem;
+  --radius-card:    1.125rem;
+  --radius-bezel:   1.5rem;  /* pills stay rounded-full */
+
+  /* Elevation. Defined here only (theme vars are emitted on :root): a :root
+     twin of the same name would make these self-referential. */
+  --shadow-card:  inset 0 1px 0 var(--highlight), 0 18px 44px -28px rgb(0 0 0 / 0.85);
+  --shadow-float: 0 2px 8px rgb(0 0 0 / 0.35), 0 28px 64px -24px rgb(0 0 0 / 0.75);
+  --shadow-glow:  var(--glow);
 
   /* Spring easing (Apple "Designing Fluid Interfaces"): a critically damped
      spring — damping 1.0, response 0.35s — sampled into CSS linear(). No
-     overshoot, and it settles like a physical object instead of a fixed bézier.
-     Pair with --dur-spring (the spring's settle time, ε = 0.001). Used for
-     micro-interactions: press release, hover lift, chrome show/hide. Generated,
-     not hand-tuned — regenerate rather than edit individual stops. */
+     overshoot. Pair with --duration-spring (its settle time, ε = 0.001).
+     Generated, not hand-tuned — regenerate rather than edit individual stops. */
   --ease-spring: linear(0, 0.0586, 0.1833, 0.3254, 0.4607, 0.5788, 0.6769, 0.7554, 0.8169, 0.8642, 0.9, 0.9268, 0.9468, 0.9614, 0.9722, 0.98, 0.9857, 0.9898, 0.9927, 0.9948, 0.9963, 0.9974, 0.9982, 0.9987, 1);
+  --ease-out-expo:   cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out:     cubic-bezier(0.77, 0, 0.175, 1);
+  /* Tailwind's stock ease-out (0,0,.2,1) is too weak for UI: every `ease-out`
+     utility gets the strong curve instead. */
+  --ease-out:        cubic-bezier(0.23, 1, 0.32, 1);
 
-  /* Size-specific tracking (Apple UI typography): small text opens up slightly
-     for legibility on a dark canvas; large display text tightens as it grows.
-     Baked into the scale so every text-* gets it; an explicit tracking-*
-     utility still wins. */
-  --text-xs--letter-spacing:  0.012em;
-  --text-sm--letter-spacing:  0.006em;
-  --text-3xl--letter-spacing: -0.015em;
+  /* Type scale. Floor 12px. Tracking and leading are baked in, so headings
+     need no explicit tracking-*. Weights: 400 body · 500 UI and labels ·
+     600 emphasis and mono numerals · 700 Syne display only. */
+  --text-label: 0.75rem;   --text-label--line-height: 1rem;   --text-label--letter-spacing: 0.1em;
+  --text-xs:   0.75rem;    --text-xs--line-height: 1rem;      --text-xs--letter-spacing: 0.012em;
+  --text-sm:   0.875rem;   --text-sm--line-height: 1.45;      --text-sm--letter-spacing: 0.006em;
+  --text-base: 1rem;       --text-base--line-height: 1.6;
+  --text-lg:   1.125rem;   --text-lg--line-height: 1.65;      /* long-form body */
+  --text-xl:   1.25rem;    --text-xl--line-height: 1.35;  --text-xl--letter-spacing: -0.01em;
+  --text-2xl:  1.5rem;     --text-2xl--line-height: 1.25; --text-2xl--letter-spacing: -0.015em;
+  --text-3xl:  1.875rem;   --text-3xl--line-height: 1.15; --text-3xl--letter-spacing: -0.02em;
+  /* Stock 4xl-6xl stay until B3 moves their users onto h2/h1/display. */
   --text-4xl--letter-spacing: -0.02em;
   --text-5xl--letter-spacing: -0.025em;
   --text-6xl--letter-spacing: -0.03em;
+  --text-h2:      clamp(2.25rem, 1.8rem + 1.6vw, 3rem);     --text-h2--line-height: 1.08;      --text-h2--letter-spacing: -0.025em;
+  --text-h1:      clamp(3rem, 2.2rem + 3.2vw, 4.5rem);      --text-h1--line-height: 1.04;      --text-h1--letter-spacing: -0.03em;
+  --text-display: clamp(2.75rem, 1.6rem + 4.6vw, 5.25rem);  --text-display--line-height: 1.04; --text-display--letter-spacing: -0.035em;
+  --text-stat:    clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem);  --text-stat--line-height: 1;       --text-stat--letter-spacing: -0.02em;
+  --text-mega:    clamp(3.5rem, 1rem + 10vw, 8rem);         --text-mega--line-height: 0.85;    --text-mega--letter-spacing: -0.04em;
 
   --animate-marquee:   marquee 30s linear infinite;
   --animate-pulse-dot: pulse-dot 2s ease-in-out infinite;
@@ -209,8 +253,7 @@ html {
     var(--base);
 }
 
-/* Semantic z-scale (closed, no new values):
-   header 40 < scroll-progress 45 < mobile-overlay/skip-link 50 */
+/* Z scale: see --z-* in :root (header 40 < progress 45 < overlay 50 < skip 60). */
 
 /* ---------------------------------------------------------------------------
    Shared premium surface system (P3). ONE card language site-wide: a dark
@@ -226,7 +269,7 @@ html {
      border-bottom. This is fixed chrome, not scrolling content, so it is the
      one sanctioned backdrop-filter surface. Reduced-transparency → solid below. */
   .material-chrome {
-    background-color: oklch(14.5% 0.012 278 / 0.72);
+    background-color: color-mix(in oklab, var(--base) 72%, transparent);
     -webkit-backdrop-filter: blur(20px) saturate(170%);
     backdrop-filter: blur(20px) saturate(170%);
     box-shadow: 0 1px 0 0 var(--line);
@@ -278,7 +321,7 @@ html {
   }
 
   body {
-    @apply bg-base font-body text-ink antialiased;
+    @apply bg-canvas font-body text-ink antialiased;
     background-color: var(--base);
     font-optical-sizing: auto;
   }
@@ -313,7 +356,7 @@ html {
   }
 
   ::selection {
-    background-color: oklch(63% 0.21 272 / 28%);
+    background-color: color-mix(in oklab, var(--accent) 28%, transparent);
     color: var(--ink);
   }
 }
@@ -429,7 +472,8 @@ html {
    secondary text moves toward primary. Tokens only — every surface inherits. */
 @media (prefers-contrast: more) {
   :root {
-    --line:    oklch(94.5% 0.012 280 / 24%);
+    --line:         oklch(94.5% 0.012 280 / 24%);
+    --line-control: oklch(94.5% 0.012 280 / 20%);
     --ink-dim: oklch(84% 0.022 278);
   }
 }

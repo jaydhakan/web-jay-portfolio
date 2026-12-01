@@ -19,7 +19,7 @@ export function FeasibilitySprint() {
         </h2>
         <p className="mt-4 font-display text-4xl font-bold tracking-[-0.03em] text-ink">{sprint.price}</p>
         <p className="mt-2 text-sm text-ink-dim">{sprint.duration}</p>
-        <p className="mt-5 max-w-md text-[1rem] leading-relaxed text-ink-dim">{sprint.summary}</p>
+        <p className="mt-5 max-w-md text-base leading-relaxed text-ink-dim">{sprint.summary}</p>
       </div>
       <div className="flex flex-col">
         <ul className="flex-1 space-y-3">
@@ -30,7 +30,7 @@ export function FeasibilitySprint() {
             </li>
           ))}
         </ul>
-        <p className="mt-6 text-sm font-medium text-ok">{sprint.creditNote}</p>
+        <p className="mt-6 text-sm font-medium text-positive">{sprint.creditNote}</p>
         <div className="mt-6">
           <Button href={sprint.cta.href} withArrow>
             {sprint.cta.label}

@@ -16,7 +16,7 @@ function TestimonialCard({ t }: { t: Testimonial }) {
       <blockquote className="mt-5 flex-1">
         {/* FadeUp rather than RevealText: SplitText's aria-label is
             prohibited on a <p> and fails the a11y audit. */}
-        <FadeUp as="p" className="text-[1rem] leading-relaxed text-ink sm:text-lg">
+        <FadeUp as="p" className="text-base leading-relaxed text-ink sm:text-lg">
           {t.quote}
         </FadeUp>
       </blockquote>

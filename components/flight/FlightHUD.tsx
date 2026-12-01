@@ -20,7 +20,7 @@ export function FlightHUD({ count }: { count: number }) {
       <span className="size-1.5 shrink-0 rounded-full bg-accent-cyan shadow-[0_0_10px_var(--color-accent-cyan)]" />
       <span
         data-flight-count
-        className="font-mono text-[11px] font-semibold tabular-nums tracking-[0.2em] text-ink-dim"
+        className="font-mono text-label font-semibold tabular-nums tracking-[0.2em] text-ink-dim"
       >
         01 / {total}
       </span>
@@ -32,7 +32,7 @@ export function FlightHUD({ count }: { count: number }) {
       </span>
       <span
         data-flight-label
-        className="max-w-[28vw] truncate font-mono text-[10px] tracking-[0.16em] text-accent-cyan/80"
+        className="max-w-[28vw] truncate font-mono text-label tracking-[0.16em] text-accent-cyan/80"
       />
     </div>
   );

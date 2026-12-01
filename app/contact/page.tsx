@@ -43,14 +43,14 @@ export default function ContactPage() {
                 className="block font-display text-5xl font-bold leading-[1.02] tracking-[-0.03em] text-ink sm:text-6xl lg:text-7xl"
               />
             </h1>
-            <FadeUp delay={0.1} className="mt-6 max-w-lg text-[1rem] leading-relaxed text-ink-dim sm:text-lg">
+            <FadeUp delay={0.1} className="mt-6 max-w-lg text-base leading-relaxed text-ink-dim sm:text-lg">
               {sections.contactPage.subheading}
             </FadeUp>
 
             <FadeUp delay={0.16}>
               {siteConfig.isAvailable && (
-                <p className="mt-8 inline-flex items-center gap-2.5 rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium text-ok">
-                  <span aria-hidden className="size-2 animate-pulse-dot rounded-full bg-ok" />
+                <p className="mt-8 inline-flex items-center gap-2.5 rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium text-positive">
+                  <span aria-hidden className="size-2 animate-pulse-dot rounded-full bg-positive" />
                   {contact.availability}
                 </p>
               )}
@@ -105,7 +105,7 @@ export default function ContactPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${label} profile`}
-                    className="inline-flex size-11 items-center justify-center rounded-full border border-line text-ink-dim transition-[color,border-color,scale] duration-[520ms] ease-spring hover:border-accent/40 hover:text-ink active:scale-90 active:duration-100"
+                    className="inline-flex size-11 items-center justify-center rounded-full border border-line text-ink-dim transition-[color,border-color,scale] duration-(--duration-spring) ease-spring hover:border-accent/40 hover:text-ink active:scale-90 active:duration-100"
                   >
                     <Icon className="size-[18px]" />
                   </a>
@@ -122,7 +122,7 @@ export default function ContactPage() {
             <h2 id="book-heading" className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
               {booking.heading}
             </h2>
-            <p className="mt-4 max-w-xl text-[1rem] leading-relaxed text-ink-dim">{booking.intro}</p>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-ink-dim">{booking.intro}</p>
             <BookingInline />
           </section>
         )}

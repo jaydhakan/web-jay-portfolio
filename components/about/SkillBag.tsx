@@ -107,7 +107,7 @@ export function SkillBag({ toolkit }: { toolkit: ToolkitGroup[] }) {
       {toolkit.map((group) => (
         <div
           key={group.group}
-          className="skill-bag group relative overflow-hidden rounded-[1.25rem] bg-surface p-7 ring-1 ring-white/[0.06] transition duration-300 ease-out hover:bg-elevated hover:ring-accent/30"
+          className="skill-bag group relative overflow-hidden rounded-[1.25rem] bg-surface p-7 ring-1 ring-line transition duration-300 ease-out hover:bg-elevated hover:ring-accent/30"
         >
           <div className="flex items-baseline justify-between">
             <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-accent">{group.group}</h3>
@@ -119,7 +119,7 @@ export function SkillBag({ toolkit }: { toolkit: ToolkitGroup[] }) {
             {group.items.map((item) => (
               <Tag
                 key={item}
-                className="skill-chip cursor-grab touch-none select-none bg-elevated ring-1 ring-white/[0.04] transition-colors duration-200 hover:text-ink active:cursor-grabbing"
+                className="skill-chip cursor-grab touch-none select-none bg-elevated ring-1 ring-line-subtle transition-colors duration-200 hover:text-ink active:cursor-grabbing"
               >
                 {item}
               </Tag>
@@ -128,7 +128,7 @@ export function SkillBag({ toolkit }: { toolkit: ToolkitGroup[] }) {
           {/* Hint, desktop + motion only (CSS-gated; appears once the bag is interactive). */}
           <span
             aria-hidden
-            className="pointer-events-none absolute bottom-4 right-6 hidden font-mono text-[10px] uppercase tracking-[0.2em] text-ink-dim/80 transition-colors duration-300 group-hover:text-ink-dim motion-safe:md:block"
+            className="pointer-events-none absolute bottom-4 right-6 hidden font-mono text-label uppercase tracking-[0.2em] text-ink-dim/80 transition-colors duration-300 group-hover:text-ink-dim motion-safe:md:block"
           >
             drag me
           </span>

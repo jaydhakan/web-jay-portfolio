@@ -1,26 +1,26 @@
+import { rgb } from "@/lib/tokens";
 /**
  * The Flight — canvas palette.
  *
  * Canvas 2D needs numeric colour components to build `rgba()` strings cheaply
  * (thousands of times a frame), and the site's tokens are oklch() in CSS. These
- * are the documented hex twins from globals.css, kept in the same order as that
- * file's table. If a token moves there, move it here.
+ * come from the hex twins in lib/tokens.ts (computed from globals.css).
  *
  * The prototype used its own standalone palette (#5B5BF0/#9D5BF0/#5BD9F0); that
  * was a host constraint, not a design decision, so it is mapped onto this site's
  * iridescent duotone instead — same indigo -> violet -> cyan progression.
  */
 
-/** --accent #6b7cff — electric indigo, the near end of the beacon ramp. */
-export const ACCENT = [107, 124, 255] as const;
-/** --accent-violet #8b7cff — duotone middle stop (path ribbon, epoch cards). */
-export const VIOLET = [139, 124, 255] as const;
-/** --accent-cyan #67e8f9 — duotone far stop (reticle, lock-on, tether dot). */
-export const CYAN = [103, 232, 249] as const;
-/** --ink #ebecfa — star dust and station numerals. */
-export const INK = [235, 236, 250] as const;
-/** --base #0b0b11 — the vignette fade. */
-export const BASE = [11, 11, 17] as const;
+/** --accent — electric indigo, the near end of the beacon ramp. */
+export const ACCENT = rgb("accent");
+/** --accent-violet — duotone middle stop (path ribbon, epoch cards). */
+export const VIOLET = rgb("accentViolet");
+/** --accent-cyan — duotone far stop (reticle, lock-on, tether dot). */
+export const CYAN = rgb("accentCyan");
+/** --ink — star dust and station numerals. */
+export const INK = rgb("ink");
+/** --base — the vignette fade. */
+export const BASE = rgb("base");
 
 /**
  * Beacon colour for station `i` of `n`: a ramp from indigo at the start of the

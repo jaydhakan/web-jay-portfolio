@@ -22,14 +22,14 @@ export function Faq({ className }: { className?: string }) {
         <div className="mt-10 divide-y divide-line border-y border-line">
           {items.map((item) => (
             <details key={item.q} className="group">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 rounded py-5 text-left text-[1rem] font-medium text-ink hover:text-accent [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 rounded py-5 text-left text-base font-medium text-ink hover:text-accent [&::-webkit-details-marker]:hidden">
                 {item.q}
                 <ChevronDown
                   aria-hidden
                   className="size-5 shrink-0 text-ink-dim transition-transform duration-200 ease-out group-open:rotate-180 motion-reduce:transition-none"
                 />
               </summary>
-              <p className="pb-6 pr-10 text-sm leading-relaxed text-ink-dim sm:text-[1rem]">{item.a}</p>
+              <p className="pb-6 pr-10 text-sm leading-relaxed text-ink-dim sm:text-base">{item.a}</p>
             </details>
           ))}
         </div>

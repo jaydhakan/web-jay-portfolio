@@ -93,7 +93,7 @@ export function KineticHeadline({
               <span
                 key={ci}
                 data-kh-char
-                className="inline-block transition-[font-variation-settings] duration-[350ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
+                className="inline-block transition-[font-variation-settings] duration-[350ms] ease-out-expo"
               >
                 {ch}
               </span>

@@ -26,14 +26,15 @@ const dmSans = DM_Sans({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-dm-sans",
-  weight: ["300", "400", "500", "600"],
+  weight: ["400", "500", "600"],
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-jetbrains",
-  weight: ["400", "500"],
+  // 600 is loaded so mono numerals get a real semibold, not a faux one.
+  weight: ["400", "500", "600"],
 });
 
 
@@ -82,7 +83,7 @@ export default function RootLayout({
         {/* Skip link: first focusable element on every page (a11y spec) */}
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-accent-solid focus:px-4 focus:py-2 focus:text-ink"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-(--z-skip) focus:rounded-lg focus:bg-accent-solid focus:px-4 focus:py-2 focus:text-ink"
         >
           Skip to content
         </a>

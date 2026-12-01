@@ -22,9 +22,9 @@ const legalNav = [
 ].filter((l) => l.published);
 
 const iconLinkClasses =
-  "inline-flex size-11 items-center justify-center rounded-full text-ink-dim transition-[color,background-color,scale] duration-[520ms] ease-spring " +
+  "inline-flex size-11 items-center justify-center rounded-full text-ink-dim transition-[color,background-color,scale] duration-(--duration-spring) ease-spring " +
   "active:scale-90 active:duration-100 hover:bg-elevated hover:text-ink focus-visible:outline-none focus-visible:ring-2 " +
-  "focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-base";
+  "focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas";
 
 /** `showNotes`: the Notes link appears only once a note is visible. */
 export function Footer({ showNotes = false }: { showNotes?: boolean }) {
@@ -40,7 +40,7 @@ export function Footer({ showNotes = false }: { showNotes?: boolean }) {
           <Link
             href="/contact"
             aria-label={siteConfig.footerCta}
-            className="inline-block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-base"
+            className="inline-block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-canvas"
           >
             <KineticHeadline
               text={siteConfig.footerCta}
@@ -52,14 +52,14 @@ export function Footer({ showNotes = false }: { showNotes?: boolean }) {
           <div className="max-w-sm">
             <Link
               href="/"
-              className="inline-flex items-center gap-3 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-base"
+              className="inline-flex items-center gap-3 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
             >
               <Image
                 src={profile.photo}
                 alt=""
                 width={32}
                 height={32}
-                className="size-8 rounded-full object-cover ring-1 ring-white/15"
+                className="size-8 rounded-full object-cover ring-1 ring-line-control"
               />
               <span className="text-sm font-semibold text-ink">Jay Dhakan</span>
             </Link>
@@ -69,7 +69,7 @@ export function Footer({ showNotes = false }: { showNotes?: boolean }) {
             <a
               href={`mailto:${siteConfig.email}`}
               aria-label={`Email ${siteConfig.email}`}
-              className="mt-2 inline-flex items-center py-2.5 font-mono text-sm text-ink-dim transition-colors duration-200 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-base"
+              className="mt-2 inline-flex items-center py-2.5 font-mono text-sm text-ink-dim transition-colors duration-200 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
             >
               <ScrambleText text={siteConfig.email} />
             </a>
@@ -126,7 +126,7 @@ export function Footer({ showNotes = false }: { showNotes?: boolean }) {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="group inline-flex w-fit items-center py-2.5 text-sm text-ink-dim md:py-1.5 transition-colors duration-200 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-base"
+                  className="group inline-flex w-fit items-center py-2.5 text-sm text-ink-dim md:py-1.5 transition-colors duration-200 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
                 >
                   <SlideText>{link.label}</SlideText>
                 </Link>

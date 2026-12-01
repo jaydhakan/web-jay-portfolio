@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { gsap, useGSAP, useExtraPlugins, getSplitText } from "@/lib/gsap";
+import { hex } from "@/lib/tokens";
 
 type TeleprompterProps = {
   children: React.ReactNode;
@@ -36,12 +37,12 @@ export function Teleprompter({ children, className, as = "p" }: TeleprompterProp
           aria: "none",
           autoSplit: true,
           onSplit(self) {
-            // Light words from --ink-dim (#a3a4c4, ~8:1 — readable) up to --ink,
+            // Light words from --ink-dim (~8:1 — readable) up to --ink,
             // not from near-zero opacity: a sub-contrast dim state fails the a11y
             // audit even on aria-hidden text. Hex twins (GSAP can't tween oklch).
-            gsap.set(self.words, { color: "#a3a4c4" });
+            gsap.set(self.words, { color: hex.inkDim });
             return gsap.to(self.words, {
-              color: "#ebecfa",
+              color: hex.ink,
               ease: "none",
               stagger: 0.08,
               scrollTrigger: {

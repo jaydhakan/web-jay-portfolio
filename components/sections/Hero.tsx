@@ -22,10 +22,10 @@ export function Hero() {
         <div className="hero-parallax">
           <div className="max-w-2xl">
             <p
-              className="anim-rise flex items-center gap-2.5 text-sm font-medium text-ok"
+              className="anim-rise flex items-center gap-2.5 text-sm font-medium text-positive"
               style={{ animationDelay: "0.05s" }}
             >
-              <span aria-hidden className="size-2 animate-pulse-dot rounded-full bg-ok" />
+              <span aria-hidden className="size-2 animate-pulse-dot rounded-full bg-positive" />
               {siteConfig.availabilityNote}
             </p>
 
@@ -46,7 +46,7 @@ export function Hero() {
             <HeroHeadlineKinetic />
 
             <p
-              className="anim-rise mt-6 max-w-lg text-[1rem] leading-relaxed text-ink-dim sm:text-lg"
+              className="anim-rise mt-6 max-w-lg text-base leading-relaxed text-ink-dim sm:text-lg"
               style={{ animationDelay: "0.4s" }}
             >
               {hero.subheading}

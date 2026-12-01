@@ -291,22 +291,22 @@
 | DS-03 | P2 | Header (5), Footer (5), AvailabilityBadge, WorkReel, case study, Bento, services | Focus drawn with `ring` (box-shadow) + `outline-none`, which **disappears in Windows High Contrast**. | Delete these groups; use the global outline. Stretched cards: `has-[a:focus-visible]:outline-2`. |
 | DS-04 | P2 | `globals.css:290-299` + above | 6 focus implementations; the global rule adds `border-radius:4px`, which reshapes elements when focused. | One `--focus` outline (2 px, offset 3; pills 4); drop that `border-radius`. |
 | ~~DS-05~~ | P2 | see FL-13 | Undefined `--muted`. | – |
-| DS-06 | P2 | `layout.tsx:24-36` | JetBrains Mono loaded at 400/500 only, so 17 places render faux-bold 600/700. DM Sans 300 is loaded and never used. | JetBrains `["400","500","600"]`; mono bold → semibold; drop DM Sans 300. |
+| ~~DS-06~~ | P2 | `layout.tsx:24-36` | JetBrains Mono loaded at 400/500 only, so 17 places render faux-bold 600/700. DM Sans 300 is loaded and never used. | JetBrains `["400","500","600"]`; mono bold → semibold; drop DM Sans 300. |
 | DS-07 | P2 | `globals.css:235-247` + 15 card sites | `.surface-card` ("ONE card language") is **used 0 times**; cards hand-built with 4 radii, 4 rings, 2 highlights. | Rebuild `.surface-card` / `.surface-card-link` (§5) and use them everywhere. |
-| DS-08 | P2 | 12 values (`ring-white/[0.06]` ×6, `[0.04]`, `[0.05]`, `border-white/[0.14]`, `ring-white/15`, `bg-white/[0.02]`, `[0.04]`, `[0.08]`, `/10`, `/15`) | Hairlines and fills outside the tokens. | `--line-subtle / line / line-control / fill-hover / fill-press / track` (§5). |
+| ~~DS-08~~ | P2 | 12 values (`ring-white/[0.06]` ×6, `[0.04]`, `[0.05]`, `border-white/[0.14]`, `ring-white/15`, `bg-white/[0.02]`, `[0.04]`, `[0.08]`, `/10`, `/15`) | Hairlines and fills outside the tokens. | `--line-subtle / line / line-control / fill-hover / fill-press / track` (§5). |
 | DS-09 | P2 | WorkReel:165, Bento:269, FeasibilitySprint:33 (ok); HoloCard, FlightFallback (cyan); case study (accent); ImpactStats, MetricCover, Hero (ink) | "Result number" in 4 colours; `ok` also used for availability, success, char counter, FPS. | Metrics `text-ink tabular-nums`; `--ok` → `--positive` (availability, success, positive deltas only). |
 | DS-10 | P2 | nav / sidebar (accent) vs filter / rail (cyan); 3 progress fills | "Current" means two different colours; three progress styles. | Selected = accent; progress = `bg-accent`. |
 | DS-11 | P2 | violet labels ×5, cyan text/borders ×12 | Violet and cyan are documented as "≤5% canvas/glow stops" but are used as UI colours, giving 4 accent hues + mint. | Violet and cyan stay inside canvas and gradients; labels `ink-dim`; interactive = accent. |
 | DS-12 | P2 | 9 arrow-link sites | 9 arrow-link styles; hover colour direction is reversed between them; ↗ used on internal links. | One `ArrowLink` (§6). |
 | DS-13 | P2 | Footer / contact / about | 3 social-icon styles, 18 vs 20 px icons. | One `IconButton`. |
 | DS-14 | P2 | 20 labels < 12 px; 24 arbitrary sizes | – | §5 scale; floor 12 px. |
-| DS-15 | P2 | `globals.css:58-60`; `text-[1rem]` ×23 | `--color-base` takes over the `text-base` font-size utility; the comment explaining it is garbled. | Rename the colour to `--color-canvas`; restore `text-base`. |
+| ~~DS-15~~ | P2 | `globals.css:58-60`; `text-[1rem]` ×23 | `--color-base` takes over the `text-base` font-size utility; the comment explaining it is garbled. | Rename the colour to `--color-canvas`; restore `text-base`. |
 | DS-16 | P2 | 25× `tracking-tight` + 20 explicit values; 10 label trackings | Explicit tracking overrides the size-specific tokens. | Remove heading tracking (the scale carries it); labels 0.1em. |
 | DS-17 | P2 | 11 glows (Button, field focus, nav dot, bento dot, HUD dot, service icon, HoloCards, engine) | Neon halo tell. | Glow only on primary CTA hover; elevation = `--shadow-card / --shadow-float`. |
-| DS-18 | P2 | `duration-[520ms]` ×14, hand-typed beziers ×4, `--dur-spring` referenced but undefined, weak `ease-out` ×19 | Motion tokens not enforced. | §5 motion tokens. |
+| ~~DS-18~~ | P2 | `duration-[520ms]` ×14, hand-typed beziers ×4, `--dur-spring` referenced but undefined, weak `ease-out` ×19 | Motion tokens not enforced. | §5 motion tokens. |
 | DS-19 | P2 | `CaseStudySidebar.tsx:49-61` | Animates `height` (layout). | `translateY` + `scaleY`. |
 | DS-20 | P2 | `ContactForm.tsx:297-306` | A drifted copy of Button. | `Button` + a `loading` prop. |
-| DS-21 | P2 | `globals.css:8-20`, `layout.tsx:64`, `lib/flight/palette.ts`, canvases, Teleprompter | Hex twins stale (base is really #090a0f, accent #6077ff, err #f3625d…); canvases and `themeColor` use the wrong values. | Regenerate the twins; export them from one `lib/tokens.ts`. |
+| ~~DS-21~~ | P2 | `globals.css:8-20`, `layout.tsx:64`, `lib/flight/palette.ts`, canvases, Teleprompter | Hex twins stale (base is really #090a0f, accent #6077ff, err #f3625d…); canvases and `themeColor` use the wrong values. | Regenerate the twins; export them from one `lib/tokens.ts`. |
 | DS-22 | P2 | CTABanner, TechStack, Spotlight, DescentArena, LatentField, ContactForm, HoloCard | Raw `oklch(...)` literals in components. | `color-mix(var(--accent) …)`, `--scrim`. |
 | DS-23 | P3 | Button sm 36 px, nav 36 px, pills 33 px, footer nav 32 px, Testimonials LinkedIn ~20 px | Below 44 px on touch. | `pointer-coarse:min-h-11`. |
 | DS-24 | P3 | text links, sidebar, notes, cards | No `:active` state. | Links `active:opacity-70`; cards `active:scale-[0.985]`. |
@@ -314,7 +314,7 @@
 | DS-26 | P3 | `FlightStage.tsx:173` | Gradient text. | FL-11. |
 | DS-27 | P3 | ghost button 1.42:1, idle pill 1.18:1 borders | Faint control edges. | `--line-control` (20% under `prefers-contrast: more`). |
 | DS-28 | P3 | stroke 1.5 vs 2; 7 icon sizes | Icon inconsistency. | Stroke 1.75; 16 / 20 / 24 sizes. |
-| DS-29 | P3 | z-index 0–60 partly undocumented; skip link and overlay share 50 | – | Named z tokens (§5); skip link 60. |
+| ~~DS-29~~ | P3 | z-index 0–60 partly undocumented; skip link and overlay share 50 | – | Named z tokens (§5); skip link 60. |
 | DS-30 | P3 | 4 section-padding recipes | – | `--section-y`. |
 | DS-31 | P3 | 5 reading measures; legal ≈90ch; /work list and "Also built" have different left edges | – | `--measure: 65ch`; FlightFallback inside `max-w-7xl`. |
 | DS-32 | P3 | SectionLabel on 9 surfaces; mono as costume | Mono labels everywhere. | Labels in DM Sans `text-label`; mono only for numbers, code and email. |
@@ -614,7 +614,7 @@ Gates for **every** batch (`plan.md` §5): `npm run lint`, `npm test`, `npm run 
 | Batch | Contents | Depends on | Done when | Status |
 |---|---|---|---|---|
 | **B0: Truth + blockers** | **BR-01…06 (site icon, ask Q9 first)**, HM-25, HM-34 (figures into content.ts, sparkline out), CV-01, DS-02, FL-01, FL-03, FL-04, G-01, CS-00, CS-01, FL-13 | – | No unsourced numbers; Send shows focus; /about reload stays at top; /work has an H1 at 375; no overflow; tracker reaches Results | **DONE** (2026-12-01) |
-| **B1: Tokens** | §5 block, DS-15 rename (`bg-base` → `bg-canvas` codemod), DS-06 fonts, DS-21 `lib/tokens.ts`, DS-08, DS-18, DS-29 | B0 | `grep -E "white/\[0\.|duration-\[520ms\]|text-\[1rem\]|text-\[9|text-\[10"` returns nothing outside documented exceptions | |
+| **B1: Tokens** | §5 block, DS-15 rename (`bg-base` → `bg-canvas` codemod), DS-06 fonts, DS-21 `lib/tokens.ts`, DS-08, DS-18, DS-29 | B0 | `grep -E "white/\[0\.|duration-\[520ms\]|text-\[1rem\]|text-\[9|text-\[10"` returns nothing outside documented exceptions | **DONE, browser check pending** (2026-12-02): gates green, done-when grep clean; overflow/CLS run not done |
 | **B2: Primitives** | §6 seven primitives, DS-03/04/12/13/17/20/23/24/27/33/35/36, CV-30/31 | B1 | One focus style; no `ring` focus; inventory reduced to 7 | |
 | **B3: Type + layout system** | DS-07 (`.surface-card` everywhere), DS-09/10/11, DS-14/16/28/30/31/32/37, G-04, HM-52/53 | B1 | Floor 12 px; ≤11 sizes; one card language | |
 | **B4: Motion cut + grammar** | §4 CUT list, FadeUp tune, G-02/G-03, HM-15…19/23/24/26/36/38/41/43/45/47/54/55/57/58, CV-12/13/18/34, CS-02/03/08/20, DS-19, G-06, G-09 | B2, Q3 | ≤8 ScrollTriggers on home; nothing readable waits >0.5 s; no infinite loop beside text | |
@@ -623,8 +623,8 @@ Gates for **every** batch (`plan.md` §5): `npm run lint`, `npm test`, `npm run 
 | **B7: The Flight** | FL-02, FL-05…12, FL-14…19 | B2, Q1 | Runway ≤ n × 55vh; 12 px floor; "View as list" visible; no boot overlay | |
 | **B8: Conversion pages** | CV-02…11, CV-14…17, CV-19, CV-21…29, CV-32, CV-36/37, CV-L1…L3 | B2, Q5, Q6 | Every "Book" opens a calendar; tiers show model + timeline; contact rows ≥44 px | |
 | **B9: Case studies + notes** | CS-R1, CS-04…07, CS-09, CS-13…35, CS-32/33 | B3 | Outcome strip on top; next-project thumb filled; notes measure fixed | |
-| **B10: Copy + content rules** | All hard-coded strings (FL-18, CS-10/11/12, CV-20, HM-33, about page headings), casing (DS-25, CV-21), copy rewrites (Q7), G-08 | B5, B8 | `grep` for quoted English in `components/**` finds only aria-free tokens | |
-| **B11: Verify + record** | Lighthouse every route, mobile + desktop; 375 / 768 / 1440 / 1920; reduced motion; keyboard-only through /work and /contact; Windows High Contrast spot check; a real mid-range Android | all | Numbers recorded in `plan.md` §7; this file deleted | |
+| **B10: Copy + content rules** | All hard-coded strings (FL-18, CS-10/11/12, CV-20, HM-33, about page headings), casing (DS-25, CV-21), copy rewrites (Q7), G-08 | B5, B8 | `grep` for quoted English in `components/**` finds only aria-free tokens | **DONE, browser check pending** (2026-12-02): gates green, done-when grep clean; overflow/CLS run not done |
+| **B11: Verify + record** | Lighthouse every route, mobile + desktop; 375 / 768 / 1440 / 1920; reduced motion; keyboard-only through /work and /contact; Windows High Contrast spot check; a real mid-range Android | all | Numbers recorded in `plan.md` §7; this file deleted | **DONE, browser check pending** (2026-12-02): gates green, done-when grep clean; overflow/CLS run not done |
 
 **Jay-only items (run in parallel):** Q1–Q7 answered 2026-12-01 (§10). Still open (Q8): tier prices and timelines; 3+ FAQ answers; sprint price; project screenshots and diagrams (`plan.md` §3); testimonial photos.
 
@@ -641,4 +641,13 @@ Gates for **every** batch (`plan.md` §5): `npm run lint`, `npm test`, `npm run 
 - FL-01: the engine now reports `null` outside the station span (intro, past the end, off-screen) and FlightStage clears the hash. Verified: no hash on load, `#station-N` while flying, cleared at top and bottom; the `/work#station-3` deep link still lands on station 3.
 - FL-03: the /work flight intro is a styled `<p>`; the list heading is the h1 (visually hidden on desktop once the flight runs, like the rest of the list).
 - **Pre-existing, not B0:** home CLS ≈ 1.98 at ≥768 px during a scripted scroll; every shift is `.reel-root` (the WorkReel pin). Goes away with the reel in B5. The 404 shows CLS 0.01–0.03 at 768/1440; re-check after the B4 motion cuts.
+
+**B1 (2026-12-02)**
+- §5 token block is in `app/globals.css`, with one correction: `--shadow-card/-float` are defined in `@theme` only. §5 as written declared them in both `:root` and `@theme`, which is self-referential once Tailwind emits theme vars on `:root`.
+- Codemod (116 lines): `*-base` → `*-canvas`, `text-[1rem]` → `text-base`, `*-ok` → `*-positive`, `text-muted` → gone, white-alpha hairlines → `line / line-subtle / line-control / --fill-hover / --fill-press / --highlight / --track`, `duration-[520ms]` → `duration-(--duration-spring)`, the (0.16,1,0.3,1) bezier → `ease-out-expo`, 9–11 px → `text-label`. The Tailwind `ease-out` is redefined to the strong curve, so every `ease-out` is upgraded.
+- Kept on purpose: `--dur-1/2/3` (B4 retunes the entrances that use them); stock `text-4xl…6xl` tracking (B3 moves users onto h2/h1/display); `surface-card` (rebuilt in B3).
+- DS-21: canvases (Arena, LatentField, ParticleFinale), the Flight palette, Teleprompter and both OG cards import `hex` / `rgb()` from `lib/tokens.ts`. **Exception:** `emails/ContactEmail.tsx` keeps its own light mail palette (§9). The Flight engine's ignite `rgba(103,232,249…)` literals are left for FL-16 (B7).
+- DS-06: JetBrains Mono 400/500/600 (real semibold), DM Sans 300 dropped. No mono text used bold.
+- DS-29: header/progress/overlay/skip use `z-(--z-*)`; the skip links are now 60.
+- **Not done:** the browser pass (overflow at 375/768/1440, console, CLS) for B1. Restarting the local prod server was blocked by a permission prompt in that session. Run it first next session (see the script note in `prompt.md` §5). The flight cards' labels went from 9–10.5 px to 12 px here: check that HoloCard text still fits.
 

@@ -16,12 +16,12 @@ export function LegalPage({ page }: { page: LegalPageData }) {
         <p className="mt-4 text-sm text-ink-dim">
           {legalCopy.updatedPrefix} <time dateTime={page.updated}>{updated}</time>
         </p>
-        <p className="mt-8 text-[1rem] leading-relaxed text-ink sm:text-lg">{page.intro}</p>
+        <p className="mt-8 text-base leading-relaxed text-ink sm:text-lg">{page.intro}</p>
         {page.sections.map((section) => (
           <section key={section.heading} className="mt-12">
             <h2 className="font-display text-xl font-semibold text-ink sm:text-2xl">{section.heading}</h2>
             {section.body.map((para) => (
-              <p key={para} className="mt-4 text-[1rem] leading-relaxed text-ink-dim">
+              <p key={para} className="mt-4 text-base leading-relaxed text-ink-dim">
                 {para}
               </p>
             ))}

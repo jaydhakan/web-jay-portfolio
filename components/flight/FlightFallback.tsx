@@ -53,11 +53,11 @@ export function FlightFallback({
           const href = item.variant === "epoch" ? null : item.href;
           const body = (
             <>
-              <span className="shrink-0 font-mono text-[11px] font-semibold tabular-nums text-ink-dim">
+              <span className="shrink-0 font-mono text-label font-semibold tabular-nums text-ink-dim">
                 {item.num}
               </span>
               <span className="min-w-[240px] flex-1">
-                <span className="mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-accent-violet">
+                <span className="mb-1.5 block font-mono text-label font-semibold uppercase tracking-[0.18em] text-accent-violet">
                   {item.tag}
                 </span>
                 <Item className="font-display text-[19px] font-semibold tracking-[-0.02em] text-ink">
@@ -76,7 +76,7 @@ export function FlightFallback({
           );
 
           const shell =
-            "flex flex-wrap items-baseline gap-x-6 gap-y-3 rounded-2xl border border-line bg-surface px-6 py-5 transition-[border-color,translate] duration-[520ms] ease-spring";
+            "flex flex-wrap items-baseline gap-x-6 gap-y-3 rounded-2xl border border-line bg-surface px-6 py-5 transition-[border-color,translate] duration-(--duration-spring) ease-spring";
 
           return (
             <li key={item.id}>

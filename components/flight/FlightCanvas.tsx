@@ -96,7 +96,7 @@ export function FlightCanvas({
         <div
           ref={debugRef}
           aria-hidden
-          className="pointer-events-none absolute right-3 top-20 z-20 rounded-md bg-black/70 px-2.5 py-1.5 font-mono text-[10px] tabular-nums text-ok"
+          className="pointer-events-none absolute right-3 top-20 z-20 rounded-md bg-black/70 px-2.5 py-1.5 font-mono text-label tabular-nums text-positive"
         />
       )}
     </>

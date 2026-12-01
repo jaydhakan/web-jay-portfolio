@@ -22,3 +22,9 @@ export const hex = {
 } as const;
 
 export type HexToken = keyof typeof hex;
+
+/** [r, g, b] of a token, for canvas code that builds rgba() strings. */
+export function rgb(token: HexToken): readonly [number, number, number] {
+  const v = parseInt(hex[token].slice(1), 16);
+  return [(v >> 16) & 255, (v >> 8) & 255, v & 255] as const;
+}

@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { siteConfig, hero } from "@/data/content";
+import { hex } from "@/lib/tokens";
 
 /**
  * Branded OG card, generated at build time (replaces the old static og-image.png
@@ -11,10 +12,10 @@ export const alt = `${siteConfig.name}, ${siteConfig.role}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const BASE = "#0b0b11";
-const INK = "#ebecfa";
-const INK_DIM = "#a3a4c4";
-const ACCENT = "#6b7cff";
+const BASE = hex.base;
+const INK = hex.ink;
+const INK_DIM = hex.inkDim;
+const ACCENT = hex.accent;
 
 export default function OpengraphImage() {
   return new ImageResponse(

@@ -41,7 +41,7 @@ export function CTABanner() {
         >
           {banner.heading}
         </RevealText>
-        <FadeUp delay={0.1} className="mx-auto mt-4 max-w-xl text-[1rem] leading-relaxed text-ink-dim sm:text-lg">
+        <FadeUp delay={0.1} className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-ink-dim sm:text-lg">
           {banner.subheading}
         </FadeUp>
         <FadeUp delay={0.18} className="mt-10 flex flex-wrap justify-center gap-4">

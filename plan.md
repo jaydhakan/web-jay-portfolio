@@ -62,6 +62,7 @@ Owner: **Code** = a change in this repo · **Jay** = something only Jay can do.
 | ✅ | **Screenshots / demo video slot** per case study, hidden until filled (see §3) |
 | ✅ | **"Trusted by" strip** under the hero (text names, no logos) |
 | ✅ | Earlier work, still live: the Descent Arena home hero; "The Flight" timeline on /work and /about |
+| 🔄 | **Frontend overhaul in progress** on branch `ui-overhaul` (not merged or deployed). Backlog and status: `next-session.md` §11/§12. Done: **B0** (own JD site icon + manifest, "20–30×" fix, bento figures sourced, focus/link/H1/hash/tracker fixes), **B1** (token block, `lib/tokens.ts` hex twins, codemod; browser check pending). Next: B2 primitives |
 
 ---
 

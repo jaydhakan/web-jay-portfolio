@@ -12,6 +12,14 @@ wrote a complete, ordered fix plan. **Your job is to execute that plan from star
 to finish**, batch by batch, verifying each batch, until every item that isn't
 blocked on Jay is done.
 
+## 0. Where the last session stopped (2026-12-02)
+
+- Branch **`ui-overhaul`** exists and is pushed (Jay chose: one commit per batch, push after each, no merge without his OK). Work on it; don't start a new branch.
+- **Q9 is answered** (JD monogram, done in B0). **Don't ask Jay about Q9 or git again.**
+- **B0 DONE**, **B1 DONE except its browser check**. Start by running the B1 browser pass (375/768/1440 overflow, console, CLS; look at the Flight cards at 1440 since their labels grew to 12 px), then continue at **B2**.
+- Status per batch is in the `next-session.md` §11 Status column, and per-batch notes are in `next-session.md` §12. Read §12 before starting.
+- Known pre-existing issue: home CLS ≈ 2 at ≥768 px from the WorkReel pin. It goes away in B5; don't chase it earlier.
+
 ## 1. Read these first, in this order
 
 1. **`next-session.md`**: the plan. About 200 findings (IDs `G-`, `FL-`, `HM-`, `CS-`, `CV-`, `DS-`), each with file:line, the problem and the exact fix.
@@ -55,7 +63,7 @@ The plan was written against commit `8a02afe`. Run `git log 8a02afe..HEAD --stat
 | Q5 | "Most Requested" badge on the AI Lead tier is **true; keep it**. Its CTA becomes "Discuss an AI lead role". |
 | Q6 | Calendly: **show** its GDPR banner (remove `hide_gdpr_banner=1` in `lib/calendly.ts`). |
 | Q7 | **All proposed copy rewrites and sentence case are approved** (HM-28/44/49/50/51, CV-19/21/38, G-08, DS-25). The hero H1 goes to sentence case without "Actually", built from the real nouns, e.g. "I build voice agents, document AI and ML that run in production". Show Jay the final hero line in your report. |
-| Q9 | **Still open: ask Jay at the start of B0.** The site's favicon is Vercel's logo: `app/favicon.ico` is the create-next-app default, and there is no apple-touch-icon or manifest, so link previews in WhatsApp and iMessage show the Vercel triangle. Ask what mark to use. Default if Jay has no logo: a bold "JD" monogram (Syne 700, `--ink` on `--accent-solid`, rounded square). Then do BR-01…06 in `next-session.md` §3.0 (favicon.ico + icon.svg + apple-icon.png + manifest.ts, delete `vercel.json`). After the deploy, tell Jay to refresh LinkedIn Post Inspector and the Facebook Sharing Debugger, because WhatsApp caches previews. |
+| Q9 | **Answered: JD monogram, shipped in B0.** (Original note: The site's favicon is Vercel's logo: `app/favicon.ico` is the create-next-app default, and there is no apple-touch-icon or manifest, so link previews in WhatsApp and iMessage show the Vercel triangle. Ask what mark to use. Default if Jay has no logo: a bold "JD" monogram (Syne 700, `--ink` on `--accent-solid`, rounded square). Then do BR-01…06 in `next-session.md` §3.0 (favicon.ico + icon.svg + apple-icon.png + manifest.ts, delete `vercel.json`). After the deploy, tell Jay to refresh LinkedIn Post Inspector and the Facebook Sharing Debugger, because WhatsApp caches previews.) |
 | Q8 | **Still open, waiting on Jay:** tier prices or timelines, FAQ answers, Feasibility Sprint price, project screenshots and diagrams. **Skip CV-03, CV-04 and CS-06 content.** Do the code side only: show the model as a small label instead of in the price slot. Never fill these with made-up values. |
 
 ## 4. How to work
@@ -65,7 +73,7 @@ The plan was written against commit `8a02afe`. Run `git log 8a02afe..HEAD --stat
 - Respect each batch's "depends on" column.
 
 **Git:**
-- At the very start, ask Jay **once** how he wants commits handled. Suggested default: a branch `ui-overhaul` off `main`, **one commit per batch**, push after each batch, no merge without his OK.
+- Decided (2026-12-01): branch `ui-overhaul` off `main`, **one commit per batch**, push after each batch, no merge without Jay's OK.
 - Don't commit `.claude/`, `.env*` or build output.
 - Commit messages follow the repo style (`feat(scope): …`, `fix(scope): …`, `refactor(scope): …`, `docs(plan): …`).
 - Keep each batch around ~300 changed lines. If a batch is bigger, split it into B4a/B4b and so on.
@@ -95,6 +103,7 @@ The plan was written against commit `8a02afe`. Run `git log 8a02afe..HEAD --stat
 
 ## 5. Running and verifying (gotchas found last session)
 
+- **Browser checks without the browser pane:** the last session used Playwright from a scratch folder (not a repo dependency): `npm i playwright` in a temp dir, `executablePath` pointed at the cached `~/Library/Caches/ms-playwright/chromium-1248/.../Google Chrome for Testing`, and a script that loads each route at 375/768/1440, scrolls the page, and reports `scrollWidth - innerWidth`, console errors, the h1 list and summed layout-shift. Rewrite it if the temp folder is gone; it's ~50 lines.
 - **Production preview:**
   - `.claude/launch.json` has a `prod` config (`npm run start -- -p 3100`). It only serves the last build, so **run `npm run build` before starting it, every time.**
   - A stale or partial `.next` gives HTTP 500 "client reference manifest … does not exist". The fix is a fresh build, not a code change.

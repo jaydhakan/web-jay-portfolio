@@ -5,6 +5,7 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { silenceThreeClockDeprecation } from "@/lib/three-console";
 import { DPR_CAP, createFpsGuard } from "@/lib/webgl-governance";
+import { hex } from "@/lib/tokens";
 
 silenceThreeClockDeprecation();
 
@@ -159,8 +160,8 @@ function FinalePoints({
           uMouse: { value: new THREE.Vector3(999, 999, 0) },
           uSize: { value: 22 },
           uPixelRatio: { value: typeof window !== "undefined" ? Math.min(window.devicePixelRatio, 2) : 1 },
-          uColorA: { value: new THREE.Color("#8b7cff") },
-          uColorB: { value: new THREE.Color("#67e8f9") },
+          uColorA: { value: new THREE.Color(hex.accentViolet) },
+          uColorB: { value: new THREE.Color(hex.accentCyan) },
         },
         transparent: true,
         depthWrite: false,

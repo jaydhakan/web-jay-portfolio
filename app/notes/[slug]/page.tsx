@@ -113,7 +113,7 @@ export default async function NotePage({ params }: PageProps) {
           <nav aria-label={notesCopy.relatedLabel} className="mt-16 border-t border-line pt-8">
             <Link
               href={`/work/${project.slug}`}
-              className="group inline-flex items-center gap-2 rounded text-[1rem] font-medium text-accent hover:text-ink"
+              className="group inline-flex items-center gap-2 rounded text-base font-medium text-accent hover:text-ink"
             >
               {notesCopy.relatedLabel}: {project.title}
               <ArrowRight aria-hidden className="size-4 transition-transform duration-200 ease-out group-hover:translate-x-1" />

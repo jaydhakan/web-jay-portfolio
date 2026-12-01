@@ -6,6 +6,7 @@ import * as THREE from "three";
 import { silenceThreeClockDeprecation } from "@/lib/three-console";
 import { DPR_CAP, createFpsGuard } from "@/lib/webgl-governance";
 import { subscribeVelocity } from "@/lib/velocity-bus";
+import { hex } from "@/lib/tokens";
 
 silenceThreeClockDeprecation();
 
@@ -31,7 +32,7 @@ silenceThreeClockDeprecation();
  * gone — it is decoration over the DOM.
  */
 
-const PALETTE = ["#6b7cff", "#8b7cff", "#67e8f9"]; // indigo -> violet -> cyan
+const PALETTE = [hex.accent, hex.accentViolet, hex.accentCyan]; // indigo -> violet -> cyan
 
 /** Sample the indigo->violet->cyan ramp at t in 0..1. */
 function rampColor(t: number): THREE.Color {
@@ -254,7 +255,7 @@ function buildField(count: number, clusterCount: number, layout: FieldLayout): B
       uMouse: { value: new THREE.Vector3(999, 999, 0) },
       uSize: { value: 40 },
       uPixelRatio: { value: typeof window !== "undefined" ? Math.min(window.devicePixelRatio, 2) : 1 },
-      uHot: { value: new THREE.Color("#67e8f9") },
+      uHot: { value: new THREE.Color(hex.accentCyan) },
     },
     transparent: true,
     depthWrite: false,

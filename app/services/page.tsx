@@ -66,7 +66,7 @@ export default function ServicesPage() {
         <header className="max-w-3xl">
           <SectionLabel>{sections.servicesPage.eyebrow}</SectionLabel>
           <h1 className="mt-4 font-display text-5xl font-bold tracking-[-0.03em] text-ink sm:text-6xl lg:text-7xl">{sections.servicesPage.heading}</h1>
-          <FadeUp delay={0.1} className="mt-5 max-w-xl text-[1rem] leading-relaxed text-ink-dim sm:text-lg">
+          <FadeUp delay={0.1} className="mt-5 max-w-xl text-base leading-relaxed text-ink-dim sm:text-lg">
             {sections.servicesPage.subheading}
           </FadeUp>
         </header>
@@ -88,10 +88,10 @@ export default function ServicesPage() {
                     "h-full rounded-3xl p-1.5 ring-1",
                     highlighted
                       ? "bg-accent/[0.07] ring-accent/40"
-                      : "bg-white/[0.02] ring-white/[0.06]",
+                      : "bg-(--fill-hover) ring-line",
                   )}
                 >
-                  <div className="relative flex h-full flex-col overflow-hidden rounded-[1.125rem] bg-surface p-8 ring-1 ring-inset ring-white/[0.04]">
+                  <div className="relative flex h-full flex-col overflow-hidden rounded-[1.125rem] bg-surface p-8 ring-1 ring-inset ring-line-subtle">
                     {highlighted && (
                       <LineDraw
                         viewBox="0 0 96 96"
@@ -169,8 +169,8 @@ export default function ServicesPage() {
                 <li
                   key={service.title}
                   className={cn(
-                    "group relative flex flex-col overflow-hidden rounded-[1.25rem] bg-surface p-7 ring-1 ring-white/[0.06]",
-                    "transition-[translate,scale,background-color,box-shadow] duration-[520ms] ease-spring",
+                    "group relative flex flex-col overflow-hidden rounded-[1.25rem] bg-surface p-7 ring-1 ring-line",
+                    "transition-[translate,scale,background-color,box-shadow] duration-(--duration-spring) ease-spring",
                     "hover:-translate-y-1 hover:bg-elevated hover:ring-accent/30",
                     "active:scale-[0.985] active:duration-100 active:ease-out",
                     "has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-accent",
@@ -179,7 +179,7 @@ export default function ServicesPage() {
                 >
                   <span
                     aria-hidden
-                    className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/[0.1] to-transparent"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-(--highlight) to-transparent"
                   />
                   {/* Always-on computational motif (V3 P12) — the tile reads as a
                       live system, not a static card. Cheap SVG/CSS, RM-safe. */}
@@ -211,7 +211,7 @@ export default function ServicesPage() {
                     className="relative mt-5 inline-flex items-center gap-1 text-sm font-medium text-ink-dim transition-colors duration-200 group-hover:text-accent"
                   >
                     Start this project
-                    <ArrowUpRight className="size-4 transition-transform duration-[520ms] ease-spring group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    <ArrowUpRight className="size-4 transition-transform duration-(--duration-spring) ease-spring group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </span>
                 </li>
               );

@@ -6,6 +6,7 @@ import { EffectComposer, Bloom, Vignette } from "@react-three/postprocessing";
 import * as THREE from "three";
 import { silenceThreeClockDeprecation } from "@/lib/three-console";
 import { DPR_CAP, createFpsGuard } from "@/lib/webgl-governance";
+import { hex } from "@/lib/tokens";
 
 silenceThreeClockDeprecation();
 
@@ -37,16 +38,16 @@ silenceThreeClockDeprecation();
  * array update per frame — no per-frame allocations.
  */
 
-const BASE_HEX = "#0b0b11";
+const BASE_HEX = hex.base;
 const PROBES = 14;
 const TRAIL = 64; // ring-buffer slots per probe (~2s of trail at 30 writes/s)
 const WRITE_HZ = 30;
 const PLANE_W = 64;
 const PLANE_H = 96;
 const BASIN = { x: 6, y: 18 }; // plane coords (world x, -z)
-const COL_A = "#6b7cff";
-const COL_B = "#8b7cff";
-const COL_C = "#67e8f9";
+const COL_A = hex.accent;
+const COL_B = hex.accentViolet;
+const COL_C = hex.accentCyan;
 
 // ── The objective, in GLSL (vertex displacement) and JS (probe physics) ────────
 // Both MUST stay in lockstep: hills fbm + basin well + pointer bump.

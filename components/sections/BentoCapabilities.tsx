@@ -26,13 +26,13 @@ const iconFor: Record<Capability["key"], typeof Bot> = {
 
 const tileBase =
   "group relative flex flex-col justify-end overflow-hidden rounded-[1.25rem] bg-surface p-6 " +
-  "ring-1 ring-white/[0.06]";
+  "ring-1 ring-line";
 
 /* Only tiles that ARE links lift and press — a card that rises under the cursor
    promises an action, so the static metric tile stays still. The whole tile is
    the hit area (stretched link in CapabilityBody). */
 const tileLinked =
-  "transition-[translate,scale,background-color,box-shadow] duration-[520ms] ease-spring " +
+  "transition-[translate,scale,background-color,box-shadow] duration-(--duration-spring) ease-spring " +
   "hover:-translate-y-1 hover:ring-accent/30 hover:bg-elevated " +
   "active:scale-[0.985] active:duration-100 active:ease-out " +
   "has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-accent";
@@ -42,7 +42,7 @@ function TopHighlight() {
   return (
     <span
       aria-hidden
-      className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/[0.1] to-transparent"
+      className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-(--highlight) to-transparent"
     />
   );
 }
@@ -174,7 +174,7 @@ function CapabilityBody({ cap, href }: { cap: Capability; href: string }) {
       <Icon
         aria-hidden
         strokeWidth={1.5}
-        className="relative size-5 text-accent transition-transform duration-[520ms] ease-spring group-hover:-translate-y-0.5"
+        className="relative size-5 text-accent transition-transform duration-(--duration-spring) ease-spring group-hover:-translate-y-0.5"
       />
       <h3 className="mt-4 font-display text-lg font-semibold text-ink">
         <Link
@@ -245,7 +245,7 @@ export function BentoCapabilities() {
           <article className={cn(tileBase, "min-h-[13.5rem] justify-between sm:col-span-2")}>
             <TopHighlight />
             <div className="flex items-center gap-2">
-              <span aria-hidden className="size-2 rounded-full bg-ok" />
+              <span aria-hidden className="size-2 rounded-full bg-positive" />
               <span className="font-mono text-xs uppercase tracking-[0.1em] text-ink-dim">
                 {proof.live.status}
               </span>
@@ -253,7 +253,7 @@ export function BentoCapabilities() {
             <div className="relative">
               <p className="font-display text-5xl font-bold text-ink tabular-nums">{proof.live.value}</p>
               <p className="mt-1 text-sm text-ink-dim">
-                {proof.live.label} <span className="text-ok">{proof.live.uptime}</span>
+                {proof.live.label} <span className="text-positive">{proof.live.uptime}</span>
               </p>
             </div>
           </article>
@@ -279,7 +279,7 @@ export function BentoCapabilities() {
             <TopHighlight />
             <CapabilityBody cap={chatbots} href={sections.capabilities.viewAll.href} />
             <div className="mt-6 flex items-center gap-4 lg:mt-0 lg:shrink-0">
-              <div className="flex items-center gap-2 rounded-full bg-base px-4 py-2.5 ring-1 ring-white/[0.06]">
+              <div className="flex items-center gap-2 rounded-full bg-canvas px-4 py-2.5 ring-1 ring-line">
                 <TypingDots />
               </div>
               <span className="font-mono text-xs text-ink-dim">{proof.chatbots.label}</span>

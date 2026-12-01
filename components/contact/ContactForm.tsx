@@ -15,7 +15,7 @@ import { track } from "@/lib/analytics";
    focus) and step down to 14px from sm. The invalid state is driven by
    aria-invalid, so the visual and the accessible state can never disagree. */
 const fieldClasses =
-  "w-full rounded-xl border border-line-strong bg-surface px-4 py-3 text-[1rem] text-ink sm:text-sm " +
+  "w-full rounded-xl border border-line-strong bg-surface px-4 py-3 text-base text-ink sm:text-sm " +
   "placeholder:text-ink-dim/80 transition-[color,border-color,box-shadow] duration-200 " +
   "hover:border-ink-dim/80 focus:border-accent focus:outline-none " +
   "focus:ring-2 focus:ring-accent/50 focus:shadow-glow " +
@@ -106,7 +106,7 @@ export function ContactForm() {
           <div
             ref={successRef}
             tabIndex={-1}
-            className="anim-rise relative flex min-h-96 flex-col items-center justify-center overflow-hidden rounded-2xl border border-ok/25 bg-surface p-10 text-center focus:outline-none"
+            className="anim-rise relative flex min-h-96 flex-col items-center justify-center overflow-hidden rounded-2xl border border-positive/25 bg-surface p-10 text-center focus:outline-none"
             role="status"
           >
             <span
@@ -115,7 +115,7 @@ export function ContactForm() {
             />
             <CircleCheck
               aria-hidden
-              className="relative size-14 text-ok motion-safe:animate-[success-pop_0.5s_var(--ease-out-expo)_both]"
+              className="relative size-14 text-positive motion-safe:animate-[success-pop_0.5s_var(--ease-out-expo)_both]"
             />
             <h2 className="relative mt-5 font-display text-2xl font-semibold text-ink">
               Message sent!
@@ -267,7 +267,7 @@ export function ContactForm() {
                 // State the requirement up front instead of only erroring on it.
                 <p id="contact-message-hint" className={cn(hintClasses, "flex justify-between gap-4")}>
                   <span>A couple of sentences is plenty.</span>
-                  <span aria-hidden className={cn("tabular-nums", message.length >= 20 && "text-ok")}>
+                  <span aria-hidden className={cn("tabular-nums", message.length >= 20 && "text-positive")}>
                     {message.length < 20 ? `${20 - message.length} more` : "✓"}
                   </span>
                 </p>
@@ -298,8 +298,8 @@ export function ContactForm() {
               disabled={isPending}
               className={cn(
                 "focus-pill inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-accent-solid",
-                "text-[1rem] font-semibold text-white",
-                "transition-[scale,filter,box-shadow,opacity] duration-[520ms] ease-spring",
+                "text-base font-semibold text-white",
+                "transition-[scale,filter,box-shadow,opacity] duration-(--duration-spring) ease-spring",
                 "hover:shadow-glow hover:brightness-110 active:scale-[0.97] active:duration-100 active:ease-out",
                 "disabled:pointer-events-none disabled:opacity-60",
               )}

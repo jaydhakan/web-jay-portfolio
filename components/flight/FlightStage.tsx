@@ -138,7 +138,7 @@ export function FlightStage({
       {/* Visible-on-focus skip link — the first focusable element in the flight. */}
       <a
         href={`#${fallbackId}`}
-        className="sr-only focus:not-sr-only focus:absolute focus:left-1/2 focus:top-4 focus:z-50 focus:-translate-x-1/2 focus:rounded-full focus:bg-accent-solid focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-1/2 focus:top-4 focus:z-(--z-skip) focus:-translate-x-1/2 focus:rounded-full focus:bg-accent-solid focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white"
       >
         Skip the flight — jump to the list
       </a>
@@ -170,7 +170,7 @@ export function FlightStage({
           data-flight-intro
           className="absolute inset-0 z-[5] flex flex-col items-center justify-center px-10 pb-10 pt-26 text-center"
         >
-          <p className="mb-4 font-mono text-[11px] font-semibold tracking-[0.26em] text-accent-violet">
+          <p className="mb-4 font-mono text-label font-semibold tracking-[0.26em] text-accent-violet">
             {eyebrow}
           </p>
           <Heading className="m-0 font-display text-[clamp(38px,5.4vw,84px)] font-bold leading-[1.04] tracking-[-0.035em] text-ink">
@@ -180,7 +180,7 @@ export function FlightStage({
               {headline[1]}
             </span>
           </Heading>
-          <p className="mt-8 font-mono text-[9px] tracking-[0.3em] text-ink-dim">
+          <p className="mt-8 font-mono text-label tracking-[0.3em] text-ink-dim">
             SCROLL TO FLY · ← → TO JUMP STATIONS
           </p>
         </div>
@@ -213,10 +213,10 @@ export function FlightStage({
                   aria-pressed={on}
                   onClick={() => setActive(option)}
                   className={cn(
-                    "focus-pill rounded-full border px-4 py-2 font-mono text-[11px] font-semibold tracking-[0.1em] transition-[color,background-color,border-color,scale] duration-300 active:scale-95 active:duration-100",
+                    "focus-pill rounded-full border px-4 py-2 font-mono text-label font-semibold tracking-[0.1em] transition-[color,background-color,border-color,scale] duration-300 active:scale-95 active:duration-100",
                     on
                       ? "border-accent-cyan bg-accent-cyan/12 text-accent-cyan"
-                      : "border-line bg-base/50 text-ink-dim hover:border-accent/40 hover:text-ink",
+                      : "border-line bg-canvas/50 text-ink-dim hover:border-accent/40 hover:text-ink",
                   )}
                 >
                   {option}
@@ -233,15 +233,15 @@ export function FlightStage({
         <div
           data-flight-boot
           aria-hidden
-          className="absolute inset-0 z-[9] flex flex-col items-center justify-center gap-4 bg-base transition-opacity duration-[450ms] ease-[cubic-bezier(.16,1,.3,1)]"
+          className="absolute inset-0 z-[9] flex flex-col items-center justify-center gap-4 bg-canvas transition-opacity duration-[450ms] ease-out-expo"
         >
           <span className="font-display text-2xl font-bold tracking-[-0.02em] text-ink">
             JD<span className="text-accent-cyan">◆</span>
           </span>
-          <span className="block h-0.5 w-[180px] overflow-hidden rounded-sm bg-white/10">
+          <span className="block h-0.5 w-[180px] overflow-hidden rounded-sm bg-(--track)">
             <span className="animate-boot-sweep block size-full bg-gradient-to-r from-transparent via-accent-cyan to-transparent" />
           </span>
-          <span className="font-mono text-[9.5px] tracking-[0.24em] text-ink-dim">
+          <span className="font-mono text-label tracking-[0.24em] text-ink-dim">
             PREPARING FLIGHT PATH
           </span>
         </div>

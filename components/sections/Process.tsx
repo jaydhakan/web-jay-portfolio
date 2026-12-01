@@ -81,7 +81,7 @@ export function Process() {
               >
                 <span
                   aria-hidden
-                  className="absolute left-0 top-1.5 block size-[11px] rounded-full border-2 border-accent bg-base lg:-top-[5px]"
+                  className="absolute left-0 top-1.5 block size-[11px] rounded-full border-2 border-accent bg-canvas lg:-top-[5px]"
                 />
                 {/* Step index: same mono-accent numeral as the contact page's
                     "What happens next" (one pattern, one meaning). Replaced a

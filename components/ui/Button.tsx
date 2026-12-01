@@ -36,7 +36,7 @@ export type ButtonProps = AsLink | AsButton;
    emits the standalone `scale` property, not `transform`). */
 const baseClasses =
   "group relative inline-flex items-center justify-center gap-2 rounded-full font-semibold " +
-  "transition-[color,background-color,border-color,scale,filter] duration-[520ms] ease-spring select-none " +
+  "transition-[color,background-color,border-color,scale,filter] duration-(--duration-spring) ease-spring select-none " +
   "focus-pill " +
   "active:scale-[0.97] active:duration-100 active:ease-out " +
   "disabled:pointer-events-none disabled:opacity-50";
@@ -55,7 +55,7 @@ const variantClasses = {
   /* Hairline at 14% (not --line's 8%): at 8% the ghost pill all but vanished on
      the dark canvas and read as plain text beside the primary. */
   ghost:
-    "border border-white/[0.14] text-ink overflow-hidden isolate " +
+    "border border-line-control text-ink overflow-hidden isolate " +
     "before:absolute before:inset-0 before:-z-10 before:origin-left before:scale-x-0 " +
     "before:bg-elevated before:transition-transform before:duration-300 before:ease-out " +
     "hover:before:scale-x-100 hover:border-accent/40",
@@ -66,7 +66,7 @@ const variantClasses = {
 const sizeClasses = {
   sm: "h-9 text-[13px]",
   md: "h-11 text-sm",
-  lg: "h-12 text-[1rem]",
+  lg: "h-12 text-base",
 } as const;
 
 /* Pill CTA (button-in-button, spec §4.4): label gets pl-6, arrow lives in its

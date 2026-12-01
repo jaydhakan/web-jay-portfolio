@@ -35,7 +35,7 @@ export function DescentArena() {
           </div>
           {/* Contrast guard: a thin base scrim over the LIVE arena so emissive glow
               never drops body copy below AAA (DOM/text stays authoritative). */}
-          <div className="absolute inset-0 bg-base/25" />
+          <div className="absolute inset-0 bg-canvas/25" />
         </>
       )}
       {/* Cinematic vignette + depth — always painted (poster AND live), so the arena

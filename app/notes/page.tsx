@@ -49,7 +49,7 @@ export default function NotesPage() {
                 <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight text-ink transition-colors duration-200 group-hover:text-accent">
                   {note.title}
                 </h2>
-                <p className="mt-3 text-[1rem] leading-relaxed text-ink-dim">{note.description}</p>
+                <p className="mt-3 text-base leading-relaxed text-ink-dim">{note.description}</p>
               </Link>
             </li>
           ))}

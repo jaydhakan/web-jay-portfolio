@@ -90,7 +90,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
       <div className="mx-auto max-w-7xl px-6">
         <Link
           href="/work"
-          className="group -my-2 inline-flex items-center gap-1.5 rounded-full py-2 text-sm font-medium text-ink-dim transition-colors duration-200 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-base"
+          className="group -my-2 inline-flex items-center gap-1.5 rounded-full py-2 text-sm font-medium text-ink-dim transition-colors duration-200 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
         >
           <ArrowLeft
             aria-hidden
@@ -136,11 +136,11 @@ export default async function CaseStudyPage({ params }: PageProps) {
               <div className="group relative mt-10 aspect-video w-full overflow-hidden rounded-2xl border border-line">
                 <span
                   aria-hidden
-                  className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-tr from-base/50 via-transparent to-accent/10"
+                  className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-tr from-canvas/50 via-transparent to-accent/10"
                 />
                 <span
                   aria-hidden
-                  className="pointer-events-none absolute inset-0 z-10 opacity-60 [box-shadow:inset_0_0_80px_-20px_var(--color-base)]"
+                  className="pointer-events-none absolute inset-0 z-10 opacity-60 [box-shadow:inset_0_0_80px_-20px_var(--color-canvas)]"
                 />
                 {hasCover ? (
                   <FlowImage
@@ -161,7 +161,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 {labels.problem}
               </h2>
               {caseStudy.problem.map((paragraph) => (
-                <p key={paragraph} className="mt-4 max-w-[65ch] text-[1rem] leading-[1.7] text-ink-dim sm:text-[1.0625rem]">
+                <p key={paragraph} className="mt-4 max-w-[65ch] text-base leading-[1.7] text-ink-dim sm:text-[1.0625rem]">
                   {paragraph}
                 </p>
               ))}
@@ -172,7 +172,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 {labels.approach}
               </h2>
               {caseStudy.approach.map((paragraph) => (
-                <p key={paragraph} className="mt-4 max-w-[65ch] text-[1rem] leading-[1.7] text-ink-dim sm:text-[1.0625rem]">
+                <p key={paragraph} className="mt-4 max-w-[65ch] text-base leading-[1.7] text-ink-dim sm:text-[1.0625rem]">
                   {paragraph}
                 </p>
               ))}
@@ -188,7 +188,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 {caseStudy.built.map((item) => (
                   <li key={item} className="flex items-start gap-3">
                     <Check aria-hidden className="mt-1.5 size-4 shrink-0 text-accent" />
-                    <span className="max-w-[62ch] text-[1rem] leading-[1.7] text-ink-dim sm:text-[1.0625rem]">{item}</span>
+                    <span className="max-w-[62ch] text-base leading-[1.7] text-ink-dim sm:text-[1.0625rem]">{item}</span>
                   </li>
                 ))}
               </ul>
@@ -244,12 +244,12 @@ export default async function CaseStudyPage({ params }: PageProps) {
             <nav aria-label="Next project" className="mt-20 border-t border-line pt-10">
               <Link
                 href={`/work/${next.slug}`}
-                className="group flex items-center gap-6 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-base"
+                className="group flex items-center gap-6 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-canvas"
               >
                 <div className="relative aspect-[16/10] w-32 shrink-0 overflow-hidden rounded-xl ring-1 ring-line sm:w-44">
                   <span
                     aria-hidden
-                    className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-tr from-base/40 to-transparent"
+                    className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-tr from-canvas/40 to-transparent"
                   />
                   {nextHasCover ? (
                     <Image

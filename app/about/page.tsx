@@ -128,7 +128,7 @@ export default function AboutPage() {
         fallbackId="about-index"
         />
 
-      <div className="flight-index relative z-10 bg-gradient-to-b from-transparent to-base to-[14%] pb-24 pt-16 min-[680px]:pt-[22vh]">
+      <div className="flight-index relative z-10 bg-gradient-to-b from-transparent to-canvas to-[14%] pb-24 pt-16 min-[680px]:pt-[22vh]">
         <FlightFallback
           id="about-index"
         items={aboutFlightItems}
@@ -182,7 +182,7 @@ export default function AboutPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${label} profile`}
-                  className="inline-flex size-11 items-center justify-center rounded-full text-ink-dim transition-[color,background-color,scale] duration-[520ms] ease-spring hover:bg-elevated hover:text-ink active:scale-90 active:duration-100"
+                  className="inline-flex size-11 items-center justify-center rounded-full text-ink-dim transition-[color,background-color,scale] duration-(--duration-spring) ease-spring hover:bg-elevated hover:text-ink active:scale-90 active:duration-100"
                 >
                   <Icon className="size-5" />
                 </a>

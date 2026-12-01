@@ -49,7 +49,7 @@ export function LatentField({
           {/* Contrast guard: a thin base scrim over the LIVE field so additive glow
               never drops body copy below AAA (DOM/text stays authoritative). Dims
               brightness only — the motion (the "wow") is untouched. */}
-          <div className="absolute inset-0 bg-base/25" />
+          <div className="absolute inset-0 bg-canvas/25" />
         </>
       )}
       {/* Cinematic vignette + depth — ALWAYS painted (over the poster AND the live

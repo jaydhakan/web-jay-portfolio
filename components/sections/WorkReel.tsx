@@ -134,7 +134,7 @@ export function WorkReel({
               <div className="relative z-10 grid w-full items-center gap-6 md:grid-cols-[1.25fr_1fr] md:gap-12">
                 <div
                   data-reel-cover
-                  className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-surface ring-1 ring-white/[0.06] md:aspect-[4/3]"
+                  className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-surface ring-1 ring-line md:aspect-[4/3]"
                   style={{ willChange: "transform" }}
                 >
                   {hasCover ? (
@@ -162,13 +162,13 @@ export function WorkReel({
                       <Tag key={tech}>{tech}</Tag>
                     ))}
                   </div>
-                  <p className="mt-6 flex items-center gap-1.5 text-sm font-medium text-ok">
+                  <p className="mt-6 flex items-center gap-1.5 text-sm font-medium text-positive">
                     <TrendingUp aria-hidden className="size-4" />
                     {project.result}
                   </p>
                   <Link
                     href={`/work/${project.slug}`}
-                    className="group mt-5 inline-flex items-center gap-1.5 rounded py-2 text-sm font-semibold text-ink transition-colors duration-200 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-base"
+                    className="group mt-5 inline-flex items-center gap-1.5 rounded py-2 text-sm font-semibold text-ink transition-colors duration-200 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-canvas"
                   >
                     View case study
                     <ArrowUpRight
