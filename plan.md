@@ -11,6 +11,8 @@ Last updated: 2026-12-01.
 Legend: ✅ done · 🔶 in progress / partly done · ⬜ todo · 🅿️ parked (decided not now)
 Owner: **Code** = a change in this repo · **Jay** = something only Jay can do.
 
+**No backend.** The site is static pages plus one built-in Next.js server action for the contact form. Items that would need backend work are parked (see "Parked").
+
 ---
 
 ## 1. What this site is for
@@ -102,7 +104,7 @@ sidebar link.
 | | Item | Owner | Notes |
 |---|---|---|---|
 | ⬜ | **Fix localhost in production links.** OG image/url, `robots.txt` and `sitemap.xml` on the live site point to `http://localhost:3000`, so shared links have no preview card | Code | Cause: `Dockerfile:25` and `docker-compose.yml:10,17` default `NEXT_PUBLIC_SITE_URL` to localhost, which overrides `siteConfig.siteUrl`. Fix the defaults, redeploy, re-check with LinkedIn Post Inspector |
-| 🔶 | **Contact form delivery.** Verify the domain in Resend, set `RESEND_API_KEY` and `CONTACT_FROM_EMAIL` on the host, send a real test inquiry | Jay + Code | Code is ready; delivery is unverified |
+| 🔶 | **Contact form delivery (config only, no backend work).** Set `RESEND_API_KEY` (and later `CONTACT_FROM_EMAIL`) on the host, send a real test inquiry | Jay | The form already sends through a built-in Next.js server action. Without the key it shows an error with your email instead. If you'd rather not use Resend at all, swap the form for booking + WhatsApp + email links |
 | ⬜ | **Booking link.** Add a Calendly / Google Calendar link (see §6) to the hero, /services, /contact and the form's success message; make "Book a 20-min call" the hero's primary button | Jay (link) + Code | Currently the primary hero button is "See My Work" |
 | ⬜ | **/work mobile layout shift** (lab CLS 1.0, limit 0.1) | Code | The flight index block shifts after hydration; reserve its space |
 | ⬜ | **Remove the custom cursor** (`cursor: none !important` hides the text cursor in the contact form) | Code | |
@@ -121,7 +123,6 @@ sidebar link.
 | ⬜ | **Domain email** (e.g. `jay@vectanix.com`) instead of Gmail | Jay | Then update `siteConfig.email` |
 | ⬜ | **Cookieless analytics** (Plausible, Umami or Cloudflare Web Analytics) with events: `contact_sent`, `booking_click`, `whatsapp_click`, `email_click`, case-study views. UTM-tag links from Upwork/LinkedIn | Code + Jay (UTMs) | No analytics exist today |
 | ⬜ | **Security headers** in `next.config.mjs` (CSP, HSTS, Referrer-Policy, Permissions-Policy, nosniff, frame-ancestors), `poweredByHeader: false`; Cloudflare "Always Use HTTPS" | Code + Jay (toggle) | `vercel.json` headers do nothing on this Docker host |
-| ⬜ | **Contact form hardening**: rate limit (~5/IP/hour), clear error codes, optional confirmation email to the sender | Code | |
 
 ### P2: speed and polish (agreed)
 
@@ -167,6 +168,7 @@ sidebar link.
 | 🅿️ | Matching Upwork / LinkedIn / GitHub headlines to the site | Jay will rework Upwork separately. Research notes for later: Upwork shows "Python Developer… Scraping" at $20/hr (below Upwork's own $35–60/hr AI band); LinkedIn shows "AI Developer - Botpro Solutions" from Jan 2023 vs the site's 2021 / "5+ years"; GitHub has a joke bio and no site link |
 | 🅿️ | Full "Hearth" redesign (light, warm theme; remove WebGL, GSAP, Lenis, The Flight; ~11–14 days) | Keep the current dark identity and signature moments; revisit after measuring the P0–P2 changes for 60–90 days |
 | 🅿️ | "Available for work" toggle without redeploying | Low value; edit `siteConfig.isAvailable` |
+| 🅿️ | Anything needing backend work: contact-form rate limiting, structured error codes, confirmation email to the sender, server-side lead storage | No backend for now (Jay, 2026-12-01). Everything else in this plan is front-end, static content or hosting config |
 
 ---
 
