@@ -6,7 +6,8 @@ import { RevealText } from "@/components/motion/RevealText";
 import { FadeUp } from "@/components/motion/FadeUp";
 import { cn } from "@/lib/utils";
 
-const DEVICON_BASE = "https://cdn.jsdelivr.net/gh/devicons/devicon/icons";
+/** Self-hosted devicon SVGs (public/icons/devicon, MIT; see LICENSE.txt there). */
+const DEVICON_BASE = "/icons/devicon";
 
 const SPOT_QUERY =
   "(min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
@@ -32,9 +33,9 @@ function StackGrid({ lit }: { lit: boolean }) {
                 )}
               >
                 {item.icon && (
-                  // eslint-disable-next-line @next/next/no-img-element -- tiny external SVGs; next/image blocks remote SVG by default
+                  // eslint-disable-next-line @next/next/no-img-element -- tiny static SVGs; next/image adds nothing for SVG
                   <img
-                    src={`${DEVICON_BASE}/${item.icon}/${item.icon}-${item.iconVariant ?? "original"}.svg`}
+                    src={`${DEVICON_BASE}/${item.icon}-${item.iconVariant ?? "original"}.svg`}
                     alt=""
                     aria-hidden
                     width={24}

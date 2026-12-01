@@ -4,13 +4,12 @@ const isDev = process.env.NODE_ENV === "development";
    inline scripts (Next's hydration payload) need 'unsafe-inline'. Third
    parties, each for one job:
    - Calendly: booking popup + /contact calendar (script, CSS, iframe, XHR)
-   - jsDelivr: devicon images in the toolkit grid
    - YouTube (no-cookie) / Loom / Vimeo: case-study demo video iframes */
 const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://assets.calendly.com`,
   "style-src 'self' 'unsafe-inline' https://assets.calendly.com",
-  "img-src 'self' data: blob: https://cdn.jsdelivr.net https://assets.calendly.com",
+  "img-src 'self' data: blob: https://assets.calendly.com",
   "font-src 'self'",
   "connect-src 'self' https://calendly.com https://assets.calendly.com",
   "frame-src https://calendly.com https://www.youtube-nocookie.com https://www.loom.com https://player.vimeo.com",

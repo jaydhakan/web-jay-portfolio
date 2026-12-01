@@ -100,9 +100,10 @@ export type ProcessStep = {
 
 export type TechItem = {
   name: string;
-  /** devicon slug for CDN icon (https://cdn.jsdelivr.net/gh/devicons/devicon/icons/{slug}/{slug}-{variant}.svg); undefined = text fallback */
+  /** devicon slug; the file is self-hosted at /icons/devicon/{slug}-{variant}.svg
+      (copied from the MIT-licensed devicon package). undefined = text only. */
   icon?: string;
-  /** devicon variant; defaults to "original" (AWS only ships wordmarks). */
+  /** devicon variant; defaults to "original". */
   iconVariant?: string;
   /** Dark/monochrome marks (GitHub, AWS) need inverting on the dark theme. */
   iconInvertDark?: boolean;
@@ -999,7 +1000,7 @@ export const techStack: Record<string, TechItem[]> = {
     {
       name: "AWS",
       icon: "amazonwebservices",
-      iconVariant: "plain-wordmark",
+      iconVariant: "plain",
       iconInvertDark: true,
     },
     { name: "Azure", icon: "azure" },
