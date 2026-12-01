@@ -148,6 +148,13 @@ export const siteConfig = {
   availabilityNote: "Available for new projects",
   footerCta: "Let's build AI that ships.",
   footerCredit: "Built with Next.js, deployed with Docker.",
+  /** Self-hosted Umami. Empty websiteId = no analytics script at all. The ID
+      is public by design (it appears in the page source). */
+  analytics: {
+    scriptSrc: "https://stats.vectanix.com/script.js",
+    websiteId: "680d6c83-8b0e-48d6-bf34-20e05f55fa7e",
+    domain: "jay.vectanix.com",
+  },
 };
 
 /** Copy around the Calendly booking (link + label live in siteConfig). */
@@ -1373,7 +1380,7 @@ export const privacyPolicy: LegalPage = {
         "Contact form: your name, email address, budget range, project type and message. That is all the form asks for.",
         "Booking a call: Calendly collects your name, email and, if you choose, what you'd like to talk about. Calendly handles that booking under its own privacy policy.",
         "Email and WhatsApp: if you write to me directly, I receive what you send.",
-        "Visit statistics: Cloudflare Web Analytics counts anonymous visits (pages viewed, referring site, country and page speed). It sets no cookies and doesn't identify you.",
+        "Visit statistics: Umami, an open-source analytics tool running on my own server, counts anonymous visits (pages viewed, referring site, country, device type) and clicks on the booking, email and WhatsApp links. It sets no cookies, doesn't identify you, and respects your browser's Do Not Track setting.",
         "This site sets no cookies of its own and runs no advertising trackers.",
       ],
     },

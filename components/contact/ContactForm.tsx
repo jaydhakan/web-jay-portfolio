@@ -9,6 +9,7 @@ import { BookingButton } from "@/components/booking/BookingButton";
 import { contactSchema, type ContactInput } from "@/lib/contact-schema";
 import { sendContactMessage } from "@/app/actions/contact";
 import { cn } from "@/lib/utils";
+import { track } from "@/lib/analytics";
 
 /* Fields are 16px on touch (anything smaller makes iOS Safari zoom the page on
    focus) and step down to 14px from sm. The invalid state is driven by
@@ -92,6 +93,7 @@ export function ContactForm() {
       const result = await sendContactMessage(data);
       if (result.ok) {
         setSent(true);
+        track("contact_sent", { budget: data.budget, type: data.projectType });
       } else {
         setServerError(result.error);
       }
