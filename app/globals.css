@@ -474,6 +474,13 @@ html {
   }
 }
 
+/* Calendly popup (injected by lib/calendly.ts): its iframe page has no dark
+   color-scheme, so inheriting ours makes the browser paint a white canvas
+   around Calendly's dark card. Matching the scheme keeps it transparent. */
+.calendly-popup-content {
+  color-scheme: light;
+}
+
 /* The flight's list view duplicates what the flight already shows. Once the
    flight is actually running (desktop, canvas built), the list is hidden
    visually but kept for screen readers, crawlers and the skip link. Phones,

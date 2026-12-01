@@ -135,9 +135,26 @@ export const siteConfig = {
   linkedinUrl: "https://www.linkedin.com/in/jay-dhakan/",
   githubUrl: "https://github.com/jaydhakan",
   siteUrl: "https://jay.vectanix.com",
+  /** Calendly booking link. Empty = every booking button and the /contact
+      calendar stay hidden. */
+  bookingUrl: "https://calendly.com/jaydhakan11/30min",
+  bookingLabel: "Book a free consultation",
   isAvailable: true,
   availabilityNote: "Available for new projects",
   footerCta: "Let's build AI that ships.",
+};
+
+/** Copy around the Calendly booking (link + label live in siteConfig). */
+export const booking = {
+  heading: "Book a free consultation",
+  intro:
+    "30 minutes on Google Meet about what you're building. You leave with a clear next step, and there's no sales pitch.",
+  inlineIdle: "The calendar loads here.",
+  inlineLoading: "Loading the calendar…",
+  inlineFailed: "The calendar couldn't load here. You can still book on Calendly.",
+  openInNewTab: "Open the booking page",
+  afterMessage: "Want to talk sooner?",
+  closeLabel: "Close the booking calendar",
 };
 
 export const profile = {

@@ -4,7 +4,8 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ChevronDown, CircleAlert, CircleCheck, LoaderCircle } from "lucide-react";
-import { contact, siteConfig } from "@/data/content";
+import { booking, contact, siteConfig } from "@/data/content";
+import { BookingButton } from "@/components/booking/BookingButton";
 import { contactSchema, type ContactInput } from "@/lib/contact-schema";
 import { sendContactMessage } from "@/app/actions/contact";
 import { cn } from "@/lib/utils";
@@ -127,6 +128,12 @@ export function ContactForm() {
               </a>
               .
             </p>
+            {siteConfig.bookingUrl && (
+              <div className="relative mt-6 flex flex-col items-center gap-3">
+                <p className="text-sm text-ink-dim">{booking.afterMessage}</p>
+                <BookingButton />
+              </div>
+            )}
           </div>
         ) : (
           <form

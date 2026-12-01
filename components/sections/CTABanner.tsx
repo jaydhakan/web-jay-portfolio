@@ -1,6 +1,7 @@
 import { sections, siteConfig } from "@/data/content";
 import { Button } from "@/components/ui/Button";
 import { MagneticButton } from "@/components/ui/MagneticButton";
+import { BookingButton } from "@/components/booking/BookingButton";
 import { RevealText } from "@/components/motion/RevealText";
 import { FadeUp } from "@/components/motion/FadeUp";
 
@@ -43,12 +44,13 @@ export function CTABanner() {
         <FadeUp delay={0.1} className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-ink-dim sm:text-lg">
           {banner.subheading}
         </FadeUp>
-        <FadeUp delay={0.18} className="mt-10 flex justify-center">
+        <FadeUp delay={0.18} className="mt-10 flex flex-wrap justify-center gap-4">
           <MagneticButton>
             <Button href={banner.cta.href} size="lg" withArrow>
               {banner.cta.label}
             </Button>
           </MagneticButton>
+          <BookingButton variant="ghost" size="lg" />
         </FadeUp>
         <FadeUp delay={0.24} className="mt-6 text-sm text-ink-dim">
           {banner.altContact}{" "}

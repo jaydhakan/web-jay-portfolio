@@ -1,6 +1,7 @@
 import { hero, siteConfig } from "@/data/content";
 import { Button } from "@/components/ui/Button";
 import { MagneticButton } from "@/components/ui/MagneticButton";
+import { BookingButton } from "@/components/booking/BookingButton";
 import { HeroHeadlineKinetic } from "@/components/sections/HeroHeadlineKinetic";
 
 /**
@@ -63,14 +64,27 @@ export function Hero() {
               className="anim-rise mt-10 flex flex-wrap items-center gap-4"
               style={{ animationDelay: "0.55s" }}
             >
-              <MagneticButton>
-                <Button href={hero.ctaPrimary.href} size="lg">
-                  {hero.ctaPrimary.label}
-                </Button>
-              </MagneticButton>
-              <Button href={hero.ctaSecondary.href} variant="ghost" size="lg" withArrow>
-                {hero.ctaSecondary.label}
-              </Button>
+              {siteConfig.bookingUrl ? (
+                <>
+                  <MagneticButton>
+                    <BookingButton size="lg" />
+                  </MagneticButton>
+                  <Button href={hero.ctaPrimary.href} variant="ghost" size="lg" withArrow>
+                    {hero.ctaPrimary.label}
+                  </Button>
+                </>
+              ) : (
+                <>
+                  <MagneticButton>
+                    <Button href={hero.ctaPrimary.href} size="lg">
+                      {hero.ctaPrimary.label}
+                    </Button>
+                  </MagneticButton>
+                  <Button href={hero.ctaSecondary.href} variant="ghost" size="lg" withArrow>
+                    {hero.ctaSecondary.label}
+                  </Button>
+                </>
+              )}
             </div>
 
             {/* Credibility proof — visible on every breakpoint (the console is xl+

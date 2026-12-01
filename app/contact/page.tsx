@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
-import { Clock, Mail, MapPin } from "lucide-react";
-import { contact, sections, seo, siteConfig } from "@/data/content";
+import { CalendarDays, Clock, Mail, MapPin } from "lucide-react";
+import { booking, contact, sections, seo, siteConfig } from "@/data/content";
+import { BookingInline } from "@/components/booking/BookingInline";
 import { GitHubIcon, LinkedInIcon, UpworkIcon, WhatsAppIcon } from "@/components/ui/BrandIcon";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { FadeUp } from "@/components/motion/FadeUp";
@@ -51,6 +52,17 @@ export default function ContactPage() {
               )}
 
               <ul className="mt-10 space-y-5">
+                {siteConfig.bookingUrl && (
+                  <li>
+                    <a
+                      href="#book"
+                      className="group -my-2 inline-flex items-center gap-3.5 rounded py-2 text-ink-dim transition-colors duration-200 hover:text-ink"
+                    >
+                      <CalendarDays aria-hidden className="size-5 text-accent" />
+                      <span className="text-sm font-medium">{siteConfig.bookingLabel}</span>
+                    </a>
+                  </li>
+                )}
                 <li>
                   <a
                     href={`mailto:${siteConfig.email}`}
@@ -100,6 +112,16 @@ export default function ContactPage() {
 
           <ContactForm />
         </div>
+
+        {siteConfig.bookingUrl && (
+          <section id="book" aria-labelledby="book-heading" className="mt-24 scroll-mt-28 border-t border-line pt-14">
+            <h2 id="book-heading" className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+              {booking.heading}
+            </h2>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-ink-dim">{booking.intro}</p>
+            <BookingInline />
+          </section>
+        )}
 
         {/* "What happens next" — a genuine ordered flow, so the numbers are earned. */}
         <section className="mt-24 border-t border-line pt-14">
