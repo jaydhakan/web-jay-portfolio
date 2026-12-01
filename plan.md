@@ -103,25 +103,25 @@ sidebar link.
 
 | | Item | Owner | Notes |
 |---|---|---|---|
-| ⬜ | **Fix localhost in production links.** OG image/url, `robots.txt` and `sitemap.xml` on the live site point to `http://localhost:3000`, so shared links have no preview card | Code | Cause: `Dockerfile:25` and `docker-compose.yml:10,17` default `NEXT_PUBLIC_SITE_URL` to localhost, which overrides `siteConfig.siteUrl`. Fix the defaults, redeploy, re-check with LinkedIn Post Inspector |
-| 🔶 | **Contact form delivery (config only, no backend work).** Set `RESEND_API_KEY` (and later `CONTACT_FROM_EMAIL`) on the host, send a real test inquiry | Jay | The form already sends through a built-in Next.js server action. Without the key it shows an error with your email instead. If you'd rather not use Resend at all, swap the form for booking + WhatsApp + email links |
-| 🔶 | **Booking (Calendly).** Link ready: `https://calendly.com/jaydhakan11/30min` ("Project Consultation", 30 min, Google Meet). Buttons say "Book a consultation" ("Book a free consultation" if Jay confirms it's free). Placement: hero primary button ("See My Work" becomes secondary), CTA banner on every page, /contact contact list, form success message. Method: Calendly **popup text** on buttons + **inline embed** on /contact only; no floating widget. Calendly's script loads only on first click / when the /contact calendar scrolls into view; if it fails, the link opens in a new tab; popup themed dark | Code | Hidden-until-set buttons already written (uncommitted): `siteConfig.bookingUrl` in `data/content.ts`; the popup/inline embed and final label are still to do. Optional: rename the Calendly URL ending from `30min` to `consultation` (then update the link here) |
-| ⬜ | **/work mobile layout shift** (lab CLS 1.0, limit 0.1) | Code | The flight index block shifts after hydration; reserve its space |
-| ⬜ | **Remove the custom cursor** (`cursor: none !important` hides the text cursor in the contact form) | Code | |
-| ⬜ | **Keyboard focus on main buttons** (`Button` shows no focus ring; ghost variant shows nothing) | Code | From the November audit; still open |
+| ✅ | **Fix localhost in production links.** OG image/url, `robots.txt` and `sitemap.xml` on the live site point to `http://localhost:3000`, so shared links have no preview card | Code + Jay | 2026-12-01: localhost defaults removed from `Dockerfile`/`docker-compose.yml`; `lib/site.ts` uses `NEXT_PUBLIC_SITE_URL` only when non-empty, else `siteConfig.siteUrl`. Every page has its own canonical + `og:url` (`pageMetadata()`). **Jay:** redeploy (and remove any `NEXT_PUBLIC_SITE_URL=localhost` from the host's env), then re-check with LinkedIn Post Inspector |
+| 🔶 | **Contact form delivery (config only, no backend work).** Set `RESEND_API_KEY` (and later `CONTACT_FROM_EMAIL`) on the host, send a real test inquiry | Jay | The form already sends through a built-in Next.js server action. Without the key it shows an error with your email instead (re-verified 2026-12-01; an empty `CONTACT_FROM_EMAIL` now falls back to the default sender). If you'd rather not use Resend at all, swap the form for booking + WhatsApp + email links |
+| ✅ | **Booking (Calendly).** Link ready: `https://calendly.com/jaydhakan11/30min` ("Project Consultation", 30 min, Google Meet). Buttons say "Book a consultation" ("Book a free consultation" if Jay confirms it's free). Placement: hero primary button ("See My Work" becomes secondary), CTA banner on every page, /contact contact list, form success message. Method: Calendly **popup text** on buttons + **inline embed** on /contact only; no floating widget. Calendly's script loads only on first click / when the /contact calendar scrolls into view; if it fails, the link opens in a new tab; popup themed dark | Code | 2026-12-01: done. Label "Book a free consultation" (Jay confirmed free). `components/booking/*` + `lib/calendly.ts`; popup patched for keyboard (dialog role, focusable close, Escape, focus return); `/contact#book` inline calendar loads when it scrolls into view. Colour params apply (Calendly honours them on this account). Note: once the calendar loads, Calendly sets third-party cookies, so Lighthouse Best Practices on /contact drops to ~78 if the calendar is in view. Optional: rename the URL ending `30min` → `consultation` (then update `siteConfig.bookingUrl`) |
+| ✅ | **/work mobile layout shift** (lab CLS 1.0, limit 0.1) | Code | 2026-12-01: cause was the 100dvh flight stage being server-rendered on phones and hidden only after hydration. A CSS media query (<680px) hides it before first paint. Lab CLS now 0.000 mobile, 0.005 desktop |
+| ✅ | **Remove the custom cursor** (`cursor: none !important` hides the text cursor in the contact form) | Code | 2026-12-01: component, CSS and `data-cursor` hooks deleted |
+| ✅ | **Keyboard focus on main buttons** (`Button` shows no focus ring; ghost variant shows nothing) | Code | 2026-12-01: `Button` no longer cancels the global ring; every variant shows the 2px accent outline at 4px offset |
 
 ### P1: next — trust and conversion
 
 | | Item | Owner | Notes |
 |---|---|---|---|
-| ⬜ | **Hero names the buyer** ("for startup founders and CTOs shipping voice agents and LLM features") | Code (Jay approves copy) | Every strong consultant site says who it's for |
+| ✅ | **Hero names the buyer** ("for startup founders and CTOs shipping voice agents and LLM features") | Code (Jay approves copy) | 2026-12-01: Jay picked "I help startup founders and CTOs ship voice agents, LLM and document-AI features, and applied ML, then lead the team that runs them in production." |
 | ⬜ | **FAQ + "Working with me from India"**: overlap hours (US ET/PT, UK, AU), weekly written/Loom updates, reply time, NDA before the first call, IP transfer on payment, payment terms/currency, who does the work, data/PHI handling | Jay (answers) + Code | Offshore buyers' main worries |
 | ⬜ | **Paid first step**: fixed-fee "AI Feasibility Sprint" (1–2 weeks, fee credited to the build) on /services | Jay (price) + Code | Peer pattern: audit → build → retainer |
 | ⬜ | **Optional "from" price anchors** on the three engagement models | Jay decides | Buyers rank transparent pricing #1; optional |
 | ⬜ | **Checkable testimonials**: client photo, full name, LinkedIn link (with permission); also show quotes on /services, /contact and the matching case study | Jay (asks clients) + Code | Ask Call2Let for an AI-focused line too |
 | ⬜ | **Privacy page** (form data, Resend as processor, retention, contact) and short engagement-terms page; business identity (what "Vectanix" is) | Jay (details) + Code | `/privacy` is 404 today |
 | ⬜ | **Domain email** (e.g. `jay@vectanix.com`) instead of Gmail | Jay | Then update `siteConfig.email` |
-| ⬜ | **Cookieless analytics** (Plausible, Umami or Cloudflare Web Analytics) with events: `contact_sent`, `booking_click`, `whatsapp_click`, `email_click`, case-study views. UTM-tag links from Upwork/LinkedIn | Code + Jay (UTMs) | No analytics exist today |
+| 🅿️ | **Cookieless analytics** (Plausible, Umami or Cloudflare Web Analytics) with events: `contact_sent`, `booking_click`, `whatsapp_click`, `email_click`, case-study views. UTM-tag links from Upwork/LinkedIn | Code + Jay (UTMs) | Parked by Jay 2026-12-01: do it together with the backend work. (Cloudflare = free, page views only; Plausible = custom events, paid) |
 | ⬜ | **Security headers** in `next.config.mjs` (CSP, HSTS, Referrer-Policy, Permissions-Policy, nosniff, frame-ancestors), `poweredByHeader: false`; Cloudflare "Always Use HTTPS" | Code + Jay (toggle) | `vercel.json` headers do nothing on this Docker host |
 
 ### P2: speed and polish (agreed)
@@ -157,7 +157,7 @@ sidebar link.
 |---|---|---|
 | ⬜ | Architecture diagrams for case studies | Drop into §3 slots |
 | ⬜ | Screenshots / 60–90 s demo videos | Drop into §3 slots |
-| ✅ | Calendly booking link | `https://calendly.com/jaydhakan11/30min`. Still to confirm: is the consultation free? |
+| ✅ | Calendly booking link | `https://calendly.com/jaydhakan11/30min`. Free consultation (confirmed 2026-12-01) |
 | ⬜ | More testimonials (LinkedIn recommendations, Upwork reviews) | Real quotes only |
 
 ### Parked (decided not now)
@@ -205,4 +205,28 @@ sidebar link.
 - **Recommended Calendly settings still to check:** 15-min buffer after calls, ~4
   calls/day limit, consider dropping Sunday, email reminders 24 h and 1 h before,
   same profile photo as the site, landing name "Jay Dhakan — AI Lead & Team Lead".
-- **Analytics:** count `booking_click` once analytics lands (P1).
+- **Analytics:** count `booking_click` once analytics lands (parked with the backend work).
+
+---
+
+## 7. Measurements
+
+Local production build (`next start`), Lighthouse 12, serial runs, simulated
+throttling, `--disable-full-page-screenshot`. P = Performance, A = Accessibility,
+BP = Best Practices. JS = script transfer size.
+
+**After P0 (2026-12-01)** — the "before" for P2.
+
+| Route | Mobile P / A / BP / CLS / LCP / JS | Desktop P / A / BP / CLS / JS |
+|---|---|---|
+| `/` | 91 / 100 / 100 / 0.000 / 3.4 s / 302 KiB | 99 / 100 / 100 / 0.000 / 744 KiB |
+| `/work` | 91 / 100 / 100 / 0.000 / 3.5 s / 307 KiB | 100 / 100 / 100 / 0.005 / 408 KiB |
+| `/about` | 92 / 100 / 100 / 0.000 / 3.4 s / 303 KiB | 100 / 100 / 100 / 0.000 / 404 KiB |
+| `/services` | 92 / 100 / 100 / 0.000 / 3.4 s / 375 KiB | 100 / 100 / 100 / 0.000 / 639 KiB |
+| `/contact` | 93 / 100 / 100 / 0.000 / 3.2 s / 372 KiB | 100 / 100 / 78* / 0.000 / 2.3 MiB* |
+
+\* The desktop run had the inline Calendly calendar loaded (third-party
+cookies, Calendly's own JS). It now loads only once scrolled into view.
+
+All 19 routes × 375 / 768 / 1440 px: no horizontal overflow, no console errors,
+all 28 internal links 200, CLS < 0.02.

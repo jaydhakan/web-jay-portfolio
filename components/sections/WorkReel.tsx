@@ -121,15 +121,15 @@ export function WorkReel({
              
               className="reel-panel relative flex shrink-0 items-center px-6 md:px-[7vw] motion-safe:md:h-full motion-safe:md:w-screen"
             >
-              {/* Giant ambient index — editorial depth, decorative. */}
+              {/* Giant ambient index — editorial depth, decorative. Drawn as CSS
+                  generated content (not a text node) so contrast checkers don't
+                  treat this 3%-alpha watermark as readable text. */}
               <span
                 aria-hidden
-                data-reel-index
-                className="pointer-events-none absolute -top-6 left-2 select-none font-display text-[34vw] font-bold leading-none text-ink/[0.03] md:left-[4vw] md:text-[22vw]"
+                data-reel-index={String(i + 1).padStart(2, "0")}
+                className="pointer-events-none absolute -top-6 left-2 select-none font-display text-[34vw] font-bold leading-none text-ink/[0.03] before:content-[attr(data-reel-index)] md:left-[4vw] md:text-[22vw]"
                 style={{ willChange: "transform" }}
-              >
-                {String(i + 1).padStart(2, "0")}
-              </span>
+              />
 
               <div className="relative z-10 grid w-full items-center gap-6 md:grid-cols-[1.25fr_1fr] md:gap-12">
                 <div
