@@ -73,7 +73,7 @@ export function ImpactStats() {
                 suffix={stat.suffix}
                 className="font-mono text-[clamp(2.75rem,6vw,3.75rem)] font-semibold leading-none tracking-tight text-ink"
               />
-              <p className="mt-5 font-display text-base font-semibold text-ink">{stat.label}</p>
+              <p className="mt-5 font-display text-[1rem] font-semibold text-ink">{stat.label}</p>
               <p className="mt-1.5 text-sm leading-relaxed text-ink-dim">{stat.context}</p>
             </li>
           ))}

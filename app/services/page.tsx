@@ -68,7 +68,7 @@ export default function ServicesPage() {
             text={sections.servicesPage.heading}
             className="mt-4 font-display text-5xl font-bold tracking-[-0.03em] text-ink sm:text-6xl lg:text-7xl"
           />
-          <FadeUp delay={0.1} className="mt-5 max-w-xl text-base leading-relaxed text-ink-dim sm:text-lg">
+          <FadeUp delay={0.1} className="mt-5 max-w-xl text-[1rem] leading-relaxed text-ink-dim sm:text-lg">
             {sections.servicesPage.subheading}
           </FadeUp>
         </header>

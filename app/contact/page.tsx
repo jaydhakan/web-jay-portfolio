@@ -40,7 +40,7 @@ export default function ContactPage() {
                 className="block font-display text-5xl font-bold leading-[1.02] tracking-[-0.03em] text-ink sm:text-6xl lg:text-7xl"
               />
             </h1>
-            <FadeUp delay={0.1} className="mt-6 max-w-lg text-base leading-relaxed text-ink-dim sm:text-lg">
+            <FadeUp delay={0.1} className="mt-6 max-w-lg text-[1rem] leading-relaxed text-ink-dim sm:text-lg">
               {sections.contactPage.subheading}
             </FadeUp>
 

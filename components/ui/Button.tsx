@@ -66,7 +66,7 @@ const variantClasses = {
 const sizeClasses = {
   sm: "h-9 text-[13px]",
   md: "h-11 text-sm",
-  lg: "h-12 text-base",
+  lg: "h-12 text-[1rem]",
 } as const;
 
 /* Pill CTA (button-in-button, spec §4.4): label gets pl-6, arrow lives in its

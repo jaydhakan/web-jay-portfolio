@@ -142,7 +142,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 {labels.problem}
               </h2>
               {caseStudy.problem.map((paragraph) => (
-                <p key={paragraph} className="mt-4 max-w-[65ch] text-base leading-[1.7] text-ink-dim sm:text-[1.0625rem]">
+                <p key={paragraph} className="mt-4 max-w-[65ch] text-[1rem] leading-[1.7] text-ink-dim sm:text-[1.0625rem]">
                   {paragraph}
                 </p>
               ))}
@@ -153,7 +153,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 {labels.approach}
               </h2>
               {caseStudy.approach.map((paragraph) => (
-                <p key={paragraph} className="mt-4 max-w-[65ch] text-base leading-[1.7] text-ink-dim sm:text-[1.0625rem]">
+                <p key={paragraph} className="mt-4 max-w-[65ch] text-[1rem] leading-[1.7] text-ink-dim sm:text-[1.0625rem]">
                   {paragraph}
                 </p>
               ))}
@@ -169,7 +169,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 {caseStudy.built.map((item) => (
                   <li key={item} className="flex items-start gap-3">
                     <Check aria-hidden className="mt-1.5 size-4 shrink-0 text-accent" />
-                    <span className="max-w-[62ch] text-base leading-[1.7] text-ink-dim sm:text-[1.0625rem]">{item}</span>
+                    <span className="max-w-[62ch] text-[1rem] leading-[1.7] text-ink-dim sm:text-[1.0625rem]">{item}</span>
                   </li>
                 ))}
               </ul>

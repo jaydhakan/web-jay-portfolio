@@ -47,7 +47,7 @@ export default function NotFound() {
         I can&rsquo;t find that page.
       </RevealText>
 
-      <p className="mt-5 max-w-md text-base leading-relaxed text-ink-dim">
+      <p className="mt-5 max-w-md text-[1rem] leading-relaxed text-ink-dim">
         The link is broken or the page moved. Nothing is lost. Let me point you
         back to solid ground.
       </p>

@@ -46,7 +46,7 @@ export function Hero() {
             <HeroHeadlineKinetic />
 
             <p
-              className="anim-rise mt-6 max-w-lg text-base leading-relaxed text-ink-dim sm:text-lg"
+              className="anim-rise mt-6 max-w-lg text-[1rem] leading-relaxed text-ink-dim sm:text-lg"
               style={{ animationDelay: "0.4s" }}
             >
               {hero.subheading}

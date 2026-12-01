@@ -45,7 +45,7 @@ export default function WorkPage() {
         <ul className="mt-8 grid gap-px overflow-hidden rounded-2xl bg-line ring-1 ring-line sm:grid-cols-2">
           {alsoBuilt.map((item) => (
             <li key={item.title} className="bg-surface p-6">
-              <h3 className="font-display text-base font-semibold text-ink">{item.title}</h3>
+              <h3 className="font-display text-[1rem] font-semibold text-ink">{item.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-dim">{item.description}</p>
             </li>
           ))}

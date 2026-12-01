@@ -59,7 +59,7 @@ export function ParticleFinale({ text, tagline }: { text: string; tagline: strin
         >
           {text}
         </h2>
-        <p className="mt-6 text-base text-ink-dim sm:text-lg">{tagline}</p>
+        <p className="mt-6 text-[1rem] text-ink-dim sm:text-lg">{tagline}</p>
       </div>
     </section>
   );
