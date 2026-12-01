@@ -147,6 +147,7 @@ export const siteConfig = {
   isAvailable: true,
   availabilityNote: "Available for new projects",
   footerCta: "Let's build AI that ships.",
+  footerCredit: "Built with Next.js, deployed with Docker.",
 };
 
 /** Copy around the Calendly booking (link + label live in siteConfig). */

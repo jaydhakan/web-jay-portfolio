@@ -138,7 +138,7 @@ export function Footer({ showNotes = false }: { showNotes?: boolean }) {
 
         <div className="mt-14 flex flex-col gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-ink-dim">
-            &copy; {year} Jay Dhakan. Built with Next.js, deployed on Vercel.
+            &copy; {year} {siteConfig.name}. {siteConfig.footerCredit}
           </p>
           {legalNav.length > 0 && (
             <nav aria-label="Legal" className="-my-2 flex gap-5">
