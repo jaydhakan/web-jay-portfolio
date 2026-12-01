@@ -118,7 +118,7 @@ export function WorkReel({
           return (
             <article
               key={project.slug}
-              data-cursor="view"
+             
               className="reel-panel relative flex shrink-0 items-center px-6 md:px-[7vw] motion-safe:md:h-full motion-safe:md:w-screen"
             >
               {/* Giant ambient index — editorial depth, decorative. */}

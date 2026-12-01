@@ -205,14 +205,7 @@ html {
 
 /* Semantic z-scale (plan.md §4.6 — closed, no new values):
    grain 30 < header 40 < scroll-progress 45 < mobile-overlay/skip-link 50
-   < transition-curtain/preloader 55 < cursor 60 */
-
-/* Custom cursor: hidden only while CustomCursor is mounted (fine pointer,
-   motion allowed). Touch + reduced-motion users keep the real cursor. */
-.has-custom-cursor,
-.has-custom-cursor * {
-  cursor: none !important;
-}
+   < transition-curtain/preloader 55 */
 
 /* Choreographed opening (Phase 8, D-7). The preloader overlay is display:none by
    default, so no-JS / crawlers / repeat visits / reduced motion / mobile never
@@ -308,8 +301,7 @@ html {
     text-wrap: pretty;
   }
 
-  /* Global focus style — loads above any animation component (spec §4.4).
-     Custom cursor hides the pointer; keyboard focus must remain prominent. */
+  /* Global focus style — loads above any animation component (spec §4.4). */
   :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;

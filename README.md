@@ -59,7 +59,7 @@ contact form just can't send mail).
 ```
 app/                 routes (App Router) + globals.css + opengraph-image + error/not-found
 components/
-  layout/            Header, Footer, SmoothScrollProvider, CustomCursor, FilmGrain,
+  layout/            Header, Footer, SmoothScrollProvider, FilmGrain,
                      OpeningChoreo, PageTransition, ScrollProgress, AnchorScroll
   motion/            reveal primitives: RevealText, FadeUp, Parallax, Pin, LineDraw,
                      Counter, ClipReveal, Spotlight, Teleprompter
@@ -79,8 +79,8 @@ lib/gsap.ts          single GSAP registration point (core eager, heavy plugins l
 - All visible copy lives in `data/content.ts`; no em dashes in copy (en dashes only in number ranges).
 - Animate only `transform` / `opacity` / `clip-path` / `filter`; `prefers-reduced-motion`
   fully handled; mobile is a deliberately simplified experience.
-- Closed z-index scale (see `app/globals.css`); nothing may create a blend-isolating context
-  beneath the `mix-blend-difference` cursor.
+- Closed z-index scale (see `app/globals.css`).
+- The native cursor is never hidden or replaced.
 
 ## Owner to-dos
 

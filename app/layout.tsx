@@ -5,7 +5,6 @@ import { seo, siteConfig } from "@/data/content";
 import { siteUrl } from "@/lib/site";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { CustomCursor } from "@/components/layout/CustomCursor";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
 import { AnchorScroll } from "@/components/layout/AnchorScroll";
@@ -101,14 +100,12 @@ export default function RootLayout({
           Skip to content
         </a>
         <SmoothScrollProvider>
-          {/* Static film grain at z-30 — sibling of the cursor, painted below it
-              (no blend mode, so it never fights the z-60 difference cursor). */}
+          {/* Static film grain at z-30. */}
           <FilmGrain />
           {/* Session-once choreographed opening (z-55 overlay, desktop-gated). */}
           <OpeningChoreo />
           <AnchorScroll />
           <ScrollTriggerLeakCounter />
-          <CustomCursor />
           <ScrollProgress />
           <Header />
           {children}

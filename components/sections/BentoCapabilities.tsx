@@ -235,7 +235,7 @@ export function BentoCapabilities() {
           className="mt-14 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:auto-rows-[13.5rem]"
         >
           {/* Feature tile — AI agents */}
-          <article className={cn(tileBase, tileLinked, "min-h-[20rem] sm:col-span-2 lg:row-span-2")} data-cursor="view">
+          <article className={cn(tileBase, tileLinked, "min-h-[20rem] sm:col-span-2 lg:row-span-2")}>
             <TopHighlight />
             <AgentGraph />
             <CapabilityBody cap={agents} href={sections.capabilities.viewAll.href} />
