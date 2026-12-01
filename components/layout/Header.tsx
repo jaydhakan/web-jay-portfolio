@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { SlideText } from "@/components/ui/SlideText";
 import { useLenisInstance } from "@/components/layout/SmoothScrollProvider";
-import { siteConfig } from "@/data/content";
+import { profile, siteConfig } from "@/data/content";
 import { cn } from "@/lib/utils";
 
 const navLinks = [
@@ -165,9 +166,13 @@ export function Header() {
             href="/"
             className="group flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-base rounded-full"
           >
-            <span className="flex size-8 items-center justify-center rounded-full bg-accent-solid text-xs font-bold text-white">
-              JD
-            </span>
+            <Image
+              src={profile.photo}
+              alt=""
+              width={32}
+              height={32}
+              className="size-8 rounded-full object-cover ring-1 ring-white/15"
+            />
             <span className="text-sm font-semibold text-ink-dim transition-colors duration-200 group-hover:text-ink">
               Jay Dhakan
             </span>

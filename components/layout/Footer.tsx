@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Mail } from "lucide-react";
 import { GitHubIcon, LinkedInIcon, UpworkIcon, WhatsAppIcon } from "@/components/ui/BrandIcon";
@@ -43,9 +44,13 @@ export function Footer() {
               href="/"
               className="inline-flex items-center gap-3 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-base"
             >
-              <span className="flex size-8 items-center justify-center rounded-full bg-accent-solid text-xs font-bold text-white">
-                JD
-              </span>
+              <Image
+                src={profile.photo}
+                alt=""
+                width={32}
+                height={32}
+                className="size-8 rounded-full object-cover ring-1 ring-white/15"
+              />
               <span className="text-sm font-semibold text-ink">Jay Dhakan</span>
             </Link>
             <p className="mt-4 text-sm leading-relaxed text-ink-dim">
