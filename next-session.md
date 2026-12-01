@@ -43,6 +43,7 @@
 
 | # | ID | Sev | What | Where |
 |---|---|---|---|---|
+| 0 | BR-01 | P0 | **The site's icon is Vercel's logo.** The browser tab, bookmarks, Google results and WhatsApp/iMessage link previews all show the black-circle Vercel triangle | `app/favicon.ico` (create-next-app default) |
 | 1 | HM-25 | P0 | "30× cheaper" contradicts the sourced "20–30×" | `data/content.ts:262` |
 | 2 | HM-34 | P1 | "99.9% uptime", "Live in production", "deploys in minutes" are real (Q4) but hard-coded in the component; the sparkline is decorative | `BentoCapabilities.tsx:245-298` → move to `data/content.ts`, delete the sparkline |
 | 3 | DS-01 / CV-01 | P1 | The contact form's Send button has no focus indicator (WCAG 2.4.7) | `ContactForm.tsx:304` |
@@ -67,6 +68,31 @@
 ---
 
 ## 3. Findings by area
+
+### 3.0 Brand icons and share previews (added 2026-12-01, reported by Jay)
+
+**What Jay sees:** a Vercel logo as the site icon in the browser tab, and again when the link is shared in a message.
+
+**Root cause (confirmed):**
+- `app/favicon.ico` is the untouched create-next-app default: the Vercel triangle in a black circle. It has been there since the first commit (`adf9e66`).
+- The live site serves exactly that file (same md5 `c30c7d42…`).
+- There is no `app/icon.*`, no `app/apple-icon.*` (`/apple-touch-icon.png` → 404) and no web manifest. Messaging apps (WhatsApp, iMessage, Telegram, Slack) and Google show the favicon / apple-touch icon as the site's logo next to the preview.
+- The big preview image itself (`app/opengraph-image.tsx` via `lib/og-card.tsx`) is already custom.
+
+| ID | Sev | Where | Finding | Fix |
+|---|---|---|---|---|
+| BR-01 | **P0** | `app/favicon.ico` `[live]` | The favicon is Vercel's logo, on every tab, bookmark, search result and link preview. | Replace it with Jay's own mark (Q9). Use Next.js file conventions: `app/icon.svg` (scalable, modern browsers) plus a new `app/favicon.ico` (16 + 32 + 48 px, for old browsers and crawlers) generated from the same artwork. Delete the old file. The mark must read at 16 px: a bold "JD" monogram (Syne 700) in `--ink` on `--accent-solid`, or the reverse on `--base`, with a ~20% rounded square. |
+| BR-02 | P1 | missing `app/apple-icon.png` `[live]` | iOS home screen, iMessage and many link-preview crawlers look for `apple-touch-icon` (180×180) and currently get a 404. | `app/apple-icon.png` 180×180, the same mark, solid background (iOS adds its own rounding; no transparency). |
+| BR-03 | P2 | missing `app/manifest.ts` | No web manifest, so Android/Chrome "Add to home screen" and some crawlers have no icons. | `app/manifest.ts`: name "Jay Dhakan, AI Lead & Team Lead", short_name "Jay Dhakan", `background_color`/`theme_color` = the corrected `--base` hex (DS-21), icons 192 + 512 PNG (`purpose: "any"`) + a 512 maskable with ~20% safe padding. |
+| BR-04 | P2 | `app/layout.tsx:64` | `themeColor: "#0b0b11"` uses the stale hex twin (DS-21); the real `--base` is `#090a0f`. Mobile browser chrome is slightly off. | Import from `lib/tokens.ts` (DS-21). |
+| BR-05 | P2 | share previews | Messaging apps cache previews per URL for days or weeks. After deploying, previews already shared won't change on their own. | After the deploy, Jay refreshes the caches: LinkedIn Post Inspector (`linkedin.com/post-inspector`) and Facebook Sharing Debugger "Scrape Again" (WhatsApp uses Meta's cache). New shares pick up the new icon; for a quick test, share `https://jay.vectanix.com/?v=2`. |
+| BR-06 | P3 | `vercel.json` | Leftover from Vercel hosting. The site now runs in Docker and these headers already come from `next.config.mjs`. Harmless, but it's dead config that keeps Vercel in the repo. | Delete `vercel.json` after confirming `next.config.mjs` sets the same three headers (it sets a stricter set). |
+
+**Verify BR-01…03:**
+- `curl -s https://localhost…/ | grep -E 'rel="(icon|apple-touch-icon|manifest)"'` shows all three.
+- `/favicon.ico`, `/icon.svg`, `/apple-icon.png` and `/manifest.webmanifest` all return 200.
+- The icon is legible at 16 px in a real browser tab (dark and light browser themes).
+- After the deploy: the live favicon md5 differs from `c30c7d42…`, and a fresh WhatsApp share shows the new icon.
 
 ### 3.1 Global and cross-page `[live]` unless marked
 
@@ -576,6 +602,7 @@ Values come from the design-system review. Existing OKLCH colours don't change; 
 | Q5 | "Most Requested" badge on AI Lead | **True, keep** | CV-19 → keep the badge; still rename the CTA "Let's Talk" → "Discuss an AI lead role" (Q7). |
 | Q6 | Calendly GDPR banner | **Show it** | CV-33 → remove `hide_gdpr_banner=1` from `lib/calendly.ts:38`. |
 | Q7 | Copy rewrites + sentence case | **Approve all** | B10 applies HM-28/44/49/50/51, CV-19/21/38, G-08, DS-25 as proposed. Hero H1 is drafted in sentence case without "Actually", from the real nouns ("I build voice agents, document AI and ML that run in production"); show Jay the final line in the PR. |
+| Q9 | Site icon (BR-01): what should replace the Vercel logo? | **Open: ask Jay at the start of B0.** Recommended: a bold "JD" monogram (Syne 700, `--ink` on `--accent-solid`, rounded square). Jay's photo is unreadable at 16 px, so the photo stays only as the header avatar. If Jay has a logo file, use it. | BR-01…03 wait for this one answer; draft the monogram as the default so B0 isn't blocked. |
 | Q8 | Content: tier prices or timelines, FAQ answers, sprint price, screenshots and diagrams | **Still open: Jay to supply** | CV-03, CV-04, CS-06 stay blocked; everything else proceeds. Until then, /services shows the model as a small label, not in the price slot. |
 
 ---
@@ -586,7 +613,7 @@ Gates for **every** batch (`plan.md` §5): `npm run lint`, `npm test`, `npm run 
 
 | Batch | Contents | Depends on | Done when |
 |---|---|---|---|
-| **B0: Truth + blockers** | HM-25, HM-34 (figures into content.ts, sparkline out), CV-01, DS-02, FL-01, FL-03, FL-04, G-01, CS-00, CS-01, FL-13 | – | No unsourced numbers; Send shows focus; /about reload stays at top; /work has an H1 at 375; no overflow; tracker reaches Results |
+| **B0: Truth + blockers** | **BR-01…06 (site icon, ask Q9 first)**, HM-25, HM-34 (figures into content.ts, sparkline out), CV-01, DS-02, FL-01, FL-03, FL-04, G-01, CS-00, CS-01, FL-13 | – | No unsourced numbers; Send shows focus; /about reload stays at top; /work has an H1 at 375; no overflow; tracker reaches Results |
 | **B1: Tokens** | §5 block, DS-15 rename (`bg-base` → `bg-canvas` codemod), DS-06 fonts, DS-21 `lib/tokens.ts`, DS-08, DS-18, DS-29 | B0 | `grep -E "white/\[0\.|duration-\[520ms\]|text-\[1rem\]|text-\[9|text-\[10"` returns nothing outside documented exceptions |
 | **B2: Primitives** | §6 seven primitives, DS-03/04/12/13/17/20/23/24/27/33/35/36, CV-30/31 | B1 | One focus style; no `ring` focus; inventory reduced to 7 |
 | **B3: Type + layout system** | DS-07 (`.surface-card` everywhere), DS-09/10/11, DS-14/16/28/30/31/32/37, G-04, HM-52/53 | B1 | Floor 12 px; ≤11 sizes; one card language |

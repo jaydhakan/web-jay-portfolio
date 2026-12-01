@@ -55,6 +55,7 @@ The plan was written against commit `8a02afe`. Run `git log 8a02afe..HEAD --stat
 | Q5 | "Most Requested" badge on the AI Lead tier is **true; keep it**. Its CTA becomes "Discuss an AI lead role". |
 | Q6 | Calendly: **show** its GDPR banner (remove `hide_gdpr_banner=1` in `lib/calendly.ts`). |
 | Q7 | **All proposed copy rewrites and sentence case are approved** (HM-28/44/49/50/51, CV-19/21/38, G-08, DS-25). The hero H1 goes to sentence case without "Actually", built from the real nouns, e.g. "I build voice agents, document AI and ML that run in production". Show Jay the final hero line in your report. |
+| Q9 | **Still open: ask Jay at the start of B0.** The site's favicon is Vercel's logo: `app/favicon.ico` is the create-next-app default, and there is no apple-touch-icon or manifest, so link previews in WhatsApp and iMessage show the Vercel triangle. Ask what mark to use. Default if Jay has no logo: a bold "JD" monogram (Syne 700, `--ink` on `--accent-solid`, rounded square). Then do BR-01…06 in `next-session.md` §3.0 (favicon.ico + icon.svg + apple-icon.png + manifest.ts, delete `vercel.json`). After the deploy, tell Jay to refresh LinkedIn Post Inspector and the Facebook Sharing Debugger, because WhatsApp caches previews. |
 | Q8 | **Still open, waiting on Jay:** tier prices or timelines, FAQ answers, Feasibility Sprint price, project screenshots and diagrams. **Skip CV-03, CV-04 and CS-06 content.** Do the code side only: show the model as a small label instead of in the price slot. Never fill these with made-up values. |
 
 ## 4. How to work
