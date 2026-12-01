@@ -1072,9 +1072,22 @@ export const howIWork = [
 
 // ──────────────────────────────────────────── Services page: ways to work ──
 // No price list: every engagement is scoped on a call. `price` is the
-// commercial model, not an amount.
+// commercial model, not an amount. `fromPrice` (optional, e.g. "$4,000") adds
+// a "From …" anchor under it; leave it empty to show no figure.
 
-export const pricing = [
+export type EngagementModel = {
+  name: string;
+  price: string;
+  /** TODO(JAY): optional starting price. Empty = no anchor shown. */
+  fromPrice?: string;
+  bestFor: string;
+  features: string[];
+  cta: { label: string; href: string };
+  highlighted: boolean;
+  badge?: string;
+};
+
+export const pricing: EngagementModel[] = [
   {
     name: "AI Build",
     price: "Fixed scope",
@@ -1118,6 +1131,57 @@ export const pricing = [
     highlighted: false,
   },
 ];
+
+export const pricingCopy = {
+  fromPrefix: "From",
+};
+
+// ─────────────────────────────────────── Services page: paid first step ──
+// Hidden until Jay sets `price`. Fee is credited to the build (plan.md P1).
+
+export const feasibilitySprint = {
+  /** TODO(JAY): fixed fee, e.g. "$2,500". Empty = the whole block stays hidden. */
+  price: "",
+  eyebrow: "START SMALL",
+  name: "AI Feasibility Sprint",
+  duration: "1–2 weeks, fixed fee",
+  summary:
+    "Before you commit to a build, find out whether the AI part will actually work on your data, what it will cost to run, and how long it will take to ship.",
+  includes: [
+    "A working prototype or evaluation on a sample of your real data",
+    "Accuracy, latency and running-cost numbers you can plan with",
+    "Architecture and a phased build plan",
+    "A fixed quote for the build",
+  ],
+  creditNote: "The fee is credited in full if we go on to the build.",
+  cta: { label: "Ask About a Sprint", href: "/contact?type=Other" },
+};
+
+// ───────────────────────────────────────────────────────────────── FAQ ──
+// Questions offshore buyers ask most. Each item renders only once its answer
+// is filled in; the whole section stays hidden while every answer is empty.
+// TODO(JAY): write each answer in your own words. Facts only.
+
+export type FaqItem = { q: string; a: string };
+
+export const faq = {
+  eyebrow: "FAQ",
+  heading: "Working With Me From India",
+  items: [
+    // e.g. your Calendly hours (5:30 pm – 2:00 am IST) mapped to US ET/PT, UK and AU.
+    { q: "Which hours overlap with my team?", a: "" },
+    // e.g. weekly written or Loom update, demo cadence, where the work is tracked.
+    { q: "How will I know how the project is going?", a: "" },
+    { q: "How quickly do you reply?", a: "" },
+    { q: "Will you sign an NDA before we talk?", a: "" },
+    { q: "Who owns the code and IP?", a: "" },
+    // e.g. milestones vs monthly, deposit, currency (USD/GBP/EUR), payment methods.
+    { q: "How do payments work?", a: "" },
+    { q: "Do you do the work yourself or hand it to a team?", a: "" },
+    // e.g. access you need, where data lives, deletion at the end, PHI/HIPAA experience.
+    { q: "How do you handle our data, including health data?", a: "" },
+  ] as FaqItem[],
+};
 
 // ───────────────────────────────────────────────────────── Contact page data ──
 

@@ -12,7 +12,7 @@ import {
   Zap,
   type LucideIcon,
 } from "lucide-react";
-import { pricing, sections, seo, services } from "@/data/content";
+import { pricing, pricingCopy, sections, seo, services } from "@/data/content";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Button } from "@/components/ui/Button";
 import { RevealText } from "@/components/motion/RevealText";
@@ -24,6 +24,8 @@ import { LatentField } from "@/components/three/LatentField";
 import { ServiceMotif } from "@/components/sections/ServiceMotif";
 import { CTABanner } from "@/components/sections/CTABanner";
 import { Testimonials } from "@/components/sections/Testimonials";
+import { Faq } from "@/components/sections/Faq";
+import { FeasibilitySprint } from "@/components/sections/FeasibilitySprint";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = pageMetadata({ path: "/services", ...seo.services });
@@ -112,6 +114,11 @@ export default function ServicesPage() {
                       )}
                     </div>
                     <p className="mt-5 font-display text-4xl font-bold tracking-[-0.03em] text-ink">{plan.price}</p>
+                    {plan.fromPrice && (
+                      <p className="mt-1 text-sm font-medium text-ink">
+                        {pricingCopy.fromPrefix} {plan.fromPrice}
+                      </p>
+                    )}
                     <p className="mt-2 text-sm text-ink-dim">{plan.bestFor}</p>
                     <ul className="mt-7 flex-1 space-y-3">
                       {plan.features.map((feature) => (
@@ -136,6 +143,8 @@ export default function ServicesPage() {
             );
           })}
         </ClipReveal>
+
+        <FeasibilitySprint />
 
         <section className="py-24">
           <RevealText
@@ -212,6 +221,8 @@ export default function ServicesPage() {
           </ClipReveal>
         </section>
       </div>
+
+      <Faq className="border-t border-line" />
 
       <Testimonials className="border-t border-line" />
 
