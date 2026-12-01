@@ -189,7 +189,7 @@ export const hero = {
   h1Line1: "I Build AI Systems",
   h1Line2: "That Actually Ship.",
   subheading:
-    "I'm Jay Dhakan, an AI Lead and Team Lead. I design voice agents, LLM and document-AI pipelines, and applied ML, then lead the teams that take them to production.",
+    "I help startup founders and CTOs ship voice agents, LLM and document-AI features, and applied ML, then lead the team that runs them in production.",
   ctaPrimary: { label: "See My Work", href: "/work" },
   ctaSecondary: { label: "Let's Talk", href: "/contact" },
   // Credibility proof near the fold. Static, exact-formatted figures.
