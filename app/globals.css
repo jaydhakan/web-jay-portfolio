@@ -463,6 +463,17 @@ html {
   }
 }
 
+/* Below the flight breakpoint the list view carries the page. Decide that in
+   CSS, before first paint: the engine also hides the stage at this width, but
+   only after hydration, and the 100dvh stage collapsing then shoved the list up
+   a whole screen (lab CLS 1.0 on mobile /work). Keep 679.98px in sync with
+   FLIGHT_MIN_WIDTH in lib/flight/tiers.ts. */
+@media (max-width: 679.98px) {
+  [data-flight-stage] {
+    display: none;
+  }
+}
+
 /* The flight's list view duplicates what the flight already shows. Once the
    flight is actually running (desktop, canvas built), the list is hidden
    visually but kept for screen readers, crawlers and the skip link. Phones,

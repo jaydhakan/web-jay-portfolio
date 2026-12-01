@@ -42,5 +42,6 @@ export function seedTier(): number {
   return cores <= 4 ? 1 : 0;
 }
 
-/** Below this viewport width the flight is replaced by the fallback list. */
+/** Below this viewport width the flight is replaced by the fallback list.
+    Mirrored in app/globals.css ([data-flight-stage] media query): keep in sync. */
 export const FLIGHT_MIN_WIDTH = 680;
