@@ -5,9 +5,10 @@ import { gsap, useGSAP } from "@/lib/gsap";
 
 /**
  * Scrubbed "set-piece" reveal (V3 P12) — the children scale up from slightly
- * small + dim and settle as the block scrolls through the viewport, scrubbed to
+ * small and settle as the block scrolls through the viewport, scrubbed to
  * scroll so it reads as a deliberate cinematic beat (used for the oversized
- * case-study results). Transform/opacity only. Desktop + motion only; reduced
+ * case-study results). Transform only: the text is never dimmed, so it meets
+ * WCAG AA contrast at every scroll position (it used to start at 35% opacity). Desktop + motion only; reduced
  * motion / mobile / no-JS render the children at rest (full size, full opacity).
  */
 export function ScrubReveal({
@@ -31,10 +32,9 @@ export function ScrubReveal({
       mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
         gsap.fromTo(
           ref.current,
-          { scale: from, autoAlpha: 0.35 },
+          { scale: from },
           {
             scale: 1,
-            autoAlpha: 1,
             ease: "none",
             scrollTrigger: {
               trigger: ref.current,
