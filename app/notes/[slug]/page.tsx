@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { notesCopy, projects, siteConfig } from "@/data/content";
+import { notesCopy, projects } from "@/data/content";
 import { formatNoteDate, getNote, readingMinutes, visibleNotes } from "@/lib/notes";
 import { pageMetadata, siteUrl } from "@/lib/site";
 import { JsonLd } from "@/lib/json-ld";
+import { breadcrumbs } from "@/lib/structured-data";
 import { NoteBody } from "@/components/notes/NoteBody";
 import { CTABanner } from "@/components/sections/CTABanner";
 
@@ -56,18 +57,13 @@ export default async function NotePage({ params }: PageProps) {
               mainEntityOfPage: url,
               url,
               image: `${url}/opengraph-image`,
-              author: { "@type": "Person", name: siteConfig.name, url: `${siteUrl}/about` },
-              publisher: { "@type": "Person", name: siteConfig.name, url: siteUrl },
+              author: { "@id": `${siteUrl}/#person` },
+              publisher: { "@id": `${siteUrl}/#person` },
             },
-            {
-              "@context": "https://schema.org",
-              "@type": "BreadcrumbList",
-              itemListElement: [
-                { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
-                { "@type": "ListItem", position: 2, name: notesCopy.navLabel, item: `${siteUrl}/notes` },
-                { "@type": "ListItem", position: 3, name: note.title, item: url },
-              ],
-            },
+            breadcrumbs([
+              { name: notesCopy.navLabel, path: "/notes" },
+              { name: note.title, path: `/notes/${note.slug}` },
+            ]),
           ]}
         />
       )}

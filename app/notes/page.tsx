@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { notesCopy } from "@/data/content";
 import { formatNoteDate, readingMinutes, visibleNotes } from "@/lib/notes";
 import { pageMetadata } from "@/lib/site";
+import { JsonLd } from "@/lib/json-ld";
+import { breadcrumbs } from "@/lib/structured-data";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { CTABanner } from "@/components/sections/CTABanner";
 
@@ -20,6 +22,7 @@ export default function NotesPage() {
 
   return (
     <main id="main-content" tabIndex={-1} className="pt-32">
+      <JsonLd data={breadcrumbs([{ name: notesCopy.navLabel, path: "/notes" }])} />
       <div className="mx-auto max-w-3xl px-6 pb-24">
         <SectionLabel>{notesCopy.eyebrow}</SectionLabel>
         <h1 className="mt-4 font-display text-5xl font-bold tracking-[-0.03em] text-ink sm:text-6xl">

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
+import { JsonLd } from "@/lib/json-ld";
+import { breadcrumbs } from "@/lib/structured-data";
 import Image from "next/image";
 import {
   MessagesSquare,
@@ -44,6 +46,7 @@ export default function AboutPage() {
 
   return (
     <main id="main-content" tabIndex={-1} className="pt-32">
+      <JsonLd data={breadcrumbs([{ name: "About", path: "/about" }])} />
       <div className="mx-auto max-w-7xl px-6">
         <header className="max-w-3xl">
           <SectionLabel>{sections.aboutPage.eyebrow}</SectionLabel>

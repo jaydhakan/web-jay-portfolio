@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
+import { JsonLd } from "@/lib/json-ld";
+import { breadcrumbs } from "@/lib/structured-data";
 import { CalendarDays, Clock, Mail, MapPin } from "lucide-react";
 import { booking, contact, sections, seo, siteConfig } from "@/data/content";
 import { BookingInline } from "@/components/booking/BookingInline";
@@ -25,6 +27,7 @@ const socialLinks = [
 export default function ContactPage() {
   return (
     <main id="main-content" tabIndex={-1} className="pb-24 pt-32">
+      <JsonLd data={breadcrumbs([{ name: "Contact", path: "/contact" }])} />
       <div className="mx-auto max-w-7xl px-6">
         <div className="grid gap-16 lg:grid-cols-2">
           {/* Left "dark column": ambient spotlight follows the cursor (the

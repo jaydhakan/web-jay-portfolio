@@ -4,6 +4,8 @@ import "./globals.css";
 import { seo, siteConfig } from "@/data/content";
 import { siteUrl } from "@/lib/site";
 import { hasVisibleNotes } from "@/lib/notes";
+import { JsonLd } from "@/lib/json-ld";
+import { siteGraph } from "@/lib/structured-data";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
@@ -82,6 +84,7 @@ export default function RootLayout({
         >
           Skip to content
         </a>
+        <JsonLd data={siteGraph()} />
         <ScrollTriggerLeakCounter />
         <ScrollProgress />
         <Header showNotes={hasVisibleNotes()} />

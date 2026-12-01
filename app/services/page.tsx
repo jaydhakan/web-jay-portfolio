@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
+import { JsonLd } from "@/lib/json-ld";
+import { breadcrumbs } from "@/lib/structured-data";
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -53,6 +55,7 @@ const iconMap: Record<string, LucideIcon> = {
 export default function ServicesPage() {
   return (
     <main id="main-content" tabIndex={-1} className="pt-32">
+      <JsonLd data={breadcrumbs([{ name: "Services", path: "/services" }])} />
       {/* Quiet page-wide field echo (E4) so /services speaks the same latent-space
           language as home/about/work. Mostly ambient behind the opaque cards; one
           governed canvas, poster on mobile/RM. (/contact keeps its particle finale

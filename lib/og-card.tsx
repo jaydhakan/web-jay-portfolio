@@ -70,9 +70,11 @@ export function metricCard({
           <div style={{ color: INK, fontSize: titleSize, fontWeight: 800, lineHeight: 1.08, letterSpacing: -1.5 }}>
             {title}
           </div>
-          <div style={{ display: "flex", alignItems: "baseline", gap: 20 }}>
-            <div style={{ color: OK, fontSize: 72, fontWeight: 800, letterSpacing: -2 }}>{metric}</div>
-            <div style={{ color: INK_DIM, fontSize: 28 }}>{metricLabel}</div>
+          <div style={{ display: "flex", alignItems: "baseline", gap: metric ? 20 : 0 }}>
+            {metric ? (
+              <div style={{ color: OK, fontSize: 72, fontWeight: 800, letterSpacing: -2 }}>{metric}</div>
+            ) : null}
+            <div style={{ color: metric ? INK_DIM : OK, fontSize: metric ? 28 : 36 }}>{metricLabel}</div>
           </div>
         </div>
 

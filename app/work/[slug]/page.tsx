@@ -6,6 +6,8 @@ import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { projects, sections, testimonials } from "@/data/content";
 import { publicImageExists } from "@/lib/images";
 import { pageMetadata } from "@/lib/site";
+import { JsonLd } from "@/lib/json-ld";
+import { breadcrumbs, caseStudyArticle } from "@/lib/structured-data";
 import { MetricCover } from "@/components/work/MetricCover";
 import { ArchitectureSection, DemoSection, availableImages, availableVideo } from "@/components/work/CaseStudyMedia";
 import { blurProps } from "@/lib/blur";
@@ -28,7 +30,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
   if (!project) return {};
-  return pageMetadata({ path: `/work/${project.slug}`, title: project.title, description: project.description, type: "article" });
+  return pageMetadata({
+    path: `/work/${project.slug}`,
+    title: project.title,
+    description: project.description,
+    type: "article",
+    ownShareImage: true,
+    publishedTime: project.datePublished,
+    modifiedTime: project.dateModified,
+  });
 }
 
 export default async function CaseStudyPage({ params }: PageProps) {
@@ -68,6 +78,15 @@ export default async function CaseStudyPage({ params }: PageProps) {
 
   return (
     <main id="main-content" tabIndex={-1} className="pb-24 pt-32">
+      <JsonLd
+        data={[
+          caseStudyArticle(project),
+          breadcrumbs([
+            { name: "Work", path: "/work" },
+            { name: project.title, path: `/work/${project.slug}` },
+          ]),
+        ]}
+      />
       <div className="mx-auto max-w-7xl px-6">
         <Link
           href="/work"
