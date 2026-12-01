@@ -37,7 +37,7 @@ export type ButtonProps = AsLink | AsButton;
 const baseClasses =
   "group relative inline-flex items-center justify-center gap-2 rounded-full font-semibold " +
   "transition-[color,background-color,border-color,scale,filter] duration-[520ms] ease-spring select-none " +
-  "focus-pill focus-visible:outline-none " +
+  "focus-pill " +
   "active:scale-[0.97] active:duration-100 active:ease-out " +
   "disabled:pointer-events-none disabled:opacity-50";
 
@@ -83,18 +83,27 @@ const arrowCircleClasses = {
   lg: "size-9",
 } as const;
 
-export function Button(props: ButtonProps) {
-  const { variant = "primary", size = "md", withArrow = false, className, children } = props;
+type StyleProps = Pick<CommonProps, "variant" | "size" | "withArrow" | "className">;
 
-  const classes = cn(
+/** Shared pill styling, so other link/button elements (e.g. BookingButton)
+    look and focus exactly like Button. */
+export function buttonClassName({ variant = "primary", size = "md", withArrow = false, className }: StyleProps) {
+  return cn(
     baseClasses,
     variantClasses[variant],
     sizeClasses[size],
     withArrow ? paddingClasses.withArrow[size] : paddingClasses.plain[size],
     className,
   );
+}
 
-  const content = (
+export function ButtonContent({
+  variant = "primary",
+  size = "md",
+  withArrow = false,
+  children,
+}: Omit<StyleProps, "className"> & { children: React.ReactNode }) {
+  return (
     <>
       <span className="relative z-10">{children}</span>
       {withArrow && (
@@ -112,6 +121,16 @@ export function Button(props: ButtonProps) {
         </span>
       )}
     </>
+  );
+}
+
+export function Button(props: ButtonProps) {
+  const { variant = "primary", size = "md", withArrow = false, className, children } = props;
+  const classes = buttonClassName({ variant, size, withArrow, className });
+  const content = (
+    <ButtonContent variant={variant} size={size} withArrow={withArrow}>
+      {children}
+    </ButtonContent>
   );
 
   if (props.href !== undefined) {
