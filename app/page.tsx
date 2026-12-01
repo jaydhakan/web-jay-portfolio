@@ -2,6 +2,7 @@ import { hero } from "@/data/content";
 import { DescentArena } from "@/components/hero/DescentArena";
 import { Hero } from "@/components/sections/Hero";
 import { Marquee } from "@/components/sections/Marquee";
+import { TrustedBy } from "@/components/sections/TrustedBy";
 import { ImpactStats } from "@/components/sections/ImpactStats";
 import { FeaturedWork } from "@/components/sections/FeaturedWork";
 import { BentoCapabilities } from "@/components/sections/BentoCapabilities";
@@ -17,6 +18,7 @@ export default function Home() {
           — home's one page-wide governed canvas; poster on mobile/RM. */}
       <DescentArena />
       <Hero />
+      <TrustedBy />
       <Marquee items={hero.marquee} />
       <ImpactStats />
       <FeaturedWork />

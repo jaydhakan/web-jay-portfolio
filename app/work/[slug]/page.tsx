@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { projects, sections } from "@/data/content";
 import { publicImageExists } from "@/lib/images";
 import { MetricCover } from "@/components/work/MetricCover";
+import { ArchitectureSection, DemoSection, availableImages, availableVideo } from "@/components/work/CaseStudyMedia";
 import { blurProps } from "@/lib/blur";
 import { FlowImage } from "@/components/media/FlowImage";
 import { Tag } from "@/components/ui/Tag";
@@ -40,10 +41,16 @@ export default async function CaseStudyPage({ params }: PageProps) {
   const nextHasCover = publicImageExists(next.coverImage);
 
   const labels = sections.caseStudy.sections;
+  const diagrams = availableImages(project.media?.diagrams);
+  const screenshots = availableImages(project.media?.screenshots);
+  const video = availableVideo(project.media?.video);
+  const hasDemo = Boolean(video) || screenshots.length > 0;
   const sidebarItems = [
     { id: "problem", label: labels.problem },
     { id: "approach", label: labels.approach },
+    ...(diagrams.length > 0 ? [{ id: "architecture", label: labels.architecture }] : []),
     { id: "built", label: labels.built },
+    ...(hasDemo ? [{ id: "demo", label: labels.demo }] : []),
     ...(caseStudy.results.length > 0 ? [{ id: "results", label: labels.results }] : []),
   ];
 
@@ -147,6 +154,8 @@ export default async function CaseStudyPage({ params }: PageProps) {
               ))}
             </section>
 
+            <ArchitectureSection id="architecture" heading={labels.architecture} images={diagrams} />
+
             <section id="built" className="scroll-mt-28">
               <h2 className="mt-14 font-display text-2xl font-semibold text-ink">
                 {labels.built}
@@ -160,6 +169,8 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 ))}
               </ul>
             </section>
+
+            <DemoSection id="demo" heading={labels.demo} screenshots={screenshots} video={video} />
 
             {caseStudy.results.length > 0 && (
               <section id="results" className="scroll-mt-28">

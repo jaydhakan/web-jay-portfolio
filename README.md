@@ -68,23 +68,20 @@ lib/gsap.ts          single GSAP registration point (core eager, heavy plugins l
 
 ## Docs
 
-- **`plan.md`** — the V3 "Go Loud" design bible **and** live build tracker (single source of
-  truth: mandate, signature moves S1–S12, per-phase plan P1–P13, risk register, status board + changelog).
-- **`DESIGN.md`** — the shipped V2 design-system baseline (tokens, type, motion, components, z-scale).
-- **`PRODUCT.md`** — brand / users / positioning.
+- **`plan.md`** — the single live plan: content rules, what's done, the prioritized
+  roadmap, how to add case-study diagrams/screenshots/videos, and design/motion
+  essentials. Older plans, audits and prototypes are in git history only.
 
 ## Conventions
 
-- All visible copy lives in `data/content.ts`; no em/en dashes in copy.
+- All visible copy lives in `data/content.ts`; no em dashes in copy (en dashes only in number ranges).
 - Animate only `transform` / `opacity` / `clip-path` / `filter`; `prefers-reduced-motion`
   fully handled; mobile is a deliberately simplified experience.
-- Closed z-index scale (see DESIGN.md); nothing may create a blend-isolating context
+- Closed z-index scale (see `app/globals.css`); nothing may create a blend-isolating context
   beneath the `mix-blend-difference` cursor.
 
-## Before launch (content / env — owner: Jay)
+## Owner to-dos
 
-- Real project covers → `public/images/projects/<slug>.jpg`, profile photo →
-  `public/images/profile/jay.jpg` (currently honest gradient placeholders).
-- Replace the 3 placeholder testimonials in `data/content.ts`.
-- Confirm email / LinkedIn / Upwork URLs and resume timeline dates.
-- Set `RESEND_API_KEY` + a verified `from:` domain, and `NEXT_PUBLIC_SITE_URL`.
+See the "Waiting on Jay" and P0 items in `plan.md` (booking link, Resend domain +
+`RESEND_API_KEY` + `CONTACT_FROM_EMAIL`, `NEXT_PUBLIC_SITE_URL=https://jay.vectanix.com`
+at build time, diagrams/screenshots/videos).

@@ -41,8 +41,33 @@ export type ProjectCategory =
   | "Applied ML"
   | "Data Infrastructure";
 
+/** An image in /public. Shown only when the file actually exists. */
+export type MediaImage = {
+  src: string; // e.g. "/images/projects/travel/architecture.png"
+  alt: string;
+  caption?: string;
+  width: number;
+  height: number;
+};
+
+/**
+ * Optional proof media for a case study. Every part is optional, and each
+ * section on the page renders only when it has something real to show:
+ * - diagrams    → "Architecture" section
+ * - screenshots → "See it in action" gallery
+ * - video       → "See it in action" player. `src` is either a file in
+ *                 /public (".mp4"/".webm", shown only if the file exists) or
+ *                 a YouTube / Loom / Vimeo embed URL.
+ */
+export type ProjectMedia = {
+  diagrams?: MediaImage[];
+  screenshots?: MediaImage[];
+  video?: { src: string; title: string; poster?: string };
+};
+
 export type Project = {
   slug: string;
+  media?: ProjectMedia;
   title: string;
   client: string;
   industry: string;
@@ -842,6 +867,15 @@ export const alsoBuilt = [
   },
 ];
 
+// ─────────────────────────────────────────────────────────────── Trusted by ──
+// Client names shown as plain wordmarks (no logos used without permission).
+// Only names Jay has cleared for public use. Empty list = strip hidden.
+
+export const trustedBy = {
+  label: "Trusted by teams at",
+  names: ["BobiHealth", "CinqCare", "Kinetiq", "Markerr", "Call2Let"],
+};
+
 // ──────────────────────────────────────────────────────────── Testimonials ──
 // Real client quotes, verbatim, supplied by Jay. Never add invented ones.
 
@@ -1138,7 +1172,9 @@ export const sections = {
     sections: {
       problem: "The Problem",
       approach: "My Approach",
+      architecture: "Architecture",
       built: "What I Built",
+      demo: "See It in Action",
       results: "The Results",
     },
   },
