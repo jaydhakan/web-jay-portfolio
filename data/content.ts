@@ -67,6 +67,10 @@ export type ProjectMedia = {
 
 export type Project = {
   slug: string;
+  /** ISO date the case study went live (from git history). */
+  datePublished: string;
+  /** ISO date of the last visible change to its page, if after publishing. */
+  dateModified?: string;
   media?: ProjectMedia;
   title: string;
   client: string;
@@ -353,6 +357,8 @@ export const capabilities: Capability[] = [
 export const projects: Project[] = [
   {
     slug: "bobihealth-maternal-health-ai",
+    datePublished: "2026-11-30",
+    dateModified: "2026-12-01", // testimonial added
     title: "Maternal Health AI Platform",
     client: "BobiHealth",
     industry: "Maternal Health",
@@ -390,6 +396,7 @@ export const projects: Project[] = [
   },
   {
     slug: "travel-agency-ai-platform",
+    datePublished: "2026-11-30",
     title: "Travel Agency AI Platform",
     client: "A global travel agency",
     industry: "Travel",
@@ -431,6 +438,7 @@ export const projects: Project[] = [
   },
   {
     slug: "accounting-legal-ai-suite",
+    datePublished: "2026-11-30",
     title: "AI Suite for an Accounting & Legal SaaS",
     client: "A European accounting & legal software company",
     industry: "Tax, Legal & Compliance",
@@ -474,6 +482,7 @@ export const projects: Project[] = [
   },
   {
     slug: "insurance-payer-call-agent",
+    datePublished: "2026-11-30",
     title: "Insurance Payer Call Agent",
     client: "A medical billing provider",
     industry: "Healthcare Revenue Cycle",
@@ -514,6 +523,7 @@ export const projects: Project[] = [
   },
   {
     slug: "farm-credit-risk-engine",
+    datePublished: "2026-11-30",
     title: "Farm Credit Risk Engine & Crop AI",
     client: "An agri-fintech platform",
     industry: "Agriculture & Lending",
@@ -552,6 +562,7 @@ export const projects: Project[] = [
   },
   {
     slug: "voice-booking-feedback-saas",
+    datePublished: "2026-11-30",
     title: "Voice Booking & Feedback SaaS",
     client: "A multi-tenant SaaS for service businesses",
     industry: "Restaurants, Clinics & Salons",
@@ -589,6 +600,7 @@ export const projects: Project[] = [
   },
   {
     slug: "no-code-ai-agent-builder",
+    datePublished: "2026-11-30",
     title: "No-Code AI Agent Builder",
     client: "A European accounting & legal software company",
     industry: "Legal & Accounting",
@@ -628,6 +640,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ai-seo-content-saas",
+    datePublished: "2026-11-30",
     title: "AI SEO Content SaaS",
     client: "A UK digital marketing agency",
     industry: "Marketing Technology",
@@ -666,6 +679,7 @@ export const projects: Project[] = [
   },
   {
     slug: "cinqcare-patient-script-agent",
+    datePublished: "2026-11-30",
     title: "Patient Outreach Script Agent",
     client: "CinqCare",
     industry: "Healthcare",
@@ -698,6 +712,7 @@ export const projects: Project[] = [
   },
   {
     slug: "childrens-rights-legal-assistant",
+    datePublished: "2026-11-30",
     title: "Children's Rights Legal Assistant",
     client: "An international children's-rights NGO",
     industry: "Legal Aid & NGO",
@@ -731,6 +746,7 @@ export const projects: Project[] = [
   },
   {
     slug: "presales-intelligence-engine",
+    datePublished: "2026-11-30",
     title: "Pre-Sales Intelligence Engine",
     client: "A B2B sales organisation",
     industry: "Sales",
@@ -763,6 +779,7 @@ export const projects: Project[] = [
   },
   {
     slug: "hr-it-operations-agent",
+    datePublished: "2026-11-30",
     title: "HR & IT Operations Agent",
     client: "An internal operations team",
     industry: "Internal Operations",
@@ -793,6 +810,7 @@ export const projects: Project[] = [
   },
   {
     slug: "kinetiq-social-video-crawler",
+    datePublished: "2026-11-30",
     title: "Social Video Data Platform",
     client: "Kinetiq",
     industry: "Media Analytics",
@@ -830,6 +848,7 @@ export const projects: Project[] = [
   },
   {
     slug: "markerr-real-estate-data",
+    datePublished: "2026-11-30",
     title: "US Real Estate Data Pipeline",
     client: "Markerr",
     industry: "Real Estate Analytics",
@@ -1293,6 +1312,19 @@ export const sections = {
       tagline: "Tens of thousands of particles, one idea: ship it.",
     },
   },
+};
+
+// ──────────────────────────────────────────────────────── Content dates ──
+// Real dates (ISO) of the last visible content change per top-level page.
+// They drive sitemap <lastmod>; bump a page's date when its copy changes.
+// (Docker builds exclude .git, so these can't be read from history at build.)
+
+export const contentDates: Record<string, string> = {
+  "/": "2026-12-01",
+  "/work": "2026-12-01",
+  "/about": "2026-12-01",
+  "/services": "2026-12-01",
+  "/contact": "2026-12-01",
 };
 
 // ─────────────────────────────────────────────────────────────── Notes ──
