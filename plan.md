@@ -105,7 +105,7 @@ sidebar link.
 |---|---|---|---|
 | ⬜ | **Fix localhost in production links.** OG image/url, `robots.txt` and `sitemap.xml` on the live site point to `http://localhost:3000`, so shared links have no preview card | Code | Cause: `Dockerfile:25` and `docker-compose.yml:10,17` default `NEXT_PUBLIC_SITE_URL` to localhost, which overrides `siteConfig.siteUrl`. Fix the defaults, redeploy, re-check with LinkedIn Post Inspector |
 | 🔶 | **Contact form delivery (config only, no backend work).** Set `RESEND_API_KEY` (and later `CONTACT_FROM_EMAIL`) on the host, send a real test inquiry | Jay | The form already sends through a built-in Next.js server action. Without the key it shows an error with your email instead. If you'd rather not use Resend at all, swap the form for booking + WhatsApp + email links |
-| ⬜ | **Booking link.** Add a Calendly / Google Calendar link (see §6) to the hero, /services, /contact and the form's success message; make "Book a 20-min call" the hero's primary button | Jay (link) + Code | Currently the primary hero button is "See My Work" |
+| 🔶 | **Booking (Calendly).** Link ready: `https://calendly.com/jaydhakan11/30min` ("Project Consultation", 30 min, Google Meet). Buttons say "Book a consultation" ("Book a free consultation" if Jay confirms it's free). Placement: hero primary button ("See My Work" becomes secondary), CTA banner on every page, /contact contact list, form success message. Method: Calendly **popup text** on buttons + **inline embed** on /contact only; no floating widget. Calendly's script loads only on first click / when the /contact calendar scrolls into view; if it fails, the link opens in a new tab; popup themed dark | Code | Hidden-until-set buttons already written (uncommitted): `siteConfig.bookingUrl` in `data/content.ts`; the popup/inline embed and final label are still to do. Optional: rename the Calendly URL ending from `30min` to `consultation` (then update the link here) |
 | ⬜ | **/work mobile layout shift** (lab CLS 1.0, limit 0.1) | Code | The flight index block shifts after hydration; reserve its space |
 | ⬜ | **Remove the custom cursor** (`cursor: none !important` hides the text cursor in the contact form) | Code | |
 | ⬜ | **Keyboard focus on main buttons** (`Button` shows no focus ring; ghost variant shows nothing) | Code | From the November audit; still open |
@@ -157,7 +157,7 @@ sidebar link.
 |---|---|---|
 | ⬜ | Architecture diagrams for case studies | Drop into §3 slots |
 | ⬜ | Screenshots / 60–90 s demo videos | Drop into §3 slots |
-| ⬜ | Calendly or Google Calendar booking link | See §6 |
+| ✅ | Calendly booking link | `https://calendly.com/jaydhakan11/30min`. Still to confirm: is the consultation free? |
 | ⬜ | More testimonials (LinkedIn recommendations, Upwork reviews) | Real quotes only |
 
 ### Parked (decided not now)
@@ -188,21 +188,21 @@ sidebar link.
 
 ---
 
-## 6. How to get a booking link
+## 6. Booking (Calendly) — set up
 
-**Calendly (simplest):**
-1. Sign up free at calendly.com with your Google account and connect your Google Calendar.
-2. Create an event type: "20-min intro call", Google Meet location, 20 minutes.
-3. Availability: set your hours in IST that overlap US/UK mornings (e.g. 6:30 pm–11:30 pm IST covers US ET 8 am–1 pm and UK afternoon). Calendly shows each visitor their own time zone.
-4. Add 2–3 questions (company, what you're building, budget range).
-5. Copy the event link (e.g. `https://calendly.com/<you>/intro-call`) and send it over.
-
-**Google Calendar booking page (no extra account):**
-1. In Google Calendar on the web: **Create → Appointment schedule**.
-2. Title "20-min intro call", duration 20 min, set the same availability, add Google Meet.
-3. Under "Booking form", add the same questions.
-4. Save → **Share** → copy the booking page link and send it over.
-
-Either works. Calendly has better reminders and routing; Google's is free with
-no branding. Once the link is in `siteConfig`, it goes on the hero, /services,
-/contact and the form's success message.
+- **Event:** "Project Consultation", 30 min, Google Meet, one-on-one.
+- **Link:** `https://calendly.com/jaydhakan11/30min`
+- **Hours:** 5:30 pm – 2:00 am IST daily (covers US ET mornings to mid-afternoon,
+  UK afternoon/evening; US PT early mornings only). 60 days ahead, 4 hours' notice.
+- **Description (on the booking page):** a 30-minute consultation about your
+  project (AI or voice agent, LLM/document-AI feature, data pipeline, backend that
+  needs to scale, or a team that needs a technical lead); leave with a clear next
+  step; no sales pitch.
+- **Invitee questions:** company and website; what are you building and where are
+  you stuck; kind of help (AI/LLM build, data pipeline or backend, technical/team
+  lead, advisory, not sure); rough budget (matches the contact form); how did you
+  find me.
+- **Recommended Calendly settings still to check:** 15-min buffer after calls, ~4
+  calls/day limit, consider dropping Sunday, email reminders 24 h and 1 h before,
+  same profile photo as the site, landing name "Jay Dhakan — AI Lead & Team Lead".
+- **Analytics:** count `booking_click` once analytics lands (P1).
