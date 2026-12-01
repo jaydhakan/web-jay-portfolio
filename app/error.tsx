@@ -55,7 +55,7 @@ export default function Error({
         Something broke on my end.
       </RevealText>
 
-      <p className="mt-5 max-w-md text-base leading-relaxed text-ink-dim">
+      <p className="mt-5 max-w-md text-[1rem] leading-relaxed text-ink-dim">
         That one is on me, not you. Try again, and if it keeps happening, reach
         out and I&rsquo;ll fix it.
       </p>
@@ -80,7 +80,7 @@ export default function Error({
       </p>
 
       {error.digest && (
-        <p className="mt-8 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-dim/60">
+        <p className="mt-8 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-dim">
           Reference: {error.digest}
         </p>
       )}

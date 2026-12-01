@@ -14,9 +14,9 @@ import { cn } from "@/lib/utils";
    focus) and step down to 14px from sm. The invalid state is driven by
    aria-invalid, so the visual and the accessible state can never disagree. */
 const fieldClasses =
-  "w-full rounded-xl border border-line bg-surface px-4 py-3 text-base text-ink sm:text-sm " +
+  "w-full rounded-xl border border-line-strong bg-surface px-4 py-3 text-[1rem] text-ink sm:text-sm " +
   "placeholder:text-ink-dim/80 transition-[color,border-color,box-shadow] duration-200 " +
-  "hover:border-white/[0.16] focus:border-accent focus:outline-none " +
+  "hover:border-ink-dim/80 focus:border-accent focus:outline-none " +
   "focus:ring-2 focus:ring-accent/50 focus:shadow-glow " +
   "aria-[invalid=true]:border-err/70 aria-[invalid=true]:focus:ring-err/40 aria-[invalid=true]:focus:shadow-none";
 
@@ -296,7 +296,7 @@ export function ContactForm() {
               disabled={isPending}
               className={cn(
                 "focus-pill inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-accent-solid",
-                "text-base font-semibold text-white",
+                "text-[1rem] font-semibold text-white",
                 "transition-[scale,filter,box-shadow,opacity] duration-[520ms] ease-spring",
                 "hover:shadow-glow hover:brightness-110 active:scale-[0.97] active:duration-100 active:ease-out",
                 "focus-visible:outline-none",

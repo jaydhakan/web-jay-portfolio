@@ -34,7 +34,10 @@
   --accent-cyan:   oklch(86%   0.115 207);  /* #67e8f9  — duotone far stop (faint) */
   --ok:            oklch(85.5% 0.125 181);  /* #5eead4  — mint/teal: availability + result metrics (~13:1 on base) */
   --err:          oklch(68%   0.18   25);  /* form errors */
-  --line:         oklch(94.5% 0.012 280 / 8%);  /* hairline rings / rules */
+  --line:         oklch(94.5% 0.012 280 / 8%);  /* hairline rings / rules (decorative only) */
+  /* Boundaries of interactive controls (form fields): >=3:1 against both
+     --surface (3.1:1) and --base (3.4:1), per WCAG 1.4.11. */
+  --line-strong:  oklch(72% 0.028 278 / 55%);
   --glow:         0 0 40px -12px oklch(63% 0.21 272 / 35%);
 
   /* Motion vocabulary (spec §4.3) */
@@ -52,6 +55,8 @@ html {
 /* Tailwind 4 theme registration — utilities read these token names */
 @theme inline {
   --color-*: initial;
+  /* NOTE: --color-base makes `text-[1rem]` a COLOUR utility here (it shadows the
+     16px font-size). For 16px text use `text-[1rem]`, never `text-[1rem]`. */
   --color-base:          var(--base);
   --color-surface:       var(--surface);
   --color-elevated:      var(--elevated);
@@ -64,6 +69,7 @@ html {
   --color-ok:            var(--ok);
   --color-err:           var(--err);
   --color-line:          var(--line);
+  --color-line-strong:   var(--line-strong);
   /* Keywords reset by `--color-*: initial` above — restore them or text-white /
      bg-white/[x] / ring-white/[x] (primary buttons, bezel cards) resolve to an
      invalid color and fall back to black. */
