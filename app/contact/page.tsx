@@ -6,6 +6,8 @@ import { CalendarDays, Clock, Mail, MapPin } from "lucide-react";
 import { booking, contact, sections, seo, siteConfig } from "@/data/content";
 import { BookingInline } from "@/components/booking/BookingInline";
 import { GitHubIcon, LinkedInIcon, UpworkIcon, WhatsAppIcon } from "@/components/ui/BrandIcon";
+import { IconButton } from "@/components/ui/IconButton";
+import { NavLink } from "@/components/ui/NavLink";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { FadeUp } from "@/components/motion/FadeUp";
 import { Spotlight } from "@/components/motion/Spotlight";
@@ -58,34 +60,23 @@ export default function ContactPage() {
               <ul className="mt-10 space-y-5">
                 {siteConfig.bookingUrl && (
                   <li>
-                    <a
-                      href="#book"
-                      className="group -my-2 inline-flex items-center gap-3.5 rounded py-2 text-ink-dim transition-colors duration-200 hover:text-ink"
-                    >
+                    <NavLink href="#book" className="-my-2.5 gap-3.5 font-medium">
                       <CalendarDays aria-hidden className="size-5 text-accent" />
-                      <span className="text-sm font-medium">{siteConfig.bookingLabel}</span>
-                    </a>
+                      {siteConfig.bookingLabel}
+                    </NavLink>
                   </li>
                 )}
                 <li>
-                  <a
-                    href={`mailto:${siteConfig.email}`}
-                    className="group -my-2 inline-flex items-center gap-3.5 rounded py-2 text-ink-dim transition-colors duration-200 hover:text-ink"
-                  >
+                  <NavLink href={`mailto:${siteConfig.email}`} className="-my-2.5 gap-3.5 font-medium">
                     <Mail aria-hidden className="size-5 text-accent" />
-                    <span className="text-sm font-medium">{siteConfig.email}</span>
-                  </a>
+                    {siteConfig.email}
+                  </NavLink>
                 </li>
                 <li>
-                  <a
-                    href={siteConfig.whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group -my-2 inline-flex items-center gap-3.5 rounded py-2 text-ink-dim transition-colors duration-200 hover:text-ink"
-                  >
+                  <NavLink href={siteConfig.whatsappUrl} external className="-my-2.5 gap-3.5 font-medium">
                     <WhatsAppIcon className="size-5 text-accent" />
-                    <span className="text-sm font-medium">WhatsApp {siteConfig.phone}</span>
-                  </a>
+                    WhatsApp {siteConfig.phone}
+                  </NavLink>
                 </li>
                 <li className="flex items-center gap-3.5 text-ink-dim">
                   <Clock aria-hidden className="size-5 text-accent" />
@@ -99,16 +90,9 @@ export default function ContactPage() {
 
               <div className="mt-10 flex items-center gap-2">
                 {socialLinks.map(({ label, href, Icon }) => (
-                  <a
-                    key={label}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${label} profile`}
-                    className="inline-flex size-11 items-center justify-center rounded-full border border-line text-ink-dim transition-[color,border-color,scale] duration-(--duration-spring) ease-spring hover:border-accent/40 hover:text-ink active:scale-90 active:duration-100"
-                  >
-                    <Icon className="size-[18px]" />
-                  </a>
+                  <IconButton key={label} href={href} external label={`${label} profile`}>
+                    <Icon />
+                  </IconButton>
                 ))}
               </div>
             </FadeUp>

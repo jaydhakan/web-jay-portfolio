@@ -288,6 +288,38 @@ html {
   .link-inline:hover {
     text-decoration-color: currentColor;
   }
+  .link-inline:active {
+    opacity: 0.7;
+  }
+
+  /* One skip-link style (DS-33): hidden until focused, then a pill pinned
+     top-left above everything (z 60). Used by the layout and the Flight. */
+  .skip-link {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .skip-link:focus {
+    position: fixed;
+    left: 1rem;
+    top: 1rem;
+    z-index: var(--z-skip);
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    padding: 0.625rem 1.25rem;
+    border-radius: 9999px;
+    background-color: var(--accent-solid);
+    color: #fff;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 600;
+    outline-offset: 4px;
+  }
 
   .surface-card {
     position: relative;
@@ -301,6 +333,46 @@ html {
     box-shadow:
       0 18px 44px -28px rgba(0, 0, 0, 0.85),
       inset 0 1px 0 rgba(235, 236, 250, 0.08);
+  }
+}
+
+/* Press physics (Apple "Response"), shared by Button and IconButton: colours
+   follow the pointer in 150ms; the control sinks on pointer-down in 100ms and
+   springs home on release with the critically damped --ease-spring. Tailwind 4
+   emits the standalone `scale` property, so that is what moves. Override the
+   depth per control with [--press-scale:0.94]. */
+@utility pressable {
+  transition-property: color, background-color, border-color, box-shadow, opacity, scale;
+  transition-duration: var(--duration-hover), var(--duration-hover), var(--duration-hover), var(--duration-hover), var(--duration-hover), var(--duration-spring);
+  transition-timing-function: var(--ease-out), var(--ease-out), var(--ease-out), var(--ease-out), var(--ease-out), var(--ease-spring);
+  &:active {
+    scale: var(--press-scale, 0.97);
+    transition-duration: var(--duration-press);
+    transition-timing-function: var(--ease-out);
+  }
+}
+
+/* CardLink (§6): a card whose stretched link makes the whole card the hit
+   area. Hover brightens the fill and the edge (ring or border), press sinks to
+   0.985, no lift. The link's own outline is suppressed by the stretched ::after
+   geometry, so the card draws the focus outline when its link has focus. */
+@utility surface-card-link {
+  transition-property: background-color, border-color, box-shadow, scale;
+  transition-duration: var(--duration-hover), var(--duration-hover), var(--duration-hover), var(--duration-spring);
+  transition-timing-function: var(--ease-out), var(--ease-out), var(--ease-out), var(--ease-spring);
+  @variant hover {
+    background-color: var(--elevated);
+    border-color: var(--accent-edge);
+    --tw-ring-color: var(--accent-edge);
+  }
+  &:active {
+    scale: 0.985;
+    transition-duration: var(--duration-press);
+    transition-timing-function: var(--ease-out);
+  }
+  &:has(a:focus-visible) {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
   }
 }
 
@@ -343,14 +415,15 @@ html {
     text-wrap: pretty;
   }
 
-  /* Global focus style — loads above any animation component (spec §4.4). */
+  /* THE focus style (DS-03/04): an outline, never a ring. Box-shadow rings
+     vanish in Windows High Contrast; outlines survive and follow the element's
+     own radius, so no border-radius here (it reshaped elements on focus). */
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--focus);
     outline-offset: 3px;
-    border-radius: 4px;
   }
 
-  /* Pill buttons get wider offset so the outline clears the full-radius edge */
+  /* Pills get a wider offset so the outline clears the full-radius edge. */
   .focus-pill:focus-visible {
     outline-offset: 4px;
   }

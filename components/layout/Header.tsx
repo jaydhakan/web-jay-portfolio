@@ -6,7 +6,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { SlideText } from "@/components/ui/SlideText";
+import { IconButton } from "@/components/ui/IconButton";
+import { NavLink } from "@/components/ui/NavLink";
 import { notesCopy, profile, siteConfig } from "@/data/content";
 import { cn } from "@/lib/utils";
 
@@ -158,7 +159,7 @@ export function Header({ showNotes = false }: { showNotes?: boolean }) {
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
           <Link
             href="/"
-            className="group flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas rounded-full"
+            className="group flex items-center gap-3 rounded-full"
           >
             <Image
               src={profile.photo}
@@ -167,30 +168,25 @@ export function Header({ showNotes = false }: { showNotes?: boolean }) {
               height={32}
               className="size-8 rounded-full object-cover ring-1 ring-line-control"
             />
-            <span className="text-sm font-semibold text-ink-dim transition-colors duration-200 group-hover:text-ink">
+            <span className="text-sm font-semibold text-ink-dim transition-colors duration-(--duration-hover) group-hover:text-ink">
               Jay Dhakan
             </span>
           </Link>
 
           <nav aria-label="Primary" className="relative hidden items-center gap-1 md:flex">
             {navLinks.map((link, i) => (
-              <Link
+              <NavLink
                 key={link.href}
                 ref={(el) => {
                   linkRefs.current[i] = el;
                 }}
                 href={link.href}
-                aria-current={isActive(link.href) ? "page" : undefined}
-                className={cn(
-                  "group inline-flex items-center rounded-full px-4 py-2 text-sm font-medium transition-[color,background-color] duration-200 active:bg-(--fill-press) active:duration-75",
-                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas",
-                  isActive(link.href)
-                    ? "text-accent"
-                    : "text-ink-dim hover:bg-(--fill-hover) hover:text-ink",
-                )}
+                density="header"
+                current={isActive(link.href)}
+                className="focus-pill"
               >
-                <SlideText>{link.label}</SlideText>
-              </Link>
+                {link.label}
+              </NavLink>
             ))}
             <div className="ml-3 flex items-center gap-2">
               <Button href={talkHref} size="sm">
@@ -199,7 +195,7 @@ export function Header({ showNotes = false }: { showNotes?: boolean }) {
             </div>
             <span
               aria-hidden
-              className="pointer-events-none absolute left-0 size-1 rounded-full bg-accent shadow-[0_0_8px_var(--color-accent)] transition-[transform,opacity] duration-500 ease-out-expo motion-reduce:transition-none"
+              className="pointer-events-none absolute left-0 size-1 rounded-full bg-accent transition-[transform,opacity] duration-500 ease-out-expo motion-reduce:transition-none"
               style={{
                 top: indicator.top,
                 transform: `translateX(${indicator.x}px)`,
@@ -209,16 +205,15 @@ export function Header({ showNotes = false }: { showNotes?: boolean }) {
           </nav>
 
           <div className="flex items-center gap-2 md:hidden">
-            <button
+            <IconButton
               ref={toggleRef}
-              type="button"
-              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen((v) => !v)}
-              className="inline-flex size-11 -mr-1.5 items-center justify-center rounded-full text-ink transition-[color,background-color,scale] duration-(--duration-spring) ease-spring hover:bg-elevated active:scale-90 active:duration-100 active:ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+              className="-mr-1.5 text-ink"
             >
-              {menuOpen ? <X aria-hidden className="size-5" /> : <Menu aria-hidden className="size-5" />}
-            </button>
+              {menuOpen ? <X /> : <Menu />}
+            </IconButton>
           </div>
         </div>
       </header>
@@ -232,14 +227,9 @@ export function Header({ showNotes = false }: { showNotes?: boolean }) {
             className="material-sheet anim-fade fixed inset-0 z-(--z-overlay) flex flex-col bg-canvas/95 backdrop-blur-xl md:hidden"
           >
             <div className="flex h-16 items-center justify-end px-6">
-              <button
-                type="button"
-                aria-label="Close menu"
-                onClick={() => setMenuOpen(false)}
-                className="inline-flex size-11 -mr-1.5 items-center justify-center rounded-full text-ink transition-[color,background-color,scale] duration-(--duration-spring) ease-spring hover:bg-elevated active:scale-90 active:duration-100 active:ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
-              >
-                <X aria-hidden className="size-5" />
-              </button>
+              <IconButton label="Close menu" onClick={() => setMenuOpen(false)} className="-mr-1.5 text-ink">
+                <X />
+              </IconButton>
             </div>
             <nav aria-label="Mobile" className="flex flex-1 flex-col justify-center gap-2 px-8 pb-24">
               {navLinks.map((link, i) => (
@@ -253,8 +243,7 @@ export function Header({ showNotes = false }: { showNotes?: boolean }) {
                     onClick={() => setMenuOpen(false)}
                     aria-current={isActive(link.href) ? "page" : undefined}
                     className={cn(
-                      "block py-3 font-display text-4xl font-semibold tracking-[-0.02em] transition-[color,opacity] duration-200 active:opacity-60 active:duration-75",
-                      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas rounded-lg",
+                      "block rounded-lg py-3 font-display text-4xl font-semibold tracking-[-0.02em] transition-[color,opacity] duration-(--duration-hover) active:opacity-70",
                       isActive(link.href) ? "text-accent" : "text-ink hover:text-accent",
                     )}
                   >
@@ -281,12 +270,9 @@ export function Header({ showNotes = false }: { showNotes?: boolean }) {
                     {siteConfig.availabilityNote}
                   </p>
                 )}
-                <a
-                  href={`mailto:${siteConfig.email}`}
-                  className="mt-2 inline-flex py-2 font-mono text-sm text-ink-dim transition-colors duration-200 hover:text-ink active:opacity-60"
-                >
+                <NavLink href={`mailto:${siteConfig.email}`} className="mt-2 font-mono">
                   {siteConfig.email}
-                </a>
+                </NavLink>
               </div>
             </nav>
           </div>

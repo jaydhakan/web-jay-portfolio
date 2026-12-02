@@ -81,10 +81,7 @@ export default function RootLayout({
     >
       <body className="font-body">
         {/* Skip link: first focusable element on every page (a11y spec) */}
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-(--z-skip) focus:rounded-lg focus:bg-accent-solid focus:px-4 focus:py-2 focus:text-ink"
-        >
+        <a href="#main-content" className="skip-link">
           Skip to content
         </a>
         <JsonLd data={siteGraph()} />

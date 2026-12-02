@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowUpRight, Bot, Database, MessageSquareText, Zap } from "lucide-react";
+import { Bot, Database, MessageSquareText, Zap } from "lucide-react";
+import { ArrowLink } from "@/components/ui/ArrowLink";
 import { capabilities, sections, type Capability } from "@/data/content";
 import { cn } from "@/lib/utils";
 import { RevealText } from "@/components/motion/RevealText";
@@ -28,14 +29,10 @@ const tileBase =
   "group relative flex flex-col justify-end overflow-hidden rounded-[1.25rem] bg-surface p-6 " +
   "ring-1 ring-line";
 
-/* Only tiles that ARE links lift and press — a card that rises under the cursor
-   promises an action, so the static metric tile stays still. The whole tile is
-   the hit area (stretched link in CapabilityBody). */
-const tileLinked =
-  "transition-[translate,scale,background-color,box-shadow] duration-(--duration-spring) ease-spring " +
-  "hover:-translate-y-1 hover:ring-accent/30 hover:bg-elevated " +
-  "active:scale-[0.985] active:duration-100 active:ease-out " +
-  "has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-accent";
+/* Only tiles that ARE links react (CardLink: fill + accent edge, press, focus
+   outline), so the static metric tile stays still. The whole tile is the hit
+   area (stretched link in CapabilityBody). */
+const tileLinked = "surface-card-link";
 
 /* Premium top hairline highlight, shared by every tile. */
 function TopHighlight() {
@@ -144,7 +141,7 @@ function ApiPulse() {
             style={{ animationDelay: `${i * 0.55}s` }}
           />
         ))}
-        <span className="size-2.5 rounded-full bg-accent-cyan shadow-[0_0_12px_var(--color-accent-cyan)]" />
+        <span className="size-2.5 rounded-full bg-accent-cyan" />
       </span>
     </div>
   );
@@ -217,16 +214,9 @@ export function BentoCapabilities() {
             </VelocityText>
             <p className="mt-4 max-w-md text-ink-dim">{sections.capabilities.subheading}</p>
           </div>
-          <Link
-            href={sections.capabilities.viewAll.href}
-            className="group -my-2 inline-flex shrink-0 items-center gap-1.5 rounded py-2 text-sm font-semibold text-ink transition-colors duration-200 hover:text-accent"
-          >
+          <ArrowLink href={sections.capabilities.viewAll.href} className="shrink-0">
             {sections.capabilities.viewAll.label}
-            <ArrowUpRight
-              aria-hidden
-              className="size-4 transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-            />
-          </Link>
+          </ArrowLink>
         </div>
 
         <ClipReveal

@@ -1,13 +1,13 @@
 "use client";
 
 import { useRef } from "react";
-import Link from "next/link";
-import { ArrowUpRight, TrendingUp } from "lucide-react";
+import { TrendingUp } from "lucide-react";
+import { ArrowLink } from "@/components/ui/ArrowLink";
 import { MetricCover } from "@/components/work/MetricCover";
 import type { Project } from "@/data/content";
 import { gsap, useGSAP, ScrollTrigger } from "@/lib/gsap";
 import { FlowImage } from "@/components/media/FlowImage";
-import { Tag } from "@/components/ui/Tag";
+import { Chip } from "@/components/ui/Chip";
 
 /**
  * Horizontal cinematic work reel (V3 P7 / S6) — the featured projects as a film,
@@ -150,7 +150,7 @@ export function WorkReel({
 
                 <div data-reel-copy style={{ willChange: "transform" }}>
                   <div className="flex items-center gap-3">
-                    <Tag>{project.industry}</Tag>
+                    <Chip>{project.industry}</Chip>
                     {project.year && <span className="text-xs text-ink-dim">{project.year}</span>}
                   </div>
                   <h3 className="mt-4 font-display text-3xl font-bold tracking-tight text-ink md:text-5xl">
@@ -159,23 +159,16 @@ export function WorkReel({
                   <p className="mt-4 max-w-md leading-relaxed text-ink-dim">{project.description}</p>
                   <div className="mt-6 flex flex-wrap gap-2">
                     {project.tech.slice(0, 4).map((tech) => (
-                      <Tag key={tech}>{tech}</Tag>
+                      <Chip key={tech}>{tech}</Chip>
                     ))}
                   </div>
                   <p className="mt-6 flex items-center gap-1.5 text-sm font-medium text-positive">
                     <TrendingUp aria-hidden className="size-4" />
                     {project.result}
                   </p>
-                  <Link
-                    href={`/work/${project.slug}`}
-                    className="group mt-5 inline-flex items-center gap-1.5 rounded py-2 text-sm font-semibold text-ink transition-colors duration-200 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-canvas"
-                  >
+                  <ArrowLink href={`/work/${project.slug}`} className="mt-5">
                     View case study
-                    <ArrowUpRight
-                      aria-hidden
-                      className="size-4 transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                    />
-                  </Link>
+                  </ArrowLink>
                 </div>
               </div>
             </article>

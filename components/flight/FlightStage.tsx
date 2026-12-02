@@ -136,10 +136,7 @@ export function FlightStage({
       className={cn("relative", className)}
     >
       {/* Visible-on-focus skip link — the first focusable element in the flight. */}
-      <a
-        href={`#${fallbackId}`}
-        className="sr-only focus:not-sr-only focus:absolute focus:left-1/2 focus:top-4 focus:z-(--z-skip) focus:-translate-x-1/2 focus:rounded-full focus:bg-accent-solid focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white"
-      >
+      <a href={`#${fallbackId}`} className="skip-link">
         Skip the flight — jump to the list
       </a>
 

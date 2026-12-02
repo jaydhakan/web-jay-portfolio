@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { siteConfig } from "@/data/content";
 
 /**
@@ -19,7 +19,7 @@ export function AvailabilityBadge() {
     <Link
       href="/contact"
       aria-label={`${siteConfig.availabilityNote}. Get in touch.`}
-      className="group relative grid size-28 shrink-0 place-items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+      className="focus-pill group relative grid size-28 shrink-0 place-items-center rounded-full"
     >
       <svg
         viewBox="0 0 100 100"
@@ -47,8 +47,8 @@ export function AvailabilityBadge() {
           </textPath>
         </text>
       </svg>
-      <span className="absolute grid size-9 place-items-center rounded-full bg-accent-solid text-white transition-transform duration-300 ease-out group-hover:scale-110">
-        <ArrowUpRight aria-hidden className="size-4" />
+      <span className="absolute grid size-9 place-items-center rounded-full bg-accent-solid text-white transition-transform duration-(--duration-hover) ease-out group-hover:scale-110">
+        <ArrowRight aria-hidden className="size-4" />
       </span>
     </Link>
   );

@@ -1,4 +1,4 @@
-import { sections, siteConfig } from "@/data/content";
+import { sections, siteConfig, uiCopy } from "@/data/content";
 import { Button } from "@/components/ui/Button";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { BookingButton } from "@/components/booking/BookingButton";
@@ -50,7 +50,7 @@ export function CTABanner() {
               {banner.cta.label}
             </Button>
           </MagneticButton>
-          <BookingButton variant="ghost" size="lg" />
+          <BookingButton variant="secondary" size="lg" />
         </FadeUp>
         <FadeUp delay={0.24} className="mt-6 text-sm text-ink-dim">
           {banner.altContact}{" "}
@@ -68,6 +68,7 @@ export function CTABanner() {
             className="link-inline font-medium"
           >
             {banner.whatsappLabel}
+            <span className="sr-only"> {uiCopy.newTab}</span>
           </a>
         </FadeUp>
       </div>

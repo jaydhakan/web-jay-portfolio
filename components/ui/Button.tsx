@@ -1,11 +1,15 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, LoaderCircle } from "lucide-react";
+import { uiCopy } from "@/data/content";
 import { cn } from "@/lib/utils";
 
+export type ButtonVariant = "primary" | "secondary" | "text";
+export type ButtonSize = "sm" | "md" | "lg";
+
 type CommonProps = {
-  variant?: "primary" | "ghost";
-  size?: "sm" | "md" | "lg";
-  /** Renders a trailing arrow inside its own circular wrapper. */
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  /** Trailing arrow. Forward-navigation primaries only (DS-36). */
   withArrow?: boolean;
   className?: string;
   children: React.ReactNode;
@@ -17,6 +21,7 @@ type AsLink = CommonProps & {
   onClick?: never;
   type?: never;
   disabled?: never;
+  loading?: never;
 };
 
 type AsButton = CommonProps & {
@@ -25,128 +30,102 @@ type AsButton = CommonProps & {
   onClick?: React.MouseEventHandler<HTMLButtonElement>;
   type?: "button" | "submit";
   disabled?: boolean;
+  /** Keeps the width, swaps the label for a spinner, sets aria-busy and
+      blocks repeat presses. The label stays in the accessible name. */
+  loading?: boolean;
 };
 
 export type ButtonProps = AsLink | AsButton;
 
-/* Press physics (Apple "Response"): the pill sinks to 0.97 on pointer-DOWN in
-   100ms (the :active state carries its own fast transition), then on release
-   the base transition springs it home with the critically damped --ease-spring.
-   scale + filter must be in the transition list or the press just snaps (Tailwind 4
-   emits the standalone `scale` property, not `transform`). */
+/* Colour 150ms, press 0.97 in 100ms, spring release: the `pressable` utility
+   (globals.css). Focus is the global outline (offset 4 for pills). */
 const baseClasses =
-  "group relative inline-flex items-center justify-center gap-2 rounded-full font-semibold " +
-  "transition-[color,background-color,border-color,scale,filter] duration-(--duration-spring) ease-spring select-none " +
-  "focus-pill " +
-  "active:scale-[0.97] active:duration-100 active:ease-out " +
-  "disabled:pointer-events-none disabled:opacity-50";
+  "group relative inline-flex items-center justify-center gap-2 rounded-full font-semibold select-none " +
+  "pressable focus-pill disabled:pointer-events-none disabled:opacity-50";
 
-const variantClasses = {
-  /* Controlled-neon glow: a pre-rendered blurred accent layer behind the pill,
-     animated by opacity + scale only (compositor-friendly, never a box-shadow
-     tween). isolate keeps the -z-10 layer contained to the button. */
+/* No glow at rest; the glow is the primary CTA's hover state and nothing else. */
+const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-accent-solid text-white isolate hover:brightness-110 " +
-    "before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:rounded-full " +
-    "before:bg-accent before:opacity-40 before:blur-lg before:transition before:duration-300 before:ease-out " +
-    "hover:before:opacity-90 hover:before:scale-110 " +
-    "focus-visible:before:opacity-90 focus-visible:before:scale-110 motion-reduce:before:transition-none",
-  /* Fill-wipe: scaleX from origin-left, transform-only (never a color fade). */
-  /* Hairline at 14% (not --line's 8%): at 8% the ghost pill all but vanished on
-     the dark canvas and read as plain text beside the primary. */
-  ghost:
-    "border border-line-control text-ink overflow-hidden isolate " +
-    "before:absolute before:inset-0 before:-z-10 before:origin-left before:scale-x-0 " +
-    "before:bg-elevated before:transition-transform before:duration-300 before:ease-out " +
-    "hover:before:scale-x-100 hover:border-accent/40",
-} as const;
+    "bg-accent-solid text-white hover:bg-[color-mix(in_oklab,var(--accent-solid)_88%,white)] hover:shadow-glow",
+  secondary:
+    "border border-line-control text-ink hover:border-(--accent-edge) hover:bg-(--fill-hover)",
+  text: "text-ink-dim hover:bg-(--fill-hover) hover:text-ink",
+};
 
-/* sm is for persistent chrome (the header) — quieter than the page's own CTAs
-   so it never competes with the hero's primary action. */
-const sizeClasses = {
-  sm: "h-9 text-[13px]",
-  md: "h-11 text-sm",
-  lg: "h-12 text-base",
-} as const;
+/* 36 / 44 / 48 px. sm is for persistent chrome (the header) and grows to 44 on
+   touch screens. */
+const sizeClasses: Record<ButtonSize, string> = {
+  sm: "h-9 px-4 text-sm pointer-coarse:h-11",
+  md: "h-11 px-6 text-sm",
+  lg: "h-12 px-7 text-base",
+};
 
-/* Pill CTA (button-in-button, spec §4.4): label gets pl-6, arrow lives in its
-   own circle flush right with pr-1.5. Buttons without an arrow get symmetric
-   padding instead. */
-const paddingClasses = {
-  withArrow: { sm: "pl-4 pr-1", md: "pl-6 pr-1.5", lg: "pl-7 pr-1.5" },
-  plain: { sm: "px-4", md: "px-6", lg: "px-7" },
-} as const;
+type StyleProps = Pick<CommonProps, "variant" | "size" | "className">;
 
-const arrowCircleClasses = {
-  sm: "size-7",
-  md: "size-8",
-  lg: "size-9",
-} as const;
-
-type StyleProps = Pick<CommonProps, "variant" | "size" | "withArrow" | "className">;
-
-/** Shared pill styling, so other link/button elements (e.g. BookingButton)
-    look and focus exactly like Button. */
-export function buttonClassName({ variant = "primary", size = "md", withArrow = false, className }: StyleProps) {
-  return cn(
-    baseClasses,
-    variantClasses[variant],
-    sizeClasses[size],
-    withArrow ? paddingClasses.withArrow[size] : paddingClasses.plain[size],
-    className,
-  );
+/** Shared styling, so other link/button elements (e.g. BookingButton) look and
+    press exactly like Button. */
+export function buttonClassName({ variant = "primary", size = "md", className }: StyleProps) {
+  return cn(baseClasses, variantClasses[variant], sizeClasses[size], className);
 }
 
 export function ButtonContent({
-  variant = "primary",
-  size = "md",
   withArrow = false,
+  external = false,
+  loading = false,
   children,
-}: Omit<StyleProps, "className"> & { children: React.ReactNode }) {
+}: {
+  withArrow?: boolean;
+  external?: boolean;
+  loading?: boolean;
+  children: React.ReactNode;
+}) {
   return (
     <>
-      <span className="relative z-10">{children}</span>
-      {withArrow && (
-        <span
-          aria-hidden
-          className={cn(
-            "relative z-10 ml-1 inline-flex items-center justify-center overflow-hidden rounded-full",
-            variant === "primary" ? "bg-white/15" : "bg-accent/15",
-            arrowCircleClasses[size],
-          )}
-        >
-          {/* Diagonal dual-swap: current arrow exits up-right, next enters from down-left. */}
-          <ArrowRight className="absolute size-4 transition-transform duration-300 ease-out group-hover:translate-x-4 group-hover:-translate-y-4" />
-          <ArrowUpRight className="absolute size-4 -translate-x-4 translate-y-4 transition-transform duration-300 ease-out group-hover:translate-x-0 group-hover:translate-y-0" />
-        </span>
+      {/* opacity, not visibility: the label keeps the width AND the name. */}
+      <span className={cn("inline-flex items-center gap-2", loading && "opacity-0")}>
+        {children}
+        {withArrow && (
+          <ArrowRight
+            aria-hidden
+            className="-mr-1 size-4 transition-transform duration-(--duration-hover) ease-out group-hover:translate-x-0.5"
+          />
+        )}
+      </span>
+      {loading && (
+        <LoaderCircle aria-hidden className="absolute size-5 animate-spin motion-reduce:animate-[spin_2s_linear_infinite]" />
       )}
+      {external && <span className="sr-only"> {uiCopy.newTab}</span>}
     </>
   );
 }
 
 export function Button(props: ButtonProps) {
   const { variant = "primary", size = "md", withArrow = false, className, children } = props;
-  const classes = buttonClassName({ variant, size, withArrow, className });
-  const content = (
-    <ButtonContent variant={variant} size={size} withArrow={withArrow}>
-      {children}
-    </ButtonContent>
-  );
+  const classes = buttonClassName({ variant, size, className });
 
   if (props.href !== undefined) {
-    const externalProps = props.external
-      ? { target: "_blank", rel: "noopener noreferrer" }
-      : {};
+    const externalProps = props.external ? { target: "_blank", rel: "noopener noreferrer" } : {};
     return (
       <Link href={props.href} className={classes} {...externalProps}>
-        {content}
+        <ButtonContent withArrow={withArrow} external={props.external}>
+          {children}
+        </ButtonContent>
       </Link>
     );
   }
 
+  const loading = props.loading ?? false;
   return (
-    <button type={props.type ?? "button"} onClick={props.onClick} disabled={props.disabled} className={classes}>
-      {content}
+    <button
+      type={props.type ?? "button"}
+      onClick={props.onClick}
+      disabled={props.disabled || loading}
+      aria-busy={loading || undefined}
+      className={cn(classes, loading && "disabled:opacity-100")}
+    >
+      <ButtonContent withArrow={withArrow} loading={loading}>
+        {children}
+      </ButtonContent>
     </button>
   );
 }

@@ -61,7 +61,7 @@ export function Hero() {
                   <MagneticButton>
                     <BookingButton size="lg" />
                   </MagneticButton>
-                  <Button href={hero.ctaPrimary.href} variant="ghost" size="lg" withArrow>
+                  <Button href={hero.ctaPrimary.href} variant="secondary" size="lg">
                     {hero.ctaPrimary.label}
                   </Button>
                 </>
@@ -72,7 +72,7 @@ export function Hero() {
                       {hero.ctaPrimary.label}
                     </Button>
                   </MagneticButton>
-                  <Button href={hero.ctaSecondary.href} variant="ghost" size="lg" withArrow>
+                  <Button href={hero.ctaSecondary.href} variant="secondary" size="lg">
                     {hero.ctaSecondary.label}
                   </Button>
                 </>

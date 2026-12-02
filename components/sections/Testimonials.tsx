@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { testimonials as allTestimonials, sections, type Testimonial } from "@/data/content";
+import { testimonials as allTestimonials, sections, uiCopy, type Testimonial } from "@/data/content";
 import { publicImageExists } from "@/lib/images";
 import { LinkedInIcon } from "@/components/ui/BrandIcon";
 import { RevealText } from "@/components/motion/RevealText";
@@ -37,12 +37,12 @@ function TestimonialCard({ t }: { t: Testimonial }) {
                 href={t.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded hover:text-accent"
+                className="-my-2 inline-flex items-center gap-1.5 py-2 pointer-coarse:min-h-11 transition-[color,opacity] duration-(--duration-hover) ease-out hover:text-accent active:opacity-70"
               >
                 {t.name}
                 <LinkedInIcon className="size-3.5 text-ink-dim" />
                 <span className="sr-only">
-                  {sections.testimonials.linkedinLabel} (opens in a new tab)
+                  {sections.testimonials.linkedinLabel} {uiCopy.newTab}
                 </span>
               </a>
             ) : (

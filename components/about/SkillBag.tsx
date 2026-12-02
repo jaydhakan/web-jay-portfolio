@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { gsap, useGSAP, useExtraPlugins, getDraggable, getFlip } from "@/lib/gsap";
-import { Tag } from "@/components/ui/Tag";
+import { Chip } from "@/components/ui/Chip";
 
 type ToolkitGroup = { group: string; items: string[] };
 
@@ -117,12 +117,12 @@ export function SkillBag({ toolkit }: { toolkit: ToolkitGroup[] }) {
           </div>
           <div className="relative mt-5 flex flex-wrap gap-2">
             {group.items.map((item) => (
-              <Tag
+              <Chip
                 key={item}
-                className="skill-chip cursor-grab touch-none select-none bg-elevated ring-1 ring-line-subtle transition-colors duration-200 hover:text-ink active:cursor-grabbing"
+                className="skill-chip cursor-grab touch-none select-none transition-colors duration-(--duration-hover) hover:text-ink active:cursor-grabbing"
               >
                 {item}
-              </Tag>
+              </Chip>
             ))}
           </div>
           {/* Hint, desktop + motion only (CSS-gated; appears once the bag is interactive). */}

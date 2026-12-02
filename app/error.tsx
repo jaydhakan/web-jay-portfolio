@@ -61,10 +61,10 @@ export default function Error({
       </p>
 
       <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-        <Button type="button" size="lg" withArrow onClick={() => reset()}>
+        <Button type="button" size="lg" onClick={() => reset()}>
           Try again
         </Button>
-        <Button href="/" variant="ghost" size="lg">
+        <Button href="/" variant="secondary" size="lg">
           Back to home
         </Button>
       </div>

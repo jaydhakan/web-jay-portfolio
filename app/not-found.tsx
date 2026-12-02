@@ -53,10 +53,10 @@ export default function NotFound() {
       </p>
 
       <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-        <Button href="/" size="lg" withArrow>
+        <Button href="/" size="lg">
           Back to home
         </Button>
-        <Button href="/work" variant="ghost" size="lg">
+        <Button href="/work" variant="secondary" size="lg">
           See my work
         </Button>
       </div>

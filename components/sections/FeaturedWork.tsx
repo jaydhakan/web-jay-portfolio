@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowLink } from "@/components/ui/ArrowLink";
 import { projects, sections } from "@/data/content";
 import { publicImageExists } from "@/lib/images";
 import { SectionLabel } from "@/components/ui/SectionLabel";
@@ -28,16 +27,7 @@ export function FeaturedWork() {
               {sections.featuredWork.heading}
             </h2>
           </div>
-          <Link
-            href={sections.featuredWork.viewAll.href}
-            className="group -my-2 inline-flex items-center gap-1.5 rounded-full py-2 text-sm font-semibold text-accent transition-colors duration-200 hover:text-ink"
-          >
-            {sections.featuredWork.viewAll.label}
-            <ArrowRight
-              aria-hidden
-              className="size-4 transition-transform duration-200 ease-out group-hover:translate-x-0.5"
-            />
-          </Link>
+          <ArrowLink href={sections.featuredWork.viewAll.href}>{sections.featuredWork.viewAll.label}</ArrowLink>
         </div>
       </div>
 

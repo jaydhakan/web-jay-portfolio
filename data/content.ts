@@ -157,6 +157,12 @@ export const siteConfig = {
   },
 };
 
+/** Shared interface strings: screen-reader hints and control states. */
+export const uiCopy = {
+  /** sr-only suffix on every link that opens a new tab (CV-31). */
+  newTab: "(opens in a new tab)",
+};
+
 /** Copy around the Calendly booking (link + label live in siteConfig). */
 export const booking = {
   heading: "Book a free consultation",
@@ -239,6 +245,12 @@ export const hero = {
     "AI Architecture",
     "Team Leadership",
   ],
+};
+
+// The Descent Arena's motion toggle (HM-01, WCAG 2.2.2). The label stays fixed;
+// the button's aria-pressed carries the on/off state.
+export const arena = {
+  pauseMotion: "Pause motion",
 };
 
 // ─────────────────────────────────────────────────────── Impact set-piece ──
@@ -1211,6 +1223,7 @@ export const faq = {
 // ───────────────────────────────────────────────────────── Contact page data ──
 
 export const contact = {
+  submitLabel: "Send message",
   responseTime: "I reply within 24 hours",
   location: "Based in India · Available worldwide",
   availability: "Currently accepting new projects", // shown with pulsing dot

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLink } from "@/components/ui/ArrowLink";
 import { notesCopy, projects } from "@/data/content";
 import { formatNoteDate, getNote, readingMinutes, visibleNotes } from "@/lib/notes";
 import { pageMetadata, siteUrl } from "@/lib/site";
@@ -69,13 +68,9 @@ export default async function NotePage({ params }: PageProps) {
       )}
 
       <article className="mx-auto max-w-[68ch] px-6 pb-24">
-        <Link
-          href="/notes"
-          className="group -my-2 inline-flex items-center gap-1.5 rounded-full py-2 text-sm font-medium text-ink-dim transition-colors duration-200 hover:text-ink"
-        >
-          <ArrowLeft aria-hidden className="size-4 transition-transform duration-200 ease-out group-hover:-translate-x-0.5" />
+        <ArrowLink href="/notes" back>
           {notesCopy.backLabel}
-        </Link>
+        </ArrowLink>
 
         {!note.published && (
           <p role="note" className="mt-8 rounded-xl border border-err/40 bg-err/[0.06] px-4 py-3 text-sm text-err">
@@ -111,13 +106,9 @@ export default async function NotePage({ params }: PageProps) {
 
         {project && (
           <nav aria-label={notesCopy.relatedLabel} className="mt-16 border-t border-line pt-8">
-            <Link
-              href={`/work/${project.slug}`}
-              className="group inline-flex items-center gap-2 rounded text-base font-medium text-accent hover:text-ink"
-            >
+            <ArrowLink href={`/work/${project.slug}`} className="text-base">
               {notesCopy.relatedLabel}: {project.title}
-              <ArrowRight aria-hidden className="size-4 transition-transform duration-200 ease-out group-hover:translate-x-1" />
-            </Link>
+            </ArrowLink>
           </nav>
         )}
       </article>

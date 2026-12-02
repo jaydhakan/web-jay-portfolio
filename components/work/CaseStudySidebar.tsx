@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
-import { cn } from "@/lib/utils";
+import { NavLink } from "@/components/ui/NavLink";
 
 type SidebarItem = { id: string; label: string };
 
@@ -96,16 +96,14 @@ export function CaseStudySidebar({ title, items }: CaseStudySidebarProps) {
         <ul ref={listRef} className="flex flex-col">
           {items.map((item) => (
             <li key={item.id} data-id={item.id}>
-              <a
+              <NavLink
                 href={`#${item.id}`}
-                aria-current={activeId === item.id ? "true" : undefined}
-                className={cn(
-                  "block rounded py-1.5 pl-4 text-sm transition-colors duration-200",
-                  activeId === item.id ? "font-medium text-accent" : "text-ink-dim hover:text-ink",
-                )}
+                density="toc"
+                current={activeId === item.id}
+                currentValue="true"
               >
                 {item.label}
-              </a>
+              </NavLink>
             </li>
           ))}
         </ul>

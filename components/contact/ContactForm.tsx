@@ -3,9 +3,10 @@
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ChevronDown, CircleAlert, CircleCheck, LoaderCircle } from "lucide-react";
+import { ChevronDown, CircleAlert, CircleCheck } from "lucide-react";
 import { booking, contact, siteConfig } from "@/data/content";
 import { BookingButton } from "@/components/booking/BookingButton";
+import { Button } from "@/components/ui/Button";
 import { contactSchema, type ContactInput } from "@/lib/contact-schema";
 import { sendContactMessage } from "@/app/actions/contact";
 import { cn } from "@/lib/utils";
@@ -16,10 +17,9 @@ import { track } from "@/lib/analytics";
    aria-invalid, so the visual and the accessible state can never disagree. */
 const fieldClasses =
   "w-full rounded-xl border border-line-strong bg-surface px-4 py-3 text-base text-ink sm:text-sm " +
-  "placeholder:text-ink-dim/80 transition-[color,border-color,box-shadow] duration-200 " +
-  "hover:border-ink-dim/80 focus:border-accent focus:outline-none " +
-  "focus:ring-2 focus:ring-accent/50 focus:shadow-glow " +
-  "aria-[invalid=true]:border-err/70 aria-[invalid=true]:focus:ring-err/40 aria-[invalid=true]:focus:shadow-none";
+  "placeholder:text-ink-dim/80 transition-[color,border-color] duration-(--duration-hover) " +
+  "hover:border-ink-dim/80 focus:border-accent " +
+  "aria-[invalid=true]:border-err/70 aria-[invalid=true]:outline-err";
 
 const labelClasses = "block text-sm font-medium text-ink";
 const hintClasses = "mt-2 text-xs text-ink-dim";
@@ -293,26 +293,9 @@ export function ContactForm() {
               </p>
             )}
 
-            <button
-              type="submit"
-              disabled={isPending}
-              className={cn(
-                "focus-pill inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-accent-solid",
-                "text-base font-semibold text-white",
-                "transition-[scale,filter,box-shadow,opacity] duration-(--duration-spring) ease-spring",
-                "hover:shadow-glow hover:brightness-110 active:scale-[0.97] active:duration-100 active:ease-out",
-                "disabled:pointer-events-none disabled:opacity-60",
-              )}
-            >
-              {isPending ? (
-                <>
-                  <LoaderCircle aria-hidden className="size-4 animate-spin" />
-                  Sending…
-                </>
-              ) : (
-                "Send Message"
-              )}
-            </button>
+            <Button type="submit" size="lg" className="w-full" loading={isPending}>
+              {contact.submitLabel}
+            </Button>
             <p className="-mt-2 text-center text-xs text-ink-dim">
               {contact.responseTime}.
             </p>

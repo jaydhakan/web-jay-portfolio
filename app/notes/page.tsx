@@ -35,7 +35,7 @@ export default function NotesPage() {
             <li key={note.slug}>
               <Link
                 href={`/notes/${note.slug}`}
-                className="group block rounded py-8 transition-colors duration-200"
+                className="group block rounded py-8 transition-opacity duration-(--duration-hover) active:opacity-70"
               >
                 <p className="text-xs font-medium text-ink-dim">
                   {note.published ? (

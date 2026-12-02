@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { projects, sections, testimonials } from "@/data/content";
 import { publicImageExists } from "@/lib/images";
 import { pageMetadata } from "@/lib/site";
@@ -12,7 +12,8 @@ import { MetricCover } from "@/components/work/MetricCover";
 import { ArchitectureSection, DemoSection, availableImages, availableVideo } from "@/components/work/CaseStudyMedia";
 import { blurProps } from "@/lib/blur";
 import { FlowImage } from "@/components/media/FlowImage";
-import { Tag } from "@/components/ui/Tag";
+import { ArrowLink } from "@/components/ui/ArrowLink";
+import { Chip } from "@/components/ui/Chip";
 import { Button } from "@/components/ui/Button";
 import { Counter } from "@/components/motion/Counter";
 import { RevealText } from "@/components/motion/RevealText";
@@ -88,16 +89,9 @@ export default async function CaseStudyPage({ params }: PageProps) {
         ]}
       />
       <div className="mx-auto max-w-7xl px-6">
-        <Link
-          href="/work"
-          className="group -my-2 inline-flex items-center gap-1.5 rounded-full py-2 text-sm font-medium text-ink-dim transition-colors duration-200 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
-        >
-          <ArrowLeft
-            aria-hidden
-            className="size-4 transition-transform duration-200 ease-out group-hover:-translate-x-0.5"
-          />
+        <ArrowLink href="/work" back>
           {sections.caseStudy.backLabel}
-        </Link>
+        </ArrowLink>
 
         <div className="mt-10 lg:grid lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-16">
           <aside className="hidden lg:block">
@@ -109,7 +103,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
           <article className="max-w-3xl">
             <header>
               <div className="flex items-center gap-3">
-                <Tag>{project.industry}</Tag>
+                <Chip>{project.industry}</Chip>
                 {project.year && <span className="text-xs text-ink-dim">{project.year}</span>}
               </div>
               <RevealText
@@ -244,7 +238,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
             <nav aria-label="Next project" className="mt-20 border-t border-line pt-10">
               <Link
                 href={`/work/${next.slug}`}
-                className="group flex items-center gap-6 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-canvas"
+                className="group flex items-center gap-6 rounded-2xl transition-[scale] duration-(--duration-spring) ease-spring focus-visible:outline-offset-4 active:scale-[0.985] active:duration-(--duration-press) active:ease-out"
               >
                 <div className="relative aspect-[16/10] w-32 shrink-0 overflow-hidden rounded-xl ring-1 ring-line sm:w-44">
                   <span

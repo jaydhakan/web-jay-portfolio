@@ -76,14 +76,14 @@ export function FlightFallback({
           );
 
           const shell =
-            "flex flex-wrap items-baseline gap-x-6 gap-y-3 rounded-2xl border border-line bg-surface px-6 py-5 transition-[border-color,translate] duration-(--duration-spring) ease-spring";
+            "flex flex-wrap items-baseline gap-x-6 gap-y-3 rounded-2xl border border-line bg-surface px-6 py-5";
 
           return (
             <li key={item.id}>
               {href ? (
                 <Link
                   href={href}
-                  className={`${shell} hover:translate-x-1 hover:border-accent-cyan/40 motion-reduce:hover:translate-x-0`}
+                  className={`${shell} surface-card-link`}
                 >
                   {body}
                 </Link>

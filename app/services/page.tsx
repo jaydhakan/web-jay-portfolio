@@ -4,7 +4,7 @@ import { JsonLd } from "@/lib/json-ld";
 import { breadcrumbs } from "@/lib/structured-data";
 import Link from "next/link";
 import {
-  ArrowUpRight,
+  ArrowRight,
   Bot,
   Check,
   Database,
@@ -129,7 +129,7 @@ export default function ServicesPage() {
                     <div className="mt-8">
                       <Button
                         href={plan.cta.href}
-                        variant={highlighted ? "primary" : "ghost"}
+                        variant={highlighted ? "primary" : "secondary"}
                         className="w-full"
                       >
                         {plan.cta.label}
@@ -154,8 +154,8 @@ export default function ServicesPage() {
 
           {/* Bento 2.0 (P7): a deliberately varied tile grid — a wide feature
               tile + a wide footer tile + standard tiles. Every tile links to the
-              contact form for that service, so the tactile hover (lift + accent
-              ring + glowing icon chip) promises a real action. */}
+              contact form for that service (CardLink: fill + accent edge on
+              hover, a press, no lift). */}
           <ClipReveal
             as="ul"
             stagger={0.09}
@@ -169,11 +169,7 @@ export default function ServicesPage() {
                 <li
                   key={service.title}
                   className={cn(
-                    "group relative flex flex-col overflow-hidden rounded-[1.25rem] bg-surface p-7 ring-1 ring-line",
-                    "transition-[translate,scale,background-color,box-shadow] duration-(--duration-spring) ease-spring",
-                    "hover:-translate-y-1 hover:bg-elevated hover:ring-accent/30",
-                    "active:scale-[0.985] active:duration-100 active:ease-out",
-                    "has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-accent",
+                    "group relative flex flex-col overflow-hidden rounded-[1.25rem] bg-surface p-7 ring-1 ring-line surface-card-link",
                     span,
                   )}
                 >
@@ -185,11 +181,7 @@ export default function ServicesPage() {
                       live system, not a static card. Cheap SVG/CSS, RM-safe. */}
                   <ServiceMotif icon={service.icon} />
                   {Icon && (
-                    <span className="relative grid size-11 place-items-center rounded-xl bg-accent/10 ring-1 ring-accent/15 transition-colors duration-300 group-hover:bg-accent/20 group-hover:ring-accent/30">
-                      <span
-                        aria-hidden
-                        className="absolute inset-0 rounded-xl bg-accent opacity-0 blur-md transition-opacity duration-300 group-hover:opacity-30"
-                      />
+                    <span className="relative grid size-11 place-items-center rounded-xl bg-accent/10 ring-1 ring-accent/15 transition-colors duration-(--duration-hover) group-hover:bg-accent/20 group-hover:ring-accent/30">
                       <Icon aria-hidden strokeWidth={1.5} className="relative size-5 text-accent" />
                     </span>
                   )}
@@ -208,10 +200,10 @@ export default function ServicesPage() {
                   <p className="relative mt-2.5 max-w-2xl text-sm leading-relaxed text-ink-dim">{service.description}</p>
                   <span
                     aria-hidden
-                    className="relative mt-5 inline-flex items-center gap-1 text-sm font-medium text-ink-dim transition-colors duration-200 group-hover:text-accent"
+                    className="relative mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent transition-colors duration-(--duration-hover) group-hover:text-ink"
                   >
                     Start this project
-                    <ArrowUpRight className="size-4 transition-transform duration-(--duration-spring) ease-spring group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    <ArrowRight className="size-4 transition-transform duration-(--duration-hover) ease-out group-hover:translate-x-0.5" />
                   </span>
                 </li>
               );

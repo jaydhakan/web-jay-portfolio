@@ -13,6 +13,7 @@ import { howIWork, profile, sections, seo, siteConfig } from "@/data/content";
 import { publicImageExists } from "@/lib/images";
 import { blurProps } from "@/lib/blur";
 import { GitHubIcon, LinkedInIcon, UpworkIcon } from "@/components/ui/BrandIcon";
+import { IconButton } from "@/components/ui/IconButton";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { RevealText } from "@/components/motion/RevealText";
 import { Teleprompter } from "@/components/motion/Teleprompter";
@@ -176,16 +177,9 @@ export default function AboutPage() {
             <p className="text-sm font-semibold text-ink">{sections.aboutPage.platformsLabel}</p>
             <div className="flex items-center gap-2">
               {socialLinks.map(({ label, href, Icon }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${label} profile`}
-                  className="inline-flex size-11 items-center justify-center rounded-full text-ink-dim transition-[color,background-color,scale] duration-(--duration-spring) ease-spring hover:bg-elevated hover:text-ink active:scale-90 active:duration-100"
-                >
-                  <Icon className="size-5" />
-                </a>
+                <IconButton key={label} href={href} external label={`${label} profile`}>
+                  <Icon />
+                </IconButton>
               ))}
             </div>
           </div>

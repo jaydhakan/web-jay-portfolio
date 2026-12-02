@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ExternalLink } from "lucide-react";
+import { ArrowLink } from "@/components/ui/ArrowLink";
 import { booking, siteConfig } from "@/data/content";
 import { loadCalendly, themedBookingUrl } from "@/lib/calendly";
 
@@ -56,16 +56,9 @@ export function BookingInline() {
           <p className="max-w-sm text-sm text-ink-dim" aria-live="polite">
             {status === "failed" ? booking.inlineFailed : status === "loading" ? booking.inlineLoading : booking.inlineIdle}
           </p>
-          <a
-            href={url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded text-sm font-medium text-accent hover:text-ink"
-          >
+          <ArrowLink href={url} external>
             {booking.openInNewTab}
-            <ExternalLink aria-hidden className="size-4" />
-            <span className="sr-only">(opens in a new tab)</span>
-          </a>
+          </ArrowLink>
         </div>
       )}
     </div>
