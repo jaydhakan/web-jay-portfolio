@@ -1,15 +1,15 @@
 /**
  * The Flight — content contract.
  *
- * ONE component (<FlightStage>) renders both /work and /about; the only thing
- * that differs is the item array. Everything the canvas + cards need is on the
+ * <FlightStage> renders /work (/about has a static timeline since FL-19).
+ * Everything the canvas + cards need is on the
  * item, so a beacon can carry its own item reference and never index back into
  * a shared array that could be swapped mid-frame (the dataset-swap crash class
  * called out in the port brief).
  */
 
-/** Discriminator for the three card shapes. */
-export type FlightVariant = "deep" | "log" | "epoch";
+/** Discriminator for the two card shapes. */
+export type FlightVariant = "deep" | "log";
 
 type FlightItemBase = {
   /** Stable, unique across BOTH datasets — used for DOM ids and deep links. */
@@ -24,8 +24,8 @@ type FlightItemBase = {
   /**
    * Relationship keys. Two nearby stations that share one get a faint arc drawn
    * between them in the canvas — the Constellation Spine knowledge-graph idea
-   * from the old timeline, carried into the flight. Category on /work,
-   * `connections` on /about. Omit to draw no arcs.
+   * from the old timeline, carried into the flight. Category on /work.
+   * Omit to draw no arcs.
    */
   links?: readonly string[];
 };
@@ -52,23 +52,13 @@ export type FlightLogItem = FlightItemBase & {
    * crammed into a numeral slot. The slot collapses when this is absent.
    */
   metric?: string;
+  /** What the metric measures, e.g. "Faster turnaround". Shown in the list (FL-05). */
+  metricLabel?: string;
   description: string;
   href: string;
 };
 
-/** /about card: epoch + descending loss readout. */
-export type FlightEpochItem = FlightItemBase & {
-  variant: "epoch";
-  /** "LOSS 2.41" — the epoch's readout, mirrored into the fallback list. */
-  metric: string;
-  description: string;
-  /** Formatted to 2dp, e.g. "2.41". Descends across the run. */
-  loss: string;
-  /** 0..1 position on the loss curve — drives the card's mini sparkline. */
-  lossT: number;
-};
-
-export type FlightItem = FlightDeepItem | FlightLogItem | FlightEpochItem;
+export type FlightItem = FlightDeepItem | FlightLogItem;
 
 /** Category-filter config for /work. `options[0]` is the neutral "show all" key. */
 export type FlightFilter = {

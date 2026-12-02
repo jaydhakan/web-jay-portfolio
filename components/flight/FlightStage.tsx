@@ -7,6 +7,9 @@ import { FlightCanvas } from "@/components/flight/FlightCanvas";
 import { FlightHUD } from "@/components/flight/FlightHUD";
 import { FlightRail } from "@/components/flight/FlightRail";
 import { HoloCard } from "@/components/flight/HoloCard";
+import { Button } from "@/components/ui/Button";
+import { Chip } from "@/components/ui/Chip";
+import { flightCopy } from "@/data/content";
 import { cn } from "@/lib/utils";
 
 /**
@@ -18,7 +21,7 @@ import { cn } from "@/lib/utils";
  * Here the flight is a STICKY SECTION instead: the <section> is the scroll
  * runway (its height is set by the engine from the item count) and the sticky
  * child is the stage. The camera reads section-relative progress, so the maths
- * is untouched (fp is still 0..1) but /about can keep its headshot, bio, toolkit
+ * is untouched (fp is still 0..1) and the page keeps its list, "Also built"
  * and CTA around the flight instead of being consumed by it.
  *
  * STATE: React owns STRUCTURE (which cards exist, which filter button is on).
@@ -36,12 +39,12 @@ export type FlightStageProps = {
   eyebrow: string;
   headline: readonly [string, string];
   /**
-   * h2 on /about (its h1 is above). On /work the intro is a styled `p`: the
+   * h2 when the page owns an h1. On /work the intro is a styled `p`: the
    * stage is display:none below 680px, so the page's h1 lives in the list
    * heading instead, which every viewport and screen reader gets (FL-03).
    */
   headingLevel?: "h2" | "p";
-  /** Category filter — omit for /about. */
+  /** Category filter, plus the "View as list" button next to it. */
   filter?: FlightFilter;
   /** Anchor of the fallback list, for the skip link. */
   fallbackId: string;
@@ -60,6 +63,21 @@ export function FlightStage({
   const rootRef = useRef<HTMLElement>(null);
   const engineRef = useRef<FlightEngine | null>(null);
   const [active, setActive] = useState(filter ? filter.options[0] : "All");
+  /**
+   * "View as list" (FL-08): un-hides the list view (globals.css keeps it
+   * visually hidden while the flight runs) and moves focus + scroll there.
+   * One-way for the visit: a mouse click elsewhere must not collapse it again.
+   */
+  const [listOpen, setListOpen] = useState(false);
+  const showList = useCallback(() => {
+    setListOpen(true);
+    requestAnimationFrame(() => {
+      const list = document.getElementById(fallbackId);
+      if (!list) return;
+      list.focus({ preventScroll: true });
+      list.scrollIntoView({ block: "start" });
+    });
+  }, [fallbackId]);
 
   /**
    * Dev FPS overlay flag, read from the URL in an effect rather than through
@@ -133,11 +151,12 @@ export function FlightStage({
       ref={rootRef}
       // Height is set by the engine from the item count (and collapsed to 0
       // below the flight breakpoint), so it can never be wrong for a dataset.
+      data-flight-list={listOpen ? "open" : undefined}
       className={cn("relative", className)}
     >
       {/* Visible-on-focus skip link — the first focusable element in the flight. */}
       <a href={`#${fallbackId}`} className="skip-link">
-        Skip the flight — jump to the list
+        {flightCopy.skipLink}
       </a>
 
       <div
@@ -167,19 +186,16 @@ export function FlightStage({
           data-flight-intro
           className="absolute inset-0 z-[5] flex flex-col items-center justify-center px-10 pb-10 pt-26 text-center"
         >
-          <p className="mb-4 font-mono text-label font-semibold tracking-[0.26em] text-accent-violet">
+          <p className="mb-4 text-label font-medium uppercase text-ink-dim">
             {eyebrow}
           </p>
-          <Heading className="m-0 font-display text-[clamp(38px,5.4vw,84px)] font-bold leading-[1.04] tracking-[-0.035em] text-ink">
+          {/* Solid colours only (FL-11): the second line steps down to ink-dim. */}
+          <Heading className="m-0 font-display text-h1 font-bold text-ink">
             {headline[0]}
             <br />
-            <span className="bg-gradient-to-r from-accent via-accent-violet to-accent-cyan bg-clip-text text-transparent">
-              {headline[1]}
-            </span>
+            <span className="text-ink-dim">{headline[1]}</span>
           </Heading>
-          <p className="mt-8 font-mono text-label tracking-[0.3em] text-ink-dim">
-            SCROLL TO FLY · ← → TO JUMP STATIONS
-          </p>
+          <p className="mt-8 text-[0.8125rem] text-ink-dim">{flightCopy.hint}</p>
         </div>
 
         {/* Card layer. aria-hidden + tabIndex={-1} inside: a decorative
@@ -193,55 +209,31 @@ export function FlightStage({
         <FlightRail items={items} onJump={jump} />
         <FlightHUD count={items.length} />
 
-        {/* Category filter (/work only). */}
+        {/* Category filter + "View as list" (/work only). One row at 1440
+            (FL-12); the engine measures its bottom edge and keeps every card
+            below it, so it never sits over a card. */}
         {filter && (
           <div
             data-flight-filters
-            role="group"
-            aria-label={filter.label}
-            className="absolute left-1/2 top-20 z-[8] flex -translate-x-1/2 flex-wrap justify-center gap-2 px-4"
+            className="absolute inset-x-6 top-20 z-[8] flex flex-wrap items-center justify-center gap-2 md:inset-x-24"
           >
-            {filter.options.map((option) => {
-              const on = option === active;
-              return (
-                <button
+            <div role="group" aria-label={filter.label} className="flex flex-wrap justify-center gap-2">
+              {filter.options.map((option) => (
+                <Chip
                   key={option}
-                  type="button"
-                  aria-pressed={on}
+                  variant="filter"
+                  pressed={option === active}
                   onClick={() => setActive(option)}
-                  className={cn(
-                    "focus-pill rounded-full border px-4 py-2 font-mono text-label font-semibold tracking-[0.1em] transition-[color,background-color,border-color,scale] duration-300 active:scale-95 active:duration-100",
-                    on
-                      ? "border-accent-cyan bg-accent-cyan/12 text-accent-cyan"
-                      : "border-line bg-canvas/50 text-ink-dim hover:border-accent/40 hover:text-ink",
-                  )}
                 >
                   {option}
-                </button>
-              );
-            })}
+                </Chip>
+              ))}
+            </div>
+            <Button variant="secondary" size="sm" onClick={showList} className="ml-2 min-h-11">
+              {flightCopy.viewAsList}
+            </Button>
           </div>
         )}
-
-        {/* Boot overlay: scoped to the STAGE, not the page (the prototype's was
-            full-screen, which would black out /about's bio). Fades on the first
-            painted frame, with a 1.5s hard timeout so it can never strand the
-            page — and a build that throws still clears it. */}
-        <div
-          data-flight-boot
-          aria-hidden
-          className="absolute inset-0 z-[9] flex flex-col items-center justify-center gap-4 bg-canvas transition-opacity duration-[450ms] ease-out-expo"
-        >
-          <span className="font-display text-2xl font-bold tracking-[-0.02em] text-ink">
-            JD<span className="text-accent-cyan">◆</span>
-          </span>
-          <span className="block h-0.5 w-[180px] overflow-hidden rounded-sm bg-(--track)">
-            <span className="animate-boot-sweep block size-full bg-gradient-to-r from-transparent via-accent-cyan to-transparent" />
-          </span>
-          <span className="font-mono text-label tracking-[0.24em] text-ink-dim">
-            PREPARING FLIGHT PATH
-          </span>
-        </div>
       </div>
     </section>
   );

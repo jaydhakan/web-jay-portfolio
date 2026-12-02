@@ -37,13 +37,14 @@ import {
   envelope,
   path,
   project,
+  runwayVh,
   smoothstep,
   updateCamera,
   uToScroll,
   vec3,
   warp,
 } from "@/lib/flight/path";
-import { BASE, CYAN, INK, VIOLET, beaconRamp, bloomSprite, dustBucket, rgba } from "@/lib/flight/palette";
+import { ACCENT, BASE, CYAN, INK, VIOLET, beaconRamp, bloomSprite, dustBucket, rgba } from "@/lib/flight/palette";
 import {
   DEMOTE_GRACE_MS,
   DEMOTE_MS,
@@ -76,10 +77,13 @@ const NAV_BOTTOM = 88;
 const EDGE_PAD = 22;
 /** Bottom exclusion: the HUD strip lives here and cards must clear it. */
 const HUD_BAND = 58;
-/** Scroll runway per station, in vh. */
-const VH_PER_STATION = 80;
-/** Extra runway so the last station gets a full dwell before the section ends. */
-const VH_TAIL = 60;
+/** Progress over which the HUD fades out at the end of the run (FL-02). */
+const HUD_FADE = 0.05;
+/** Share of a card's box that must be on-screen before it ignites (FL-17). */
+const IGNITE_ON_SCREEN = 0.8;
+/** Ignite flash, from the token hex twins (FL-16): <=40px, then nothing. */
+const IGNITE_FLASH = `0 0 40px -6px ${rgba(CYAN, 0.35)}`;
+const IGNITE_FROM = `0 0 0 0 ${rgba(ACCENT, 0)}`;
 
 /** Stations per second the filter wave travels outward from the camera. */
 const FILTER_WAVE_SPEED = 9;
@@ -150,7 +154,7 @@ export class FlightEngine {
   private io: IntersectionObserver | null = null;
   private mq: MediaQueryList | null = null;
   private ready = false;
-  private booted = false;
+  private revealed = false;
   private warned = false;
 
   // --- scene ---------------------------------------------------------------
@@ -177,7 +181,7 @@ export class FlightEngine {
     count?: HTMLElement | null;
     bar?: HTMLElement | null;
     label?: HTMLElement | null;
-    boot?: HTMLElement | null;
+    hud?: HTMLElement | null;
   } = {};
 
   // --- camera / input ------------------------------------------------------
@@ -508,23 +512,21 @@ export class FlightEngine {
 
   // ═══ build ════════════════════════════════════════════════════════════════
 
-  private killBoot() {
-    const b = this.el.boot;
-    if (!b || b.dataset.gone) return;
-    b.dataset.gone = "1";
-    b.style.opacity = "0";
-    b.style.pointerEvents = "none";
-    this.timers.push(
-      setTimeout(() => {
-        b.style.display = "none";
-      }, 480),
-    );
+  /**
+   * The canvas starts at opacity 0 and fades in (200ms, CSS) over the nebula
+   * on the first painted frame (FL-10: no boot overlay). The intro, HUD and
+   * filters are server-rendered and never wait on this, so nothing can strand.
+   */
+  private reveal() {
+    if (this.revealed) return;
+    this.revealed = true;
+    this.cv.style.opacity = "1";
   }
 
   private rebuild() {
-    // Hard timeout: the overlay clears whatever happens below it. A build that
+    // Hard timeout: the canvas shows whatever happens below. A build that
     // throws must degrade to the readable list, never to an empty screen.
-    this.timers.push(setTimeout(() => this.killBoot(), 1500));
+    this.timers.push(setTimeout(() => this.reveal(), 1500));
     this.timers.push(
       setTimeout(() => {
         if (this.dead) return;
@@ -536,7 +538,6 @@ export class FlightEngine {
           this.sv(this.cv, "display", "none");
         } finally {
           this.ready = true;
-          this.killBoot();
         }
       }, 32),
     );
@@ -554,7 +555,7 @@ export class FlightEngine {
       stage: root.querySelector<HTMLElement>("[data-flight-stage]"),
       intro: root.querySelector<HTMLElement>("[data-flight-intro]"),
       nebula: root.querySelector<HTMLElement>("[data-flight-nebula]"),
-      boot: root.querySelector<HTMLElement>("[data-flight-boot]"),
+      hud: root.querySelector<HTMLElement>("[data-flight-hud]"),
       count: root.querySelector<HTMLElement>("[data-flight-count]"),
       bar: root.querySelector<HTMLElement>("[data-flight-bar]"),
       label: root.querySelector<HTMLElement>("[data-flight-label]"),
@@ -645,7 +646,7 @@ export class FlightEngine {
     this.ribbon = new Float32Array(pts);
 
     // The scroll runway. Set here (not in CSS) because it depends on item count.
-    root.style.height = `${n * VH_PER_STATION + VH_TAIL}vh`;
+    root.style.height = `${runwayVh(n)}vh`;
 
     this.size();
     this.measure();
@@ -691,7 +692,7 @@ export class FlightEngine {
     // list carries the page — the section keeps no runway at all.
     const stage = this.el.stage;
     this.sv(stage, "display", m ? "none" : "block");
-    this.opt.root.style.height = m ? "0px" : `${this.n * VH_PER_STATION + VH_TAIL}vh`;
+    this.opt.root.style.height = m ? "0px" : `${runwayVh(this.n)}vh`;
     if (this.ready) this.opt.root.dataset.flightLive = m ? "0" : "1";
 
     // Coarse pointers get 44px rail targets (the gap shrinks, padding grows).
@@ -800,10 +801,7 @@ export class FlightEngine {
     }
     const cardGate = 1 - introO;
 
-    if (!this.booted) {
-      this.booted = true;
-      this.killBoot();
-    }
+    this.reveal();
 
     const past = fp >= 1 && sy > this.sectionTop + this.range + this.vh * 0.35;
     // Outside the station span the URL must not name a station (FL-01). This
@@ -822,6 +820,7 @@ export class FlightEngine {
       if (!this.parked) {
         this.parked = true;
         this.sv(this.cv, "visibility", "hidden");
+        this.sv(this.el.hud, "opacity", "0");
         for (const el of this.cards) {
           this.sv(el, "visibility", "hidden");
           this.sv(el, "opacity", "0");
@@ -1115,6 +1114,7 @@ export class FlightEngine {
         // will-change is released the moment a card leaves — nine permanently
         // promoted backdrop-filter layers would cost more than the animation.
         this.sv(el, "willChange", "auto");
+        if (el.dataset.active) delete el.dataset.active;
         if (env < 0.14) b.ignited = false;
         continue;
       }
@@ -1139,6 +1139,13 @@ export class FlightEngine {
 
       this.sv(el, "visibility", "visible");
       this.sv(el, "willChange", "transform,opacity");
+      // The active card (only one station can be within half a beat) carries
+      // the glow; every other card is the plain float shadow (FL-16).
+      const isActive = env > 0.5 ? "1" : "";
+      if ((el.dataset.active ?? "") !== isActive) {
+        if (isActive) el.dataset.active = isActive;
+        else delete el.dataset.active;
+      }
       this.sv(el, "opacity", (Math.min(1, env * 2.2) * dim * cardGate).toFixed(3));
       // Blur quantised to 0.5px steps: same softening, a fraction of the re-rasters.
       const bl = T.fx ? Math.round((1 - e) * 3.2 * 2) / 2 : 0;
@@ -1175,7 +1182,12 @@ export class FlightEngine {
       }
 
       // ---- materialise choreography, once per approach ----
-      if (!b.ignited && env > 0.3 && !this.rm) {
+      // Only once the card is (nearly) all on-screen, so it never materialises
+      // half-clipped in a corner mid-glide (FL-17).
+      const onW = Math.min(this.vw, cxp + hw) - Math.max(0, cxp - hw);
+      const onH = Math.min(this.vh, cyp + hh) - Math.max(0, cyp - hh);
+      const onFrac = onW > 0 && onH > 0 ? (onW * onH) / (4 * hw * hh) : 0;
+      if (!b.ignited && env > 0.3 && onFrac >= IGNITE_ON_SCREEN && !this.rm) {
         b.ignited = true;
         b.flareAt = t;
         this.ignite(el);
@@ -1213,6 +1225,9 @@ export class FlightEngine {
     const idx = clamp(Math.round(u) + 1, 1, n);
     this.st(this.el.count, `${String(idx).padStart(2, "0")} / ${String(n).padStart(2, "0")}`);
     this.sv(this.el.bar, "transform", `scaleX(${fp.toFixed(4)})`);
+    // Fade the HUD over the last 5% so it never sits on the list below (FL-02).
+    const hudO = clamp((1 - fp) / HUD_FADE, 0, 1);
+    this.sv(this.el.hud, "opacity", hudO.toFixed(3));
     this.st(
       this.el.label,
       nearest >= 0 && nearestEnv > 0.4 ? this.beacons[nearest].item.title.toUpperCase() : "",
@@ -1225,10 +1240,12 @@ export class FlightEngine {
       const near = Math.abs(u - i) < 1.6;
       // Idle ticks: --ink-dim at >= 0.5 opacity keeps them >= 3:1 (FL-13; the
       // old var(--muted) never existed, so they silently inherited ink).
-      this.sv(dot, "color", active ? "var(--accent-cyan)" : "var(--ink-dim)");
+      // Inactive falls back to the CSS text-ink-dim, so hover can still lift it.
+      this.sv(dot, "color", active ? "var(--accent)" : "");
       const num = dot.firstElementChild as HTMLElement | null;
       const tick = dot.lastElementChild as HTMLElement | null;
-      this.sv(num, "opacity", active ? "1" : "0");
+      // Active pins the numeral on; otherwise CSS shows it on hover/focus (FL-14).
+      this.sv(num, "opacity", active ? "1" : "");
       // scaleX, never width — the rail must stay on the compositor.
       this.sv(tick, "transform", `scaleX(${active ? 1 : near ? 0.65 : 0.4})`);
       if (active) this.sv(dot, "opacity", this.beacons[i].dim.toFixed(2));
@@ -1253,15 +1270,12 @@ export class FlightEngine {
     this.anims.push(
       card.animate(
         [
-          { clipPath: "inset(0 0 100% 0)", boxShadow: "0 0 0 rgba(103,232,249,0)" },
-          {
-            clipPath: "inset(0 0 0 0)",
-            boxShadow: "0 0 90px rgba(103,232,249,.55)",
-            offset: 0.6,
-          },
-          { clipPath: "inset(0 0 0 0)", boxShadow: "0 0 40px rgba(107,124,255,.2)" },
+          { clipPath: "inset(0 0 100% 0)", boxShadow: IGNITE_FROM },
+          { clipPath: "inset(0 0 0 0)", boxShadow: IGNITE_FLASH, offset: 0.6 },
+          // No end shadow: it settles onto the card's own CSS shadow.
+          { clipPath: "inset(0 0 0 0)" },
         ],
-        { duration: 700, easing: "cubic-bezier(.16,1,.3,1)" },
+        { duration: 500, easing: "cubic-bezier(.16,1,.3,1)" },
       ),
     );
     const kids = card.children;

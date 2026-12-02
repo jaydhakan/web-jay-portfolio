@@ -31,6 +31,21 @@ export const BEACON_SPREAD = 150;
  */
 export const LEAD = 0.05;
 
+/**
+ * Scroll runway (FL-07). The section is `runwayVh(n)` tall; the camera flies
+ * across `runwayVh(n) - 100` of it (the sticky stage takes one screen).
+ *
+ * Was 80vh per station + a 60vh tail (14 stations: 1180vh = 10,620px at a
+ * 900px viewport). Now 50 + 40, about 37% shorter, and never more than
+ * n x 55vh, so founders reach the last project in a few flicks.
+ */
+export const RUNWAY_VH_PER_STATION = 50;
+export const RUNWAY_VH_TAIL = 40;
+export const RUNWAY_VH_CAP_PER_STATION = 55;
+
+export const runwayVh = (n: number) =>
+  Math.min(n * RUNWAY_VH_PER_STATION + RUNWAY_VH_TAIL, n * RUNWAY_VH_CAP_PER_STATION);
+
 /** Camera start parameter — behind station 0, so the run flies *in*. */
 export const U_START = -0.3;
 

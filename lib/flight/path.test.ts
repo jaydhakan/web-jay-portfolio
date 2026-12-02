@@ -21,6 +21,7 @@ import {
   envelope,
   path,
   project,
+  runwayVh,
   updateCamera,
   uToScroll,
   vec3,
@@ -258,6 +259,22 @@ test("stations advance monotonically down +z", () => {
     const p = beaconPosition(i, vec3());
     assert.ok(p.z > prev);
     prev = p.z;
+  }
+});
+
+// ── runway (FL-07) ──────────────────────────────────────────────────────────
+
+test("runwayVh() is ~37% shorter than the old 80n + 60 and capped at n x 55vh", () => {
+  // Deliberate change (FL-07): /work's 14 stations went from 1180vh
+  // (10,620px at a 900px viewport) to 740vh (6,660px).
+  assert.equal(runwayVh(14), 740);
+  assert.equal(runwayVh(14) * 9, 6660, "px at a 900px-tall viewport");
+  for (const n of [2, 5, 9, 14, 24]) {
+    const old = n * 80 + 60;
+    assert.ok(runwayVh(n) <= n * 55, `n=${n} exceeds the n x 55vh cap`);
+    assert.ok(runwayVh(n) <= old * 0.65, `n=${n} cut by less than 35%`);
+    // The camera needs more than one screen to fly, or range collapses.
+    assert.ok(runwayVh(n) > 100, `n=${n} leaves no runway beyond the stage`);
   }
 });
 

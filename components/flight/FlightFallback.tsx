@@ -1,6 +1,10 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
-import type { FlightItem } from "@/lib/flight/types";
+import type { FlightFilter, FlightItem } from "@/lib/flight/types";
 import { SectionLabel } from "@/components/ui/SectionLabel";
+import { Chip } from "@/components/ui/Chip";
 
 /**
  * The accessible content.
@@ -14,7 +18,10 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
  *   - screen readers and keyboard users (the flight layer is aria-hidden)
  *   - no-JS and crawlers (server-rendered; the canvas never boots)
  *   - < 680px viewports (the engine collapses the flight's runway to zero)
- *   - anyone who followed the "Skip the flight" link
+ *   - anyone who followed the skip link or "View as list"
+ *
+ * The category filter is repeated here (FL-06), so phones can filter too. It
+ * hides non-matching rows; the flight's own filter only dims stations.
  */
 export function FlightFallback({
   id,
@@ -22,6 +29,7 @@ export function FlightFallback({
   eyebrow,
   heading,
   blurb,
+  filter,
   headingLevel = "h2",
 }: {
   id: string;
@@ -29,11 +37,14 @@ export function FlightFallback({
   eyebrow: string;
   heading: string;
   blurb: string;
+  filter?: FlightFilter;
   /** h1 on /work (the page's only h1, FL-03); h2 when the page owns an h1. */
   headingLevel?: "h1" | "h2" | "h3";
 }) {
   const Heading = headingLevel;
   const Item = headingLevel === "h1" ? "h2" : headingLevel === "h2" ? "h3" : "h4";
+  const all = filter?.options[0];
+  const [active, setActive] = useState(all);
 
   return (
     <section
@@ -48,16 +59,31 @@ export function FlightFallback({
       </Heading>
       <p className="mt-3 max-w-md text-base text-ink-dim">{blurb}</p>
 
-      <ul className="mt-11 flex max-w-5xl flex-col gap-2.5">
+      {filter && (
+        <div role="group" aria-label={filter.label} className="mt-8 flex flex-wrap gap-2">
+          {filter.options.map((option) => (
+            <Chip
+              key={option}
+              variant="filter"
+              pressed={option === active}
+              onClick={() => setActive(option)}
+            >
+              {option}
+            </Chip>
+          ))}
+        </div>
+      )}
+
+      <ul className={`${filter ? "mt-8" : "mt-11"} flex max-w-5xl flex-col gap-2.5`}>
         {items.map((item) => {
-          const href = item.variant === "epoch" ? null : item.href;
+          const shown = !active || active === all || item.category === active;
           const body = (
             <>
               <span className="shrink-0 font-mono text-label font-semibold tabular-nums text-ink-dim">
                 {item.num}
               </span>
               <span className="min-w-[240px] flex-1">
-                <span className="mb-1.5 block text-label font-semibold uppercase text-accent-violet">
+                <span className="mb-1.5 block text-label font-medium uppercase text-ink-dim">
                   {item.tag}
                 </span>
                 <Item className="font-display text-xl font-semibold text-ink">
@@ -68,28 +94,28 @@ export function FlightFallback({
                 </span>
               </span>
               {item.metric && (
-                <span className="basis-full font-mono text-base font-semibold tabular-nums text-accent-cyan sm:basis-auto sm:shrink-0">
-                  {item.metric}
+                <span className="flex basis-full flex-col sm:basis-auto sm:shrink-0 sm:items-end sm:text-right">
+                  <span className="font-mono text-base font-semibold tabular-nums text-ink">
+                    {item.metric}
+                  </span>
+                  {item.metricLabel && (
+                    <span className="mt-0.5 text-xs text-ink-dim sm:max-w-48">
+                      {item.metricLabel}
+                    </span>
+                  )}
                 </span>
               )}
             </>
           );
 
-          const shell =
-            "flex flex-wrap items-baseline gap-x-6 gap-y-3 surface-card px-6 py-5";
-
           return (
-            <li key={item.id}>
-              {href ? (
-                <Link
-                  href={href}
-                  className={`${shell} surface-card-link`}
-                >
-                  {body}
-                </Link>
-              ) : (
-                <div className={shell}>{body}</div>
-              )}
+            <li key={item.id} hidden={!shown}>
+              <Link
+                href={item.href}
+                className="flex flex-wrap items-baseline gap-x-6 gap-y-3 surface-card surface-card-link px-6 py-5"
+              >
+                {body}
+              </Link>
             </li>
           );
         })}

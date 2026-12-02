@@ -11,7 +11,7 @@
  * compact "log" cards. That split is content-driven, so promoting a project in
  * content.ts re-shapes its station automatically.
  */
-import { projects, sections, type Project, type Stat } from "@/data/content";
+import { flightCopy, projects, sections, type Project, type Stat } from "@/data/content";
 import type { FlightFilter, FlightItem } from "@/lib/flight/types";
 
 /**
@@ -36,7 +36,8 @@ export function formatStat(s: Stat): string {
 function headline(p: Project): { metric: string; label: string } | null {
   const first = p.caseStudy.results[0];
   if (!first) return null;
-  return { metric: formatStat(first), label: first.label.toUpperCase() };
+  // Sentence case: the cards uppercase it in CSS, the list shows it as is.
+  return { metric: formatStat(first), label: first.label };
 }
 
 function toItem(p: Project, i: number): FlightItem {
@@ -54,7 +55,7 @@ function toItem(p: Project, i: number): FlightItem {
       // Deep cards are metric-led. Every featured project has structured
       // results today; the prose `result` is a safety net, not a routine path.
       metric: head?.metric ?? p.result,
-      metricLabel: head?.label ?? "OUTCOME",
+      metricLabel: head?.label ?? "Outcome",
       description: p.description,
       href,
       meta: [p.client, p.year].filter(Boolean).join(" · "),
@@ -70,6 +71,7 @@ function toItem(p: Project, i: number): FlightItem {
     tag: p.category.toUpperCase(),
     title: p.title,
     metric: head?.metric,
+    metricLabel: head?.label,
     description: p.description,
     href,
     category: p.category,
@@ -83,13 +85,13 @@ export const workFlightItems: FlightItem[] = projects.map(toItem);
 /** Category filter — reuses the page's existing filter vocabulary. */
 export const workFlightFilter: FlightFilter = {
   options: sections.workPage.filters,
-  label: "Filter projects by category",
+  label: flightCopy.filterLabel,
 };
 
 export const workFlightCopy = {
   eyebrow: sections.workPage.eyebrow,
-  /** Two lines; the second gets the iridescent gradient treatment. */
-  headline: [`${projects.length} systems, shipped.`, "Fly through them."],
+  /** Two lines; the second is set in ink-dim (FL-11: no gradient text). */
+  headline: [`${projects.length} systems, shipped.`, flightCopy.headlineTail],
   indexEyebrow: `ALL ${projects.length} PROJECTS`,
   indexHeading: sections.workPage.heading,
   indexBlurb: sections.workPage.subheading,

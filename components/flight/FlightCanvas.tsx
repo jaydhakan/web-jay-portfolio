@@ -90,7 +90,8 @@ export function FlightCanvas({
       <canvas
         ref={canvasRef}
         aria-hidden
-        className="absolute inset-0 z-0 block size-full"
+        // Fades in over the nebula on the engine's first frame (FL-10).
+        className="absolute inset-0 z-0 block size-full opacity-0 transition-opacity duration-(--duration-ui) ease-out"
       />
       {debug && (
         <div

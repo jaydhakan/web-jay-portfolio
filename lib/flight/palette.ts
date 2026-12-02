@@ -13,7 +13,7 @@ import { rgb } from "@/lib/tokens";
 
 /** --accent — electric indigo, the near end of the beacon ramp. */
 export const ACCENT = rgb("accent");
-/** --accent-violet — duotone middle stop (path ribbon, epoch cards). */
+/** --accent-violet — duotone middle stop (path ribbon). */
 export const VIOLET = rgb("accentViolet");
 /** --accent-cyan — duotone far stop (reticle, lock-on, tether dot). */
 export const CYAN = rgb("accentCyan");

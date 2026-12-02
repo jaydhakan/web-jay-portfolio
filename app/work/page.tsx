@@ -29,16 +29,17 @@ export default function WorkPage() {
         headingLevel="p"
         filter={workFlightFilter}
         fallbackId="work-index"
-        />
+      />
 
       <div className="flight-index relative z-10 bg-gradient-to-b from-transparent to-canvas to-[14%] pt-28 min-[680px]:pt-[22vh]">
         <FlightFallback
           id="work-index"
-        items={workFlightItems}
-        eyebrow={workFlightCopy.indexEyebrow}
+          items={workFlightItems}
+          eyebrow={workFlightCopy.indexEyebrow}
           heading={workFlightCopy.indexHeading}
           headingLevel="h1"
           blurb={workFlightCopy.indexBlurb}
+          filter={workFlightFilter}
         />
       </div>
 

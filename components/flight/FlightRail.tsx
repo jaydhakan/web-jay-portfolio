@@ -1,6 +1,7 @@
 "use client";
 
 import type { FlightItem } from "@/lib/flight/types";
+import { flightCopy } from "@/data/content";
 
 /**
  * Station navigation rail.
@@ -31,11 +32,15 @@ export function FlightRail({
           type="button"
           data-flight-rail={i}
           onClick={() => onJump(i)}
-          aria-label={`Fly to station ${i + 1}: ${item.title}`}
+          aria-label={`${flightCopy.railLabel} ${i + 1}: ${item.title}`}
           title={item.title}
-          className="flex cursor-pointer items-center justify-end gap-2.5 border-none bg-transparent py-2.5 pl-4 font-mono text-label font-semibold tracking-[0.14em] text-ink-dim transition-colors duration-300 hover:text-accent-cyan focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          className="group flex cursor-pointer items-center justify-end gap-2.5 border-none bg-transparent py-2.5 pl-4 font-mono text-label font-semibold text-ink-dim transition-colors duration-(--duration-hover) hover:text-ink"
         >
-          <span className="opacity-0 transition-opacity duration-300">{item.num}</span>
+          {/* Hidden at rest; the engine pins it on for the active station, and
+              hover/focus reveal it for any station (FL-14). */}
+          <span className="opacity-0 transition-opacity duration-(--duration-hover) group-hover:opacity-100 group-focus-visible:opacity-100">
+            {item.num}
+          </span>
           <span className="block h-0.5 w-10 origin-right scale-x-[0.4] rounded-sm bg-current transition-transform duration-[350ms] ease-out-expo" />
         </button>
       ))}
