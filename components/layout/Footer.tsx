@@ -5,14 +5,9 @@ import { GitHubIcon, LinkedInIcon, UpworkIcon, WhatsAppIcon } from "@/components
 import { IconButton } from "@/components/ui/IconButton";
 import { NavLink } from "@/components/ui/NavLink";
 import { AvailabilityBadge } from "@/components/ui/AvailabilityBadge";
-import { notesCopy, siteConfig, profile, privacyPolicy, termsOfUse } from "@/data/content";
+import { nav, notesCopy, siteConfig, profile, privacyPolicy, termsOfUse, uiCopy } from "@/data/content";
 
-const baseFooterNav = [
-  { label: "Work", href: "/work" },
-  { label: "About", href: "/about" },
-  { label: "Services", href: "/services" },
-  { label: "Contact", href: "/contact" },
-];
+const baseFooterNav = nav.links;
 
 /** Legal pages appear here only once published (data/content.ts). */
 const legalNav = [
@@ -54,7 +49,7 @@ export function Footer({ showNotes = false }: { showNotes?: boolean }) {
                 height={32}
                 className="size-8 rounded-full object-cover ring-1 ring-line-control"
               />
-              <span className="text-sm font-semibold text-ink">Jay Dhakan</span>
+              <span className="text-sm font-semibold text-ink">{siteConfig.name}</span>
             </Link>
             <p className="mt-4 text-sm leading-relaxed text-ink-dim">
               {siteConfig.role}. {profile.location}.
@@ -63,26 +58,26 @@ export function Footer({ showNotes = false }: { showNotes?: boolean }) {
               {siteConfig.email}
             </NavLink>
             <div className="mt-6 -ml-2.5 flex items-center gap-1">
-              <IconButton href={siteConfig.githubUrl} external label="GitHub profile">
+              <IconButton href={siteConfig.githubUrl} external label={`${uiCopy.networks.github} ${uiCopy.profileSuffix}`}>
                 <GitHubIcon />
               </IconButton>
-              <IconButton href={siteConfig.linkedinUrl} external label="LinkedIn profile">
+              <IconButton href={siteConfig.linkedinUrl} external label={`${uiCopy.networks.linkedin} ${uiCopy.profileSuffix}`}>
                 <LinkedInIcon />
               </IconButton>
-              <IconButton href={siteConfig.upworkUrl} external label="Upwork profile">
+              <IconButton href={siteConfig.upworkUrl} external label={`${uiCopy.networks.upwork} ${uiCopy.profileSuffix}`}>
                 <UpworkIcon />
               </IconButton>
-              <IconButton href={siteConfig.whatsappUrl} external label="Message on WhatsApp">
+              <IconButton href={siteConfig.whatsappUrl} external label={uiCopy.whatsappLabel}>
                 <WhatsAppIcon />
               </IconButton>
-              <IconButton href={`mailto:${siteConfig.email}`} label={`Email ${siteConfig.email}`}>
+              <IconButton href={`mailto:${siteConfig.email}`} label={`${uiCopy.emailPrefix} ${siteConfig.email}`}>
                 <Mail />
               </IconButton>
             </div>
           </div>
 
           <div className="flex items-start justify-between gap-10 md:justify-end md:gap-16">
-            <nav aria-label="Footer" className="flex flex-col gap-1 md:gap-3">
+            <nav aria-label={nav.footerLabel} className="flex flex-col gap-1 md:gap-3">
               {footerNav.map((link) => (
                 <NavLink key={link.href} href={link.href} className="md:py-1.5">
                   {link.label}
@@ -98,7 +93,7 @@ export function Footer({ showNotes = false }: { showNotes?: boolean }) {
             &copy; {year} {siteConfig.name}. {siteConfig.footerCredit}
           </p>
           {legalNav.length > 0 && (
-            <nav aria-label="Legal" className="-my-2 flex gap-5">
+            <nav aria-label={nav.legalLabel} className="-my-2 flex gap-5">
               {legalNav.map((link) => (
                 <NavLink key={link.href} href={link.href} className="py-2 text-xs">
                   {link.label}

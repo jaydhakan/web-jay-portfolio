@@ -8,15 +8,10 @@ import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { NavLink } from "@/components/ui/NavLink";
-import { notesCopy, profile, siteConfig } from "@/data/content";
+import { nav, notesCopy, profile, siteConfig } from "@/data/content";
 import { cn } from "@/lib/utils";
 
-const baseNavLinks = [
-  { label: "Work", href: "/work" },
-  { label: "About", href: "/about" },
-  { label: "Services", href: "/services" },
-  { label: "Contact", href: "/contact" },
-];
+const baseNavLinks = nav.links;
 
 const notesLink = { label: notesCopy.navLabel, href: "/notes" };
 
@@ -181,11 +176,11 @@ export function Header({ showNotes = false }: { showNotes?: boolean }) {
               className="size-8 rounded-full object-cover ring-1 ring-line-control"
             />
             <span className="text-sm font-semibold text-ink-dim transition-colors duration-(--duration-hover) group-hover:text-ink">
-              Jay Dhakan
+              {siteConfig.name}
             </span>
           </Link>
 
-          <nav aria-label="Primary" className="relative hidden items-center gap-1 md:flex">
+          <nav aria-label={nav.primaryLabel} className="relative hidden items-center gap-1 md:flex">
             {navLinks.map((link, i) => (
               <NavLink
                 key={link.href}
@@ -202,7 +197,7 @@ export function Header({ showNotes = false }: { showNotes?: boolean }) {
             ))}
             <div className="ml-3 flex items-center gap-2">
               <Button href={talkHref} size="sm">
-                Let&apos;s Talk
+                {nav.talk}
               </Button>
             </div>
             <span
@@ -219,7 +214,7 @@ export function Header({ showNotes = false }: { showNotes?: boolean }) {
           <div className="flex items-center gap-2 md:hidden">
             <IconButton
               ref={toggleRef}
-              label={menuOpen ? "Close menu" : "Open menu"}
+              label={menuOpen ? nav.closeMenu : nav.openMenu}
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen((v) => !v)}
               className="-mr-1.5 text-ink"
@@ -235,7 +230,7 @@ export function Header({ showNotes = false }: { showNotes?: boolean }) {
             ref={dialogRef}
             role="dialog"
             aria-modal="true"
-            aria-label="Navigation"
+            aria-label={nav.menuLabel}
             inert={menuExiting}
             className={cn(
               "fixed inset-0 z-(--z-overlay) flex flex-col bg-canvas md:hidden",
@@ -243,11 +238,11 @@ export function Header({ showNotes = false }: { showNotes?: boolean }) {
             )}
           >
             <div className="flex h-16 items-center justify-end px-6">
-              <IconButton label="Close menu" onClick={() => setMenuOpen(false)} className="-mr-1.5 text-ink">
+              <IconButton label={nav.closeMenu} onClick={() => setMenuOpen(false)} className="-mr-1.5 text-ink">
                 <X />
               </IconButton>
             </div>
-            <nav aria-label="Mobile" className="flex flex-1 flex-col justify-center gap-2 px-8 pb-24">
+            <nav aria-label={nav.mobileLabel} className="flex flex-1 flex-col justify-center gap-2 px-8 pb-24">
               {navLinks.map((link) => (
                 <div key={link.href}>
                   <Link
@@ -265,7 +260,7 @@ export function Header({ showNotes = false }: { showNotes?: boolean }) {
               ))}
               <div className="mt-6" onClick={() => setMenuOpen(false)}>
                 <Button href={talkHref} size="lg" withArrow>
-                  Let&apos;s Talk
+                  {nav.talk}
                 </Button>
               </div>
               <div className="mt-10 border-t border-line pt-6">

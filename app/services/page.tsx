@@ -14,7 +14,7 @@ import {
   Zap,
   type LucideIcon,
 } from "lucide-react";
-import { pricing, pricingCopy, sections, seo, services } from "@/data/content";
+import { nav, pricing, pricingCopy, sections, seo, services } from "@/data/content";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Button } from "@/components/ui/Button";
 import { BookingButton } from "@/components/booking/BookingButton";
@@ -42,7 +42,7 @@ const iconMap: Record<string, LucideIcon> = {
 export default function ServicesPage() {
   return (
     <main id="main-content" tabIndex={-1} className="pt-32">
-      <JsonLd data={breadcrumbs([{ name: "Services", path: "/services" }])} />
+      <JsonLd data={breadcrumbs([{ name: nav.pages.services.label, path: nav.pages.services.href }])} />
       {/* Quiet page-wide field echo (E4) so /services speaks the same latent-space
           language as home/about/work. Mostly ambient behind the opaque cards; one
           governed canvas, poster on mobile/RM. (/contact keeps its particle finale

@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Syne, DM_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import { seo, siteConfig } from "@/data/content";
+import { seo, siteConfig, uiCopy } from "@/data/content";
 import { siteUrl } from "@/lib/site";
 import { hasVisibleNotes } from "@/lib/notes";
 import { JsonLd } from "@/lib/json-ld";
@@ -81,7 +81,7 @@ export default function RootLayout({
       <body className="font-body">
         {/* Skip link: first focusable element on every page (a11y spec) */}
         <a href="#main-content" className="skip-link">
-          Skip to content
+          {uiCopy.skipToContent}
         </a>
         <JsonLd data={siteGraph()} />
         <ScrollTriggerLeakCounter />

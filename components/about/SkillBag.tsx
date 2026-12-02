@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { gsap, useGSAP, useExtraPlugins, getDraggable, getFlip } from "@/lib/gsap";
 import { Chip } from "@/components/ui/Chip";
+import { sections } from "@/data/content";
 
 type ToolkitGroup = { group: string; items: string[] };
 
@@ -130,7 +131,7 @@ export function SkillBag({ toolkit }: { toolkit: ToolkitGroup[] }) {
             aria-hidden
             className="pointer-events-none absolute bottom-4 right-6 hidden text-label uppercase text-ink-dim/80 transition-colors duration-(--duration-hover) group-hover:text-ink-dim motion-safe:md:block"
           >
-            drag me
+            {sections.aboutPage.dragHint}
           </span>
         </div>
       ))}

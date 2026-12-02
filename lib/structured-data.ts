@@ -1,4 +1,4 @@
-import { profile, seo, services, siteConfig, type Project } from "@/data/content";
+import { nav, profile, seo, services, siteConfig, type Project } from "@/data/content";
 import { siteUrl } from "@/lib/site";
 
 /**
@@ -66,7 +66,7 @@ export function breadcrumbs(trail: { name: string; path: string }[]) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: [{ name: "Home", path: "" }, ...trail].map((c, i) => ({
+    itemListElement: [{ name: nav.home, path: "" }, ...trail].map((c, i) => ({
       "@type": "ListItem",
       position: i + 1,
       name: c.name,

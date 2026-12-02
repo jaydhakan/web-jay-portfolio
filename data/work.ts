@@ -50,12 +50,12 @@ function toItem(p: Project, i: number): FlightItem {
       variant: "deep",
       id: p.slug,
       num,
-      tag: `${p.category.toUpperCase()} · DEEP DIVE`,
+      tag: `${p.category} · ${flightCopy.deepDiveTag}`.toUpperCase(),
       title: p.title,
       // Deep cards are metric-led. Every featured project has structured
       // results today; the prose `result` is a safety net, not a routine path.
       metric: head?.metric ?? p.result,
-      metricLabel: head?.label ?? "Outcome",
+      metricLabel: head?.label ?? sections.caseStudy.outcomeLabel,
       description: p.description,
       href,
       meta: [p.client, p.year].filter(Boolean).join(" · "),
@@ -91,8 +91,8 @@ export const workFlightFilter: FlightFilter = {
 export const workFlightCopy = {
   eyebrow: sections.workPage.eyebrow,
   /** Two lines; the second is set in ink-dim (FL-11: no gradient text). */
-  headline: [`${projects.length} systems, shipped.`, flightCopy.headlineTail],
-  indexEyebrow: `ALL ${projects.length} PROJECTS`,
+  headline: [`${projects.length} ${flightCopy.headlineCountTail}`, flightCopy.headlineTail],
+  indexEyebrow: `${flightCopy.indexEyebrowPrefix} ${projects.length} ${flightCopy.indexEyebrowSuffix}`,
   indexHeading: sections.workPage.heading,
   indexBlurb: sections.workPage.subheading,
 } as const;

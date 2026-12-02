@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { siteConfig } from "@/data/content";
+import { siteConfig, uiCopy } from "@/data/content";
 
 /**
  * Circular badge (new_plan 6.4). The ring text is static (B4: nothing loops
@@ -18,7 +18,7 @@ export function AvailabilityBadge() {
   return (
     <Link
       href="/contact"
-      aria-label={`${siteConfig.availabilityNote}. Get in touch.`}
+      aria-label={`${siteConfig.availabilityNote}. ${uiCopy.availabilityCta}`}
       className="focus-pill group relative grid size-28 shrink-0 place-items-center rounded-full"
     >
       <svg

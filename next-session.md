@@ -623,7 +623,7 @@ Gates for **every** batch (`plan.md` §5): `npm run lint`, `npm test`, `npm run 
 | **B7: The Flight** | FL-02, FL-05…12, FL-14…19 | B2, Q1 | Runway ≤ n × 55vh; 12 px floor; "View as list" visible; no boot overlay | **DONE** (2026-12-02; /work 12,076 → 8,158 px at 1440) |
 | **B8: Conversion pages** | CV-02…11, CV-14…17, CV-19, CV-21…29, CV-32, CV-36/37, CV-L1…L3 | B2, Q5, Q6 | Every "Book" opens a calendar; tiers show model + timeline; contact rows ≥44 px | **DONE** (2026-12-02; form errors + ?plan=lead verified without sending) |
 | **B9: Case studies + notes** | CS-R1, CS-04…07, CS-09, CS-13…35, CS-32/33 | B3 | Outcome strip on top; next-project thumb filled; notes measure fixed | **DONE** (2026-12-02) |
-| **B10: Copy + content rules** | All hard-coded strings (FL-18, CS-10/11/12, CV-20, HM-33, about page headings), casing (DS-25, CV-21), copy rewrites (Q7), G-08 | B5, B8 | `grep` for quoted English in `components/**` finds only aria-free tokens |  |
+| **B10: Copy + content rules** | All hard-coded strings (FL-18, CS-10/11/12, CV-20, HM-33, about page headings), casing (DS-25, CV-21), copy rewrites (Q7), G-08 | B5, B8 | `grep` for quoted English in `components/**` finds only aria-free tokens | **DONE** (2026-12-02; copy greps clean) |
 | **B11: Verify + record** | Lighthouse every route, mobile + desktop; 375 / 768 / 1440 / 1920; reduced motion; keyboard-only through /work and /contact; Windows High Contrast spot check; a real mid-range Android | all | Numbers recorded in `plan.md` §7; this file deleted |  |
 
 **Jay-only items (run in parallel):** Q1–Q7 answered 2026-12-01 (§10). Still open (Q8): tier prices and timelines; 3+ FAQ answers; sprint price; project screenshots and diagrams (`plan.md` §3); testimonial photos.
@@ -729,4 +729,10 @@ Gates for **every** batch (`plan.md` §5): `npm run lint`, `npm test`, `npm run 
 - Next-project thumbnail = `MetricCover size="sm" decorative`; CTABanner ends every case study (mobile "Building something similar?" card removed).
 - CS-35 per-project OG alt via `generateImageMetadata`: URL is now `/work/<slug>/opengraph-image/card` (JSON-LD updated), rendered on first request and cached, not prerendered (returns 200 image/png).
 - CS-09 build guard against "[JAY" in published notes; one long-form style (`longformText`); notes `max-w-3xl` + measure on body; neutral draft styling; latent media: `video.captions` → `<track>`, diagrams link to full size. `FlowImage`/`FlowImageCanvas` deleted (no users left).
+
+**B10 (2026-12-02)**
+- Every visible string in app/components now comes from content.ts (new: `nav`, `errorPages`, `uiCopy.*`, `sections.aboutPage.*`, more `flightCopy.*`); breadcrumbs use `nav.pages`; data/work.ts copy moved to `flightCopy`.
+- Sentence case everywhere (buttons, headings, labels, eyebrows stored lowercase and uppercased by CSS, project/note/service/capability titles, categories, contact project types). Role names "AI Lead"/"Team Lead" and engagement names "AI Build"/"AI Lead"/"AI Feasibility Sprint" stay capitalised.
+- No em dashes outside comments; ranges use an en dash with no spaces ("2025–Now", "July 2025–present"). `contentDates` bumped to 2026-12-02.
+- Left on purpose: the canvas "LET'S BUILD" wordmark, the internal email template and subject, a client's own "!" in a testimonial.
 

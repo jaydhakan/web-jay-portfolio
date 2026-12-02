@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { siteConfig } from "@/data/content";
+import { errorPages, siteConfig } from "@/data/content";
 import { Button } from "@/components/ui/Button";
 
 /**
@@ -30,7 +30,7 @@ export default function Error({
       tabIndex={-1}
       className="flex min-h-[80vh] flex-col items-center justify-center px-6 pb-24 pt-32 text-center"
     >
-      <svg viewBox="0 0 48 48" fill="none" role="img" aria-label="Descent diverged" className="size-16 text-accent">
+      <svg viewBox="0 0 48 48" fill="none" role="img" aria-label={errorPages.error.ringLabel} className="size-16 text-accent">
         <circle cx="24" cy="24" r="7" stroke="currentColor" strokeWidth="1.5" />
         <circle cx="24" cy="24" r="14" stroke="currentColor" strokeWidth="1.25" />
         <circle cx="24" cy="24" r="22" stroke="currentColor" strokeWidth="1" />
@@ -38,27 +38,26 @@ export default function Error({
 
       <p className="mt-10 flex items-center justify-center gap-3 text-label font-medium uppercase text-ink-dim">
         <span aria-hidden className="block h-px w-6 bg-accent" />
-        Error / Descent diverged
+        {errorPages.error.eyebrow}
       </p>
 
-      <h1 className="mt-5 max-w-xl font-display text-h1 font-bold text-ink">Something broke on my end.</h1>
+      <h1 className="mt-5 max-w-xl font-display text-h1 font-bold text-ink">{errorPages.error.heading}</h1>
 
       <p className="mt-5 max-w-md text-base leading-relaxed text-ink-dim">
-        That one is on me, not you. Try again, and if it keeps happening, reach
-        out and I&rsquo;ll fix it.
+        {errorPages.error.body}
       </p>
 
       <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
         <Button type="button" size="lg" onClick={() => reset()}>
-          Try again
+          {errorPages.error.retry}
         </Button>
         <Button href="/" variant="secondary" size="lg">
-          Back to home
+          {errorPages.home}
         </Button>
       </div>
 
       <p className="mt-6 text-sm text-ink-dim">
-        Or reach me at{" "}
+        {errorPages.reachMe}{" "}
         <a
           href={`mailto:${siteConfig.email}`}
           className="link-inline"
@@ -69,7 +68,7 @@ export default function Error({
 
       {error.digest && (
         <p className="mt-8 font-mono text-xs text-ink-dim">
-          Reference: {error.digest}
+          {errorPages.error.referencePrefix} {error.digest}
         </p>
       )}
     </main>

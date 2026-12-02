@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
 import { JsonLd } from "@/lib/json-ld";
 import { breadcrumbs } from "@/lib/structured-data";
-import { alsoBuilt, sections, seo } from "@/data/content";
+import { alsoBuilt, nav, sections, seo } from "@/data/content";
 import { workFlightCopy, workFlightFilter, workFlightItems } from "@/data/work";
 import { FlightStage } from "@/components/flight/FlightStage";
 import { FlightFallback } from "@/components/flight/FlightFallback";
@@ -21,7 +21,7 @@ export const metadata: Metadata = pageMetadata({ path: "/work", ...seo.work });
 export default function WorkPage() {
   return (
     <main id="main-content" tabIndex={-1}>
-      <JsonLd data={breadcrumbs([{ name: "Work", path: "/work" }])} />
+      <JsonLd data={breadcrumbs([{ name: nav.pages.work.label, path: nav.pages.work.href }])} />
       <FlightStage
         items={workFlightItems}
         eyebrow={workFlightCopy.eyebrow}

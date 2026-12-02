@@ -40,10 +40,10 @@ export type Service = {
 };
 
 export type ProjectCategory =
-  | "AI Agents & Voice"
-  | "LLM & Document AI"
+  | "AI agents & voice"
+  | "LLM & document AI"
   | "Applied ML"
-  | "Data Infrastructure";
+  | "Data infrastructure";
 
 /** An image in /public. Shown only when the file actually exists. */
 export type MediaImage = {
@@ -168,6 +168,62 @@ export const siteConfig = {
 export const uiCopy = {
   /** sr-only suffix on every link that opens a new tab (CV-31). */
   newTab: "(opens in a new tab)",
+  skipToContent: "Skip to content",
+  /** Icon-button names: "<network> profile" (header, footer, /about, /contact). */
+  profileSuffix: "profile",
+  networks: { github: "GitHub", linkedin: "LinkedIn", upwork: "Upwork", whatsapp: "WhatsApp" },
+  whatsappLabel: "Message on WhatsApp",
+  /** "Email <address>" on the footer mail icon. */
+  emailPrefix: "Email",
+  /** Appended to the availability badge's link name. */
+  availabilityCta: "Get in touch.",
+};
+
+const navPages = {
+  work: { label: "Work", href: "/work" },
+  about: { label: "About", href: "/about" },
+  services: { label: "Services", href: "/services" },
+  contact: { label: "Contact", href: "/contact" },
+};
+
+/** Site navigation: header, mobile menu, footer and breadcrumbs. */
+export const nav = {
+  pages: navPages,
+  /** Header and footer order. */
+  links: [navPages.work, navPages.about, navPages.services, navPages.contact],
+  /** First breadcrumb in the JSON-LD trail. */
+  home: "Home",
+  talk: "Let's talk",
+  openMenu: "Open menu",
+  closeMenu: "Close menu",
+  /** Landmark names. */
+  primaryLabel: "Primary",
+  mobileLabel: "Mobile",
+  menuLabel: "Navigation",
+  footerLabel: "Footer",
+  legalLabel: "Legal",
+};
+
+/** 404 and runtime-error pages. */
+export const errorPages = {
+  reachMe: "Or reach me at",
+  home: "Back to home",
+  notFound: {
+    title: "Page not found",
+    ringLabel: "Off the contour",
+    eyebrow: "404 / Not on the map",
+    heading: "I can’t find that page.",
+    body: "The link is broken or the page moved. Nothing is lost. Let me point you back to solid ground.",
+    secondary: { label: "See my work", href: "/work" },
+  },
+  error: {
+    ringLabel: "Descent diverged",
+    eyebrow: "Error / Descent diverged",
+    heading: "Something broke on my end.",
+    body: "That one is on me, not you. Try again, and if it keeps happening, reach out and I’ll fix it.",
+    retry: "Try again",
+    referencePrefix: "Reference:",
+  },
 };
 
 /** Copy around the Calendly booking (link + label live in siteConfig). */
@@ -192,22 +248,22 @@ export const profile = {
   // First-person, conversational.
   bio: "I'm Jay, an AI Lead and Team Lead with 5+ years of shipping production systems. I architect AI products end to end, from voice agents and LLM pipelines to forecasting and scoring models, and I lead the teams that build them. My rule: every model answers to evidence, every system answers to a metric, and nothing reaches a client until it survives real traffic.",
   skills: [
-    "AI Agents & Voice AI",
-    "LLM, RAG & Document AI",
+    "AI agents & voice AI",
+    "LLM, RAG & document AI",
     "Multi-Agent Systems",
     "Applied ML & Forecasting",
     "AI Architecture",
     "Team Leadership",
     "Python & FastAPI",
-    "Data Infrastructure",
+    "Data infrastructure",
   ],
   photo: "/images/profile/jay.jpg",
   // Grouped toolkit for the /about tactile grid.
   toolkit: [
     { group: "AI & LLM", items: ["OpenAI & Azure OpenAI", "Gemini", "LangChain & LlamaIndex", "Multi-agent systems", "RAG & vector search"] },
-    { group: "Voice & Applied ML", items: ["Streaming STT & TTS", "Document AI & OCR", "LightGBM & XGBoost", "PyTorch & CV"] },
-    { group: "Backend & Data", items: ["Python", "FastAPI", "PostgreSQL & MongoDB", "Redis", "Scrapy"] },
-    { group: "Cloud & Delivery", items: ["AWS, Azure & GCP", "Docker", "CI/CD", "Team leadership"] },
+    { group: "Voice & applied ML", items: ["Streaming STT & TTS", "Document AI & OCR", "LightGBM & XGBoost", "PyTorch & CV"] },
+    { group: "Backend & data", items: ["Python", "FastAPI", "PostgreSQL & MongoDB", "Redis", "Scrapy"] },
+    { group: "Cloud & delivery", items: ["AWS, Azure & GCP", "Docker", "CI/CD", "Team leadership"] },
   ],
 };
 
@@ -293,17 +349,17 @@ export const impact = {
 export const services: Service[] = [
   {
     icon: "Bot",
-    title: "AI Agents & Voice AI",
+    title: "AI agents & voice AI",
     anchor: "agents",
-    projectType: "AI Agent / Voice Agent",
+    projectType: "AI agent / voice agent",
     description:
       "Inbound and outbound voice agents, multi-agent orchestration, and tool-using assistants, with state machines that own the rules and humans who take over when it matters.",
   },
   {
     icon: "MessageSquareText",
-    title: "LLM, RAG & Document AI",
+    title: "LLM, RAG & document AI",
     anchor: "llm-document-ai",
-    projectType: "LLM / RAG / Document AI",
+    projectType: "LLM / RAG / document AI",
     description:
       "Retrieval over your documents, structured extraction from PDFs and scans, and evidence-grounded evaluation, so every answer can be traced to its source.",
   },
@@ -317,23 +373,23 @@ export const services: Service[] = [
   },
   {
     icon: "Globe",
-    title: "AI Products, End to End",
+    title: "AI products, end to end",
     projectType: "AI Product (end to end)",
     description:
       "From architecture to a deployed, multi-tenant product: APIs, auth, billing, dashboards, and the AI features at the core.",
   },
   {
     icon: "Server",
-    title: "AI Team Lead & Architecture",
-    projectType: "AI Lead / Architecture",
+    title: "AI team lead & architecture",
+    projectType: "AI lead / architecture",
     description:
       "I lead the team, own the architecture and code reviews, and run delivery from discovery to production. As a lead embedded in your team or as the team itself.",
   },
   {
     icon: "Database",
-    title: "Data Infrastructure",
+    title: "Data infrastructure",
     anchor: "data",
-    projectType: "Data Pipeline",
+    projectType: "Data pipeline",
     description:
       "Large-scale data pipelines and master-worker crawling fleets that keep AI systems fed with fresh, clean data.",
   },
@@ -355,14 +411,14 @@ export const capabilities: Capability[] = [
   {
     key: "agents",
     serviceAnchor: "agents",
-    title: "AI Agents & Voice AI",
+    title: "AI agents & voice AI",
     blurb:
       "Voice agents that navigate phone trees, sit through hold queues, qualify leads and book appointments, then hand off to a human cleanly.",
   },
   {
     key: "pipelines",
     serviceAnchor: "llm-document-ai",
-    title: "Document AI & Data Foundations",
+    title: "Document AI & data foundations",
     blurb:
       "Pipelines that read tax, legal and financial documents into clean, structured data that every downstream system can trust.",
     metric: { value: "25", label: "document types" },
@@ -378,7 +434,7 @@ export const capabilities: Capability[] = [
   {
     key: "chatbots",
     serviceAnchor: "llm-document-ai",
-    title: "LLM & RAG Systems",
+    title: "LLM & RAG systems",
     blurb:
       "Assistants and agents grounded in your documents, with citation checks so answers stay traceable to their sources.",
   },
@@ -392,11 +448,11 @@ export const projects: Project[] = [
     slug: "bobihealth-maternal-health-ai",
     datePublished: "2026-11-30",
     dateModified: "2026-12-01", // testimonial added
-    title: "Maternal Health AI Platform",
+    title: "Maternal health AI platform",
     client: "BobiHealth",
-    industry: "Maternal Health",
+    industry: "Maternal health",
     year: "2025–Now",
-    category: "AI Agents & Voice",
+    category: "AI agents & voice",
     featured: true,
     description:
       "The Python backend and AI companion behind BobiHealth's pregnancy and postpartum app: a safety-first chat and voice assistant built on the mother's own health data.",
@@ -405,7 +461,7 @@ export const projects: Project[] = [
     coverImage: "/images/projects/bobihealth-maternal-health-ai.png",
     caseStudy: {
       role: "AI Lead",
-      timeline: "July 2025 – present",
+      timeline: "July 2025–present",
       problem: [
         "BobiHealth's app helps expecting and new mothers, including high-risk and underserved pregnancies, track vitals and get early warning of risk. Between appointments, mothers needed support they could actually talk to, and care teams needed signals early.",
         "A health companion can't behave like a general chatbot: it has to recognise risk and crisis language, stay inside safe medical boundaries, and act on the mother's real data rather than generic advice.",
@@ -430,10 +486,10 @@ export const projects: Project[] = [
   {
     slug: "travel-agency-ai-platform",
     datePublished: "2026-11-30",
-    title: "Travel Agency AI Platform",
+    title: "Travel agency AI platform",
     client: "A global travel agency",
     industry: "Travel",
-    category: "AI Agents & Voice",
+    category: "AI agents & voice",
     featured: true,
     description:
       "Live agent assist, AI call-quality scoring, an inbound voice agent and demand forecasting, built on one shared call-data backbone.",
@@ -472,11 +528,11 @@ export const projects: Project[] = [
   {
     slug: "accounting-legal-ai-suite",
     datePublished: "2026-11-30",
-    title: "AI Suite for an Accounting & Legal SaaS",
+    title: "AI suite for an accounting & legal SaaS",
     client: "A European accounting & legal software company",
-    industry: "Tax, Legal & Compliance",
+    industry: "Tax, legal & compliance",
     year: "2021–Now",
-    category: "LLM & Document AI",
+    category: "LLM & document AI",
     featured: true,
     description:
       "Document AI, compliance screening, tax advisory and a self-improving support system across a family of accounting and legal products.",
@@ -516,10 +572,10 @@ export const projects: Project[] = [
   {
     slug: "insurance-payer-call-agent",
     datePublished: "2026-11-30",
-    title: "Insurance Payer Call Agent",
+    title: "Insurance payer call agent",
     client: "A medical billing provider",
-    industry: "Healthcare Revenue Cycle",
-    category: "AI Agents & Voice",
+    industry: "Healthcare revenue cycle",
+    category: "AI agents & voice",
     featured: true,
     description:
       "An autonomous outbound voice agent that chases denied medical claims with insurers, and hands a human only the part that needs one.",
@@ -557,9 +613,9 @@ export const projects: Project[] = [
   {
     slug: "farm-credit-risk-engine",
     datePublished: "2026-11-30",
-    title: "Farm Credit Risk Engine & Crop AI",
+    title: "Farm credit risk engine & crop AI",
     client: "An agri-fintech platform",
-    industry: "Agriculture & Lending",
+    industry: "Agriculture & lending",
     category: "Applied ML",
     description:
       "Open satellite, soil and climate data turned into a 0–100 credit score for smallholder farms, with ML that maps, identifies and monitors each field.",
@@ -596,10 +652,10 @@ export const projects: Project[] = [
   {
     slug: "voice-booking-feedback-saas",
     datePublished: "2026-11-30",
-    title: "Voice Booking & Feedback SaaS",
+    title: "Voice booking & feedback SaaS",
     client: "A multi-tenant SaaS for service businesses",
-    industry: "Restaurants, Clinics & Salons",
-    category: "AI Agents & Voice",
+    industry: "Restaurants, clinics & salons",
+    category: "AI agents & voice",
     description:
       "Voice agents that take bookings and orders against live availability, and collect post-visit feedback by voice in exchange for loyalty points.",
     tech: ["Python", "FastAPI", "Twilio", "Streaming STT/TTS", "PostgreSQL", "Redis"],
@@ -634,11 +690,11 @@ export const projects: Project[] = [
   {
     slug: "no-code-ai-agent-builder",
     datePublished: "2026-11-30",
-    title: "No-Code AI Agent Builder",
+    title: "No-code AI agent builder",
     client: "A European accounting & legal software company",
-    industry: "Legal & Accounting",
+    industry: "Legal & accounting",
     year: "2023–24",
-    category: "LLM & Document AI",
+    category: "LLM & document AI",
     description:
       "A platform where firms configure their own chat, document and assistant agents, with shared RAG over their documents, web search and code execution.",
     tech: ["Python", "Flask", "LlamaIndex", "LangChain", "Azure OpenAI", "Gemini", "Pinecone", "GCP"],
@@ -674,11 +730,11 @@ export const projects: Project[] = [
   {
     slug: "ai-seo-content-saas",
     datePublished: "2026-11-30",
-    title: "AI SEO Content SaaS",
+    title: "AI SEO content SaaS",
     client: "A UK digital marketing agency",
-    industry: "Marketing Technology",
+    industry: "Marketing technology",
     year: "2024",
-    category: "LLM & Document AI",
+    category: "LLM & document AI",
     description:
       "A subscription SaaS that turns a keyword into a researched, SEO-scored article and publishes it on schedule.",
     tech: ["Python", "OpenAI GPT-4o", "Node.js", "React", "MongoDB", "AWS ECS", "Stripe"],
@@ -713,11 +769,11 @@ export const projects: Project[] = [
   {
     slug: "cinqcare-patient-script-agent",
     datePublished: "2026-11-30",
-    title: "Patient Outreach Script Agent",
+    title: "Patient outreach script agent",
     client: "CinqCare",
     industry: "Healthcare",
     year: "2024",
-    category: "AI Agents & Voice",
+    category: "AI agents & voice",
     description:
       "An agent that writes a personalised, culturally aware outreach script for every patient call, straight from the patient's data.",
     tech: ["Python", "FastAPI", "Azure OpenAI", "agency-swarm", "Pinecone", "Cosmos DB", "Tableau"],
@@ -746,10 +802,10 @@ export const projects: Project[] = [
   {
     slug: "childrens-rights-legal-assistant",
     datePublished: "2026-11-30",
-    title: "Children's Rights Legal Assistant",
+    title: "Children's rights legal assistant",
     client: "An international children's-rights NGO",
-    industry: "Legal Aid & NGO",
-    category: "LLM & Document AI",
+    industry: "Legal aid & NGO",
+    category: "LLM & document AI",
     description:
       "A multilingual assistant that explains children's legal rights in child-friendly language, grounded in the law of three countries.",
     tech: ["Python", "Flask", "LlamaIndex", "Azure OpenAI", "Pinecone", "GCP Cloud Run"],
@@ -780,7 +836,7 @@ export const projects: Project[] = [
   {
     slug: "presales-intelligence-engine",
     datePublished: "2026-11-30",
-    title: "Pre-Sales Intelligence Engine",
+    title: "Pre-sales intelligence engine",
     client: "A B2B sales organisation",
     industry: "Sales",
     category: "Applied ML",
@@ -813,10 +869,10 @@ export const projects: Project[] = [
   {
     slug: "hr-it-operations-agent",
     datePublished: "2026-11-30",
-    title: "HR & IT Operations Agent",
+    title: "HR & IT operations agent",
     client: "An internal operations team",
-    industry: "Internal Operations",
-    category: "AI Agents & Voice",
+    industry: "Internal operations",
+    category: "AI agents & voice",
     description:
       "A Slack-native agent that answers policy questions from official documents and handles routine HR and IT requests, scoped to each requester's permissions.",
     tech: ["Python", "FastAPI", "pgvector", "OpenAI", "Slack API", "Redis"],
@@ -844,11 +900,11 @@ export const projects: Project[] = [
   {
     slug: "kinetiq-social-video-crawler",
     datePublished: "2026-11-30",
-    title: "Social Video Data Platform",
+    title: "Social video data platform",
     client: "Kinetiq",
-    industry: "Media Analytics",
+    industry: "Media analytics",
     year: "2024–Now",
-    category: "Data Infrastructure",
+    category: "Data infrastructure",
     description:
       "A master-worker crawling fleet collecting new video posts and engagement from Facebook, Instagram, X and TikTok, in production for 5+ years.",
     tech: ["Python", "MongoDB", "AWS S3", "PM2", "Rotating proxies", "Slack/Teams alerts"],
@@ -882,10 +938,10 @@ export const projects: Project[] = [
   {
     slug: "markerr-real-estate-data",
     datePublished: "2026-11-30",
-    title: "US Real Estate Data Pipeline",
+    title: "US real estate data pipeline",
     client: "Markerr",
-    industry: "Real Estate Analytics",
-    category: "Data Infrastructure",
+    industry: "Real estate analytics",
+    category: "Data infrastructure",
     description:
       "A full-market property data pipeline feeding Markerr's investment analytics, with weekly refreshes and lean infrastructure.",
     tech: ["Python", "Scrapy", "MongoDB", "Flask", "APScheduler", "AWS S3"],
@@ -1043,7 +1099,7 @@ export const techStack: Record<string, TechItem[]> = {
     { name: "Firestore", icon: "firebase" },
     { name: "Cosmos DB" },
   ],
-  "Data Infrastructure": [
+  "Data infrastructure": [
     { name: "Scrapy" },
     { name: "Playwright", icon: "playwright" },
     { name: "APScheduler" },
@@ -1066,11 +1122,11 @@ export const techStack: Record<string, TechItem[]> = {
 
 export const timeline: TimelineEntry[] = [
   {
-    period: "2019-2023",
+    period: "2019–2023",
     title: "B.Tech in AI, Marwadi University",
     description:
       "Bachelor of Technology specialised in Artificial Intelligence. CGPA 8.02.",
-    connections: ["Machine Learning", "Python"],
+    connections: ["Machine learning", "Python"],
   },
   {
     period: "2021",
@@ -1088,17 +1144,17 @@ export const timeline: TimelineEntry[] = [
   },
   {
     period: "2024",
-    title: "Team Lead & Mr Perfectionist Award",
+    title: "Team Lead & Mr Perfectionist award",
     description:
       "Led an eight-person team to beta on an AI content SaaS. Youngest winner of the 2024 award for quality and on-time delivery.",
     connections: ["Leadership", "LLM & RAG", "Delivery"],
   },
   {
-    period: "2025-Now",
+    period: "2025–Now",
     title: "AI Lead",
     description:
       "Leading AI delivery end to end: voice agents, document AI, compliance screening and applied ML for clients in travel, healthcare, finance and agriculture.",
-    connections: ["Leadership", "Machine Learning", "Delivery"],
+    connections: ["Leadership", "Machine learning", "Delivery"],
   },
 ];
 
@@ -1115,24 +1171,31 @@ export const flightCopy = {
   readCaseStudy: "Read the case study",
   /** Rail button name: "Fly to station 3: <title>". */
   railLabel: "Fly to station",
+  /** First headline line: "<n> systems, shipped." */
+  headlineCountTail: "systems, shipped.",
+  /** Deep-card tag suffix (cards uppercase it). */
+  deepDiveTag: "Deep dive",
+  /** List eyebrow: "All <n> projects". */
+  indexEyebrowPrefix: "All",
+  indexEyebrowSuffix: "projects",
 };
 
 export const howIWork = [
   {
     icon: "MessagesSquare",
-    title: "Senior-Led Delivery",
+    title: "Senior-led delivery",
     description:
       "You work with the person who owns the architecture and leads the team, from the first call to production.",
   },
   {
     icon: "ShieldCheck",
-    title: "Full Accountability",
+    title: "Full accountability",
     description:
       "I own outcomes, not tickets. Every system ships with metrics, evaluation and monitoring.",
   },
   {
     icon: "Rocket",
-    title: "Shipped, Not Promised",
+    title: "Shipped, not promised",
     description:
       "I measure success in deployed products and real numbers, not demos.",
   },
@@ -1216,7 +1279,7 @@ export const pricingCopy = {
 export const feasibilitySprint = {
   /** TODO(JAY): fixed fee, e.g. "$2,500". Empty = the whole block stays hidden. */
   price: "",
-  eyebrow: "START SMALL",
+  eyebrow: "Start small",
   name: "AI Feasibility Sprint",
   duration: "1–2 weeks, fixed fee",
   summary:
@@ -1277,11 +1340,11 @@ export const contact = {
     "Let's discuss",
   ],
   projectTypes: [
-    "AI Agent / Voice Agent",
-    "LLM / RAG / Document AI",
+    "AI agent / voice agent",
+    "LLM / RAG / document AI",
     "Applied ML (forecasting, scoring, vision)",
-    "AI Lead / Architecture",
-    "Data Pipeline",
+    "AI lead / architecture",
+    "Data pipeline",
     "AI Product (end to end)",
     "Other",
   ],
@@ -1289,7 +1352,7 @@ export const contact = {
       pre-select a project type. It never pre-fills the budget (CV-05). */
   plans: {
     build: { label: "AI Build" },
-    lead: { label: "AI Lead", projectType: "AI Lead / Architecture" },
+    lead: { label: "AI Lead", projectType: "AI lead / architecture" },
     advisory: { label: "Advisory" },
     sprint: { label: "AI Feasibility Sprint" },
   } as Record<string, { label: string; projectType?: string }>,
@@ -1337,8 +1400,8 @@ export const sections = {
     viewCaseStudy: "Read the case study",
   },
   services: {
-    eyebrow: "WHAT I DO",
-    heading: "AI Systems, End to End",
+    eyebrow: "What I do",
+    heading: "AI systems, end to end",
   },
   capabilities: {
     heading: "What I build",
@@ -1367,12 +1430,12 @@ export const sections = {
   },
   testimonials: {
     heading: "What clients say",
-    caseStudyHeading: "What the Client Said",
+    caseStudyHeading: "What the client said",
     linkedinLabel: "on LinkedIn",
   },
   techStack: {
-    eyebrow: "BUILT WITH",
-    heading: "My Toolkit",
+    eyebrow: "Built with",
+    heading: "My toolkit",
   },
   ctaBanner: {
     heading: "Tell me what you're building.",
@@ -1383,46 +1446,54 @@ export const sections = {
     whatsappLabel: "Message me on WhatsApp",
   },
   workPage: {
-    eyebrow: "ALL PROJECTS",
-    heading: "Work That Speaks For Itself",
+    eyebrow: "All projects",
+    heading: "Work that speaks for itself",
     subheading:
       "AI agents, document AI, applied ML and the data infrastructure behind them.",
-    filters: ["All", "AI Agents & Voice", "LLM & Document AI", "Applied ML", "Data Infrastructure"] as const,
+    filters: ["All", "AI agents & voice", "LLM & document AI", "Applied ML", "Data infrastructure"] as const,
     alsoBuiltHeading: "Also built",
   },
   caseStudy: {
-    backLabel: "All Work",
+    backLabel: "All work",
     nextProject: "Next project",
     viewCaseStudy: "View case study",
-    meta: { client: "Client", timeline: "Timeline", role: "My Role", category: "Category" },
+    meta: { client: "Client", timeline: "Timeline", role: "My role", category: "Category" },
     /** Label of the stat strip under the meta row (CS-R1). */
     outcomeLabel: "Outcome",
     sectionsNavLabel: "Case study sections",
-    ctaLabel: "Start a Similar Project",
+    ctaLabel: "Start a similar project",
     relatedNote: "Read the note",
     openFullSize: "Open full size",
     captionsLabel: "English",
     shareAlt: "Case study share card",
     ogEyebrow: "Case study",
     sections: {
-      problem: "The Problem",
-      approach: "My Approach",
+      problem: "The problem",
+      approach: "My approach",
       architecture: "Architecture",
-      built: "What I Built",
-      demo: "See It in Action",
-      results: "The Results",
+      built: "What I built",
+      demo: "See it in action",
+      results: "The results",
     },
   },
   aboutPage: {
-    eyebrow: "ABOUT ME",
-    heading: "AI Lead. Team Lead. Shipping Machine.",
+    eyebrow: "About me",
+    heading: "AI Lead. Team Lead. Shipping machine.",
     subheading:
       "I'm Jay Dhakan, an AI Lead and Team Lead. I architect AI systems, lead the teams that build them, and stay accountable until they work in production.",
-    storyEyebrow: "HOW I GOT HERE",
+    storyEyebrow: "How I got here",
     platformsLabel: "Find me on",
+    toolkitHeading: "What I work with",
+    howIWorkHeading: "How I work",
+    /** "Portrait of <name>". */
+    portraitAltPrefix: "Portrait of",
+    /** Shown in the photo tile until the photo file exists. */
+    initials: "JD",
+    /** Toolkit hint, desktop + motion only (rendered uppercase). */
+    dragHint: "Drag me",
   },
   servicesPage: {
-    eyebrow: "SERVICES",
+    eyebrow: "Services",
     heading: "How I can help",
     subheading: "Every engagement is scoped on a call. Tell me the problem and I'll propose the right shape and a clear quote.",
     coverageHeading: "What I build",
@@ -1431,7 +1502,7 @@ export const sections = {
     howItStartsHeading: "How it starts",
   },
   contactPage: {
-    eyebrow: "GET IN TOUCH",
+    eyebrow: "Get in touch",
     heading: "Let's build something together",
     subheading: "Tell me what you're building. Send the form, email me, or message me on WhatsApp.",
     finale: {
@@ -1448,11 +1519,11 @@ export const sections = {
 // (Docker builds exclude .git, so these can't be read from history at build.)
 
 export const contentDates: Record<string, string> = {
-  "/": "2026-12-01",
-  "/work": "2026-12-01",
-  "/about": "2026-12-01",
-  "/services": "2026-12-01",
-  "/contact": "2026-12-01",
+  "/": "2026-12-02",
+  "/work": "2026-12-02",
+  "/about": "2026-12-02",
+  "/services": "2026-12-02",
+  "/contact": "2026-12-02",
 };
 
 // ─────────────────────────────────────────────────────────────── Notes ──
@@ -1460,8 +1531,8 @@ export const contentDates: Record<string, string> = {
 
 export const notesCopy = {
   navLabel: "Notes",
-  eyebrow: "NOTES",
-  heading: "How I Think About AI Systems",
+  eyebrow: "Notes",
+  heading: "How I think about AI systems",
   intro:
     "Short write-ups from real projects: the design decision, the tradeoff behind it, and what it bought. Client details stay out; the engineering stays in.",
   readingTime: "min read",
@@ -1490,7 +1561,7 @@ export type LegalPage = {
 
 export const privacyPolicy: LegalPage = {
   published: false,
-  title: "Privacy Policy",
+  title: "Privacy policy",
   description: "What this site collects when you contact or book a call with Jay Dhakan, and what happens to it.",
   updated: "2026-12-01",
   intro:
@@ -1585,7 +1656,7 @@ export const seo = {
       "AI Lead and Team Lead building voice agents, LLM and document-AI systems, and applied ML that ship to production. Based in India, working worldwide.",
   },
   work: {
-    title: "My Work",
+    title: "My work",
     description:
       "Case studies in voice AI, document AI, compliance screening, applied ML and data infrastructure: 100% call QA coverage, 25 document types automated, 20–30× cheaper farm assessments.",
   },
@@ -1600,7 +1671,7 @@ export const seo = {
       "AI builds, an AI lead for your team, and advisory. Voice agents, LLM and document AI, applied ML, scoped on a call.",
   },
   contact: {
-    title: "Start a Project",
+    title: "Start a project",
     description:
       "Tell me what you're building. I reply within 24 hours, by email or WhatsApp.",
   },

@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowRight, Check } from "lucide-react";
-import { projects, sections, testimonials } from "@/data/content";
+import { nav, projects, sections, testimonials } from "@/data/content";
 import { formatStat } from "@/data/work";
 import { publicImageExists } from "@/lib/images";
 import { visibleNotes } from "@/lib/notes";
@@ -94,7 +94,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
         data={[
           caseStudyArticle(project),
           breadcrumbs([
-            { name: "Work", path: "/work" },
+            { name: nav.pages.work.label, path: nav.pages.work.href },
             { name: project.title, path: `/work/${project.slug}` },
           ]),
         ]}

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { siteConfig } from "@/data/content";
+import { errorPages, siteConfig } from "@/data/content";
 import { Button } from "@/components/ui/Button";
 import { LineDraw } from "@/components/motion/LineDraw";
 
 export const metadata: Metadata = {
-  title: "Page not found",
+  title: errorPages.notFound.title,
   robots: { index: false },
 };
 
@@ -26,7 +26,7 @@ export default function NotFound() {
       <LineDraw
         viewBox="0 0 48 48"
         className="size-16 text-accent"
-        ariaLabel="Off the contour"
+        ariaLabel={errorPages.notFound.ringLabel}
       >
         <circle data-draw cx="24" cy="24" r="7" stroke="currentColor" strokeWidth="1.5" fill="none" />
         <circle data-draw cx="24" cy="24" r="14" stroke="currentColor" strokeWidth="1.25" fill="none" />
@@ -35,27 +35,26 @@ export default function NotFound() {
 
       <p className="mt-10 flex items-center justify-center gap-3 text-label font-medium uppercase text-ink-dim">
         <span aria-hidden className="block h-px w-6 bg-accent" />
-        404 / Not on the map
+        {errorPages.notFound.eyebrow}
       </p>
 
-      <h1 className="mt-5 max-w-xl font-display text-h1 font-bold text-ink">I can&rsquo;t find that page.</h1>
+      <h1 className="mt-5 max-w-xl font-display text-h1 font-bold text-ink">{errorPages.notFound.heading}</h1>
 
       <p className="mt-5 max-w-md text-base leading-relaxed text-ink-dim">
-        The link is broken or the page moved. Nothing is lost. Let me point you
-        back to solid ground.
+        {errorPages.notFound.body}
       </p>
 
       <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
         <Button href="/" size="lg">
-          Back to home
+          {errorPages.home}
         </Button>
-        <Button href="/work" variant="secondary" size="lg">
-          See my work
+        <Button href={errorPages.notFound.secondary.href} variant="secondary" size="lg">
+          {errorPages.notFound.secondary.label}
         </Button>
       </div>
 
       <p className="mt-6 text-sm text-ink-dim">
-        Or reach me at{" "}
+        {errorPages.reachMe}{" "}
         <a
           href={`mailto:${siteConfig.email}`}
           className="link-inline"

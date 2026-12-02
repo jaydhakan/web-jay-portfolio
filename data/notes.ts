@@ -40,7 +40,7 @@ export const notes: Note[] = [
   // ───────────────────────────────────────────────────────────────── 1 ──
   {
     slug: "scoring-every-sales-call-with-evidence-backed-llm-grading",
-    title: "Scoring 100% of Sales Calls With Evidence-Backed LLM Grading",
+    title: "Scoring 100% of sales calls with evidence-backed LLM grading",
     description:
       "How a travel agency went from a supervisor sampling under 2% of calls to every call scored on 21 parameters, and why every score has to quote the transcript.",
     published: false,
@@ -114,7 +114,7 @@ export const notes: Note[] = [
   // ───────────────────────────────────────────────────────────────── 2 ──
   {
     slug: "why-the-payer-call-agent-never-gives-up-its-place-in-the-hold-queue",
-    title: "Why the Payer-Call Agent Never Gives Up Its Place in the Hold Queue",
+    title: "Why the payer-call agent never gives up its place in the hold queue",
     description:
       "An outbound voice agent that chases denied medical claims. The design choice that mattered most: treat the queue position as the asset, and hand a human the call instead of hanging up.",
     published: false,
@@ -196,7 +196,7 @@ export const notes: Note[] = [
   // ───────────────────────────────────────────────────────────────── 3 ──
   {
     slug: "gates-not-averages-credit-scoring-for-smallholder-farms",
-    title: "Gates, Not Averages: Credit Scoring for Smallholder Farms",
+    title: "Gates, not averages: credit scoring for smallholder farms",
     description:
       "A 0–100 credit score for two-hectare farms built from open satellite, soil and climate data, and why hard conditions are named gates instead of terms in a weighted sum.",
     published: false,

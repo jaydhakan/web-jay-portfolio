@@ -9,7 +9,7 @@ import {
   ShieldCheck,
   type LucideIcon,
 } from "lucide-react";
-import { howIWork, profile, sections, seo, siteConfig } from "@/data/content";
+import { howIWork, nav, profile, sections, seo, siteConfig, uiCopy } from "@/data/content";
 import { publicImageExists } from "@/lib/images";
 import { blurProps } from "@/lib/blur";
 import { GitHubIcon, LinkedInIcon, UpworkIcon } from "@/components/ui/BrandIcon";
@@ -32,10 +32,10 @@ const howIconMap: Record<string, LucideIcon> = {
 };
 
 const socialLinks = [
-  { label: "GitHub", href: siteConfig.githubUrl, Icon: GitHubIcon },
-  { label: "LinkedIn", href: siteConfig.linkedinUrl, Icon: LinkedInIcon },
+  { label: uiCopy.networks.github, href: siteConfig.githubUrl, Icon: GitHubIcon },
+  { label: uiCopy.networks.linkedin, href: siteConfig.linkedinUrl, Icon: LinkedInIcon },
   ...(siteConfig.upworkUrl
-    ? [{ label: "Upwork", href: siteConfig.upworkUrl, Icon: UpworkIcon }]
+    ? [{ label: uiCopy.networks.upwork, href: siteConfig.upworkUrl, Icon: UpworkIcon }]
     : []),
 ];
 
@@ -44,7 +44,7 @@ export default function AboutPage() {
 
   return (
     <main id="main-content" tabIndex={-1} className="pt-32">
-      <JsonLd data={breadcrumbs([{ name: "About", path: "/about" }])} />
+      <JsonLd data={breadcrumbs([{ name: nav.pages.about.label, path: nav.pages.about.href }])} />
       <div className="mx-auto max-w-7xl px-6">
         <header className="max-w-3xl">
           <SectionLabel>{sections.aboutPage.eyebrow}</SectionLabel>
@@ -62,7 +62,7 @@ export default function AboutPage() {
               // TODO(JAY): drop a real 400x400+ photo at public/images/profile/jay.jpg.
               <Image
                 src={profile.photo}
-                alt={`Portrait of ${profile.name}`}
+                alt={`${sections.aboutPage.portraitAltPrefix} ${profile.name}`}
                 fill
                 sizes="192px"
                 className="object-cover"
@@ -71,7 +71,7 @@ export default function AboutPage() {
             ) : (
               // TODO(JAY): drop a 400x400+ photo at public/images/profile/jay.jpg
               <div className="flex size-full items-center justify-center bg-elevated">
-                <span className="font-display text-h2 font-bold text-accent">JD</span>
+                <span className="font-display text-h2 font-bold text-accent">{sections.aboutPage.initials}</span>
               </div>
             )}
           </div>
@@ -105,7 +105,7 @@ export default function AboutPage() {
         {/* Toolkit — throwable skill bag (V3 P8 / S11): grab, fling, self-heal.
             Plain wrap grid under mobile / touch / reduced motion / no-JS. */}
         <section className="pb-(--section-y)">
-          <h2 className="font-display text-h2 font-bold text-ink">What I Work With</h2>
+          <h2 className="font-display text-h2 font-bold text-ink">{sections.aboutPage.toolkitHeading}</h2>
           <SkillBag toolkit={profile.toolkit} />
         </section>
 
@@ -121,7 +121,7 @@ export default function AboutPage() {
         {/* How I Work — the shared FadeUp. Static items: no hover treatment,
             since they are not interactive and shouldn't look it. */}
         <section className="pb-(--section-y)">
-          <h2 className="font-display text-h2 font-bold text-ink">How I Work</h2>
+          <h2 className="font-display text-h2 font-bold text-ink">{sections.aboutPage.howIWorkHeading}</h2>
           <FadeUp as="ul" stagger className="mt-12 grid gap-10 md:grid-cols-3">
             {howIWork.map((value) => {
               const Icon = howIconMap[value.icon];
@@ -148,7 +148,7 @@ export default function AboutPage() {
             <p className="text-sm font-semibold text-ink">{sections.aboutPage.platformsLabel}</p>
             <div className="flex items-center gap-2">
               {socialLinks.map(({ label, href, Icon }) => (
-                <IconButton key={label} href={href} external label={`${label} profile`}>
+                <IconButton key={label} href={href} external label={`${label} ${uiCopy.profileSuffix}`}>
                   <Icon />
                 </IconButton>
               ))}
