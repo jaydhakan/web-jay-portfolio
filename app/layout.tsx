@@ -15,16 +15,27 @@ import { ScrollTriggerLeakCounter } from "@/components/motion/ScrollTriggerLeakC
 // Loaded as the VARIABLE font (no static `weight` array) so the wght axis is
 // continuous — required for the footer kinetic-weight statement
 // (font-variation-settings). One variable file also replaces five static cuts.
+// Fallback: next/font sizes one Arial fallback from Syne's regular weight
+// (size-adjust 98.47%), but our headings are Syne 600/700, which run 14–23%
+// wider, so text re-wrapped when Syne arrived (lab CLS ~0.3 on home, ~0.1 on
+// /about). "Syne Metric Fallback" in globals.css has one face per weight,
+// calibrated against the real pages.
 const syne = Syne({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-syne",
+  adjustFontFallback: false,
+  fallback: ["Syne Metric Fallback"],
 });
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-dm-sans",
+  // Same metrics next/font computes, but the face in globals.css also lists
+  // Liberation Sans/Arimo, so Linux gets a matched fallback instead of system-ui.
+  adjustFontFallback: false,
+  fallback: ["DM Sans Metric Fallback"],
   weight: ["400", "500", "600"],
 });
 

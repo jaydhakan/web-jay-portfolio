@@ -42,8 +42,11 @@ function HeadlineLine({ text }: { text: string }) {
 }
 export function Hero() {
   return (
-    <section className="relative isolate flex min-h-[100dvh] items-center overflow-hidden">
-      <div className="mx-auto w-full max-w-7xl px-6 pt-16">
+    // Top-aligned, not vertically centred: when the web fonts swap in and the
+    // copy re-wraps, a centred block jumps as a whole (lab CLS ~0.3 on desktop).
+    // Anchored to the top, only the lines below a re-wrapped line can move.
+    <section className="relative isolate flex min-h-[100dvh] items-start overflow-hidden">
+      <div className="mx-auto w-full max-w-7xl px-6 pb-16 pt-28 lg:pt-[clamp(7rem,14vh,10rem)]">
         <div className="hero-parallax">
           <div>
             <p className="anim-rise flex items-center gap-2.5 text-sm font-medium text-positive">

@@ -1,79 +1,73 @@
 "use client";
 
 import { useRef } from "react";
-import { gsap, useGSAP, useExtraPlugins, getSplitText, type ScrollTrigger } from "@/lib/gsap";
+import { gsap, useGSAP, type ScrollTrigger } from "@/lib/gsap";
 import { hex } from "@/lib/tokens";
 
 type TeleprompterProps = {
-  children: React.ReactNode;
+  /** Plain text: it is split into word spans at render time. */
+  children: string;
   className?: string;
   as?: "p" | "div" | "blockquote";
 };
 
 /**
- * Scroll-lit word reveal (catalog #2). Words start dim and light up in sequence
- * tied to scroll progress (scrubbed), resolving to full ink by 40% of the
- * element's travel — a teleprompter for the about statement. Built on SplitText
- * (words, aria:auto so the text stays exposed). Runtime-set dim state under
- * no-preference only; reduced motion / no-JS keep it fully lit and readable (R7).
+ * Scroll-lit word reveal. Words start dim and light up in sequence tied to
+ * scroll progress (scrubbed), fully lit by 40% of the element's travel.
+ *
+ * The words are rendered as spans on the server, so GSAP only changes their
+ * colour. It used to run SplitText after load, and that re-split landed when
+ * the web fonts arrived and registered as a layout shift (~0.19 at 768px).
+ * The dim state is set at runtime under no-preference only; reduced motion and
+ * no-JS keep the text fully lit and readable.
  */
 export function Teleprompter({ children, className, as = "p" }: TeleprompterProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const Tag = as;
-  const ready = useExtraPlugins(); // SplitText loads lazily after mount
+  const words = children.split(/\s+/).filter(Boolean);
 
   useGSAP(
     () => {
-      const SplitText = getSplitText();
-      if (!ready || !SplitText) return;
+      const root = ref.current;
+      if (!root) return;
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        // aria:"none" — the animated span is already aria-hidden and the readable
-        // copy lives in the sr-only span, so SplitText must NOT add an aria-label
-        // (prohibited on <p>) and the dimmed words are out of the a11y/contrast
-        // tree entirely.
-        const split = SplitText.create(ref.current, {
-          type: "words",
-          aria: "none",
-          autoSplit: true,
-          onSplit(self) {
-            // Light words from --ink-dim (~8:1 — readable) up to --ink,
-            // not from near-zero opacity: a sub-contrast dim state fails the a11y
-            // audit even on aria-hidden text. Hex twins (GSAP can't tween oklch).
-            gsap.set(self.words, { color: hex.inkDim });
-            return gsap.to(self.words, {
-              color: hex.ink,
-              ease: "none",
-              stagger: 0.08,
-              // Fully lit by 40% of the element's travel through the
-              // viewport (entering at the bottom to leaving at the top), so
-              // the words are bright while they are still being read.
-              scrollTrigger: {
-                trigger: ref.current,
-                start: "top bottom",
-                end: (st: ScrollTrigger) =>
-                  st.start + 0.4 * (window.innerHeight + (ref.current?.offsetHeight ?? 0)),
-                scrub: true,
-                invalidateOnRefresh: true,
-              },
-            });
+        const targets = root.querySelectorAll<HTMLElement>("[data-word]");
+        // Light words from --ink-dim (~8:1, readable) up to --ink, never from
+        // near-zero opacity. Hex twins because GSAP can't tween oklch.
+        gsap.set(targets, { color: hex.inkDim });
+        gsap.to(targets, {
+          color: hex.ink,
+          ease: "none",
+          stagger: 0.08,
+          scrollTrigger: {
+            trigger: root,
+            start: "top bottom",
+            end: (st: ScrollTrigger) =>
+              st.start + 0.4 * (window.innerHeight + (root.offsetHeight ?? 0)),
+            scrub: true,
+            invalidateOnRefresh: true,
           },
         });
-        return () => split.revert();
       });
+      return () => mm.revert();
     },
-    { scope: ref, dependencies: [ready] },
+    { scope: ref },
   );
 
-  // Accessible copy is the sr-only span (read once, full contrast); the visible
-  // teleprompter is aria-hidden so the scroll-lit dim state never trips contrast
-  // or duplicates for screen readers. No-JS / reduced motion: the aria-hidden
-  // span renders fully lit and static (R7).
+  // The readable copy is the sr-only span (read once, full contrast); the
+  // visible word spans are aria-hidden, so the dim state never trips contrast
+  // checks or duplicates for screen readers.
   return (
     <Tag className={className}>
       <span className="sr-only">{children}</span>
       <span aria-hidden ref={ref}>
-        {children}
+        {words.map((w, i) => (
+          <span key={i} data-word>
+            {w}
+            {i < words.length - 1 ? " " : ""}
+          </span>
+        ))}
       </span>
     </Tag>
   );

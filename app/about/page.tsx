@@ -86,7 +86,7 @@ export default function AboutPage() {
         </div>
 
         {/* Teleprompter bio statement */}
-        <Teleprompter className="mt-14 max-w-4xl font-display text-2xl font-medium leading-snug text-ink">
+        <Teleprompter className="mt-14 max-w-4xl font-body text-2xl font-medium leading-snug tracking-[-0.01em] text-ink">
           {profile.bio}
         </Teleprompter>
 

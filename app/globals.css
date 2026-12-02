@@ -1,5 +1,24 @@
 @import "tailwindcss";
 
+/* Syne's swap fallback, one face per weight band (see app/layout.tsx).
+   size-adjust was calibrated so Arial-metric text (Arial on macOS/Windows,
+   Liberation Sans on Linux) matches Syne's width at that weight on the real
+   pages (median ratio 1.000 after two passes, 2026-12-02); ascent/descent keep
+   Syne's line metrics (0.9249em / 0.2750em) under each size-adjust. 400 is
+   next/font's own value; 800/900 are extrapolated. Re-calibrate if the display
+   font or heading weights change. */
+@font-face { font-family: "Syne Metric Fallback"; src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo"); font-weight: 100 450; size-adjust: 98.47%; ascent-override: 93.93%; descent-override: 27.93%; line-gap-override: 0%; }
+@font-face { font-family: "Syne Metric Fallback"; src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo"); font-weight: 451 550; size-adjust: 105.34%; ascent-override: 87.8%; descent-override: 26.11%; line-gap-override: 0%; }
+@font-face { font-family: "Syne Metric Fallback"; src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo"); font-weight: 551 650; size-adjust: 114.12%; ascent-override: 81.05%; descent-override: 24.1%; line-gap-override: 0%; }
+@font-face { font-family: "Syne Metric Fallback"; src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo"); font-weight: 651 750; size-adjust: 123.31%; ascent-override: 75.01%; descent-override: 22.3%; line-gap-override: 0%; }
+@font-face { font-family: "Syne Metric Fallback"; src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo"); font-weight: 751 850; size-adjust: 132.5%; ascent-override: 69.81%; descent-override: 20.75%; line-gap-override: 0%; }
+@font-face { font-family: "Syne Metric Fallback"; src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo"); font-weight: 851 1000; size-adjust: 141.8%; ascent-override: 65.23%; descent-override: 19.39%; line-gap-override: 0%; }
+/* DM Sans: the same calibration per weight (next/font's single face is 104.53%).
+   Ascent/descent keep DM Sans' 0.9920em / 0.3100em line metrics. */
+@font-face { font-family: "DM Sans Metric Fallback"; src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo"); font-weight: 100 450; size-adjust: 104.28%; ascent-override: 95.13%; descent-override: 29.73%; line-gap-override: 0%; }
+@font-face { font-family: "DM Sans Metric Fallback"; src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo"); font-weight: 451 550; size-adjust: 105.33%; ascent-override: 94.18%; descent-override: 29.44%; line-gap-override: 0%; }
+@font-face { font-family: "DM Sans Metric Fallback"; src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo"); font-weight: 551 1000; size-adjust: 107.69%; ascent-override: 92.12%; descent-override: 28.79%; line-gap-override: 0%; }
+
 /* ---------------------------------------------------------------------------
    Design tokens: OKLCH, dark-only. One source of truth (next-session.md §5).
    Canvases, GSAP, themeColor, the manifest, OG images and emails can't read
