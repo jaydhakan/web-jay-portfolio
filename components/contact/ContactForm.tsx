@@ -3,12 +3,13 @@
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ChevronDown, CircleAlert, CircleCheck } from "lucide-react";
-import { booking, contact, siteConfig } from "@/data/content";
+import { ChevronDown, CircleAlert, CircleCheck, Mail } from "lucide-react";
+import { booking, contact, siteConfig, uiCopy } from "@/data/content";
 import { BookingButton } from "@/components/booking/BookingButton";
 import { Button } from "@/components/ui/Button";
-import { contactSchema, type ContactInput } from "@/lib/contact-schema";
-import { sendContactMessage } from "@/app/actions/contact";
+import { WhatsAppIcon } from "@/components/ui/BrandIcon";
+import { contactSchema, MESSAGE_MIN, type ContactInput } from "@/lib/contact-schema";
+import { sendContactMessage, type ContactErrorCode } from "@/app/actions/contact";
 import { cn } from "@/lib/utils";
 import { track } from "@/lib/analytics";
 
@@ -24,14 +25,6 @@ const fieldClasses =
 const labelClasses = "block text-sm font-medium text-ink";
 const hintClasses = "mt-2 text-xs text-ink-dim";
 
-/** /contact?plan=lead pre-selects the matching budget (read client-side so the
-    page stays static). */
-const planToBudget: Record<string, string> = {
-  build: "Let's discuss",
-  lead: "Let's discuss",
-  advisory: "Under $5k",
-};
-
 /** Inline field error: icon + message, linked via aria-describedby. */
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
@@ -45,9 +38,12 @@ function FieldError({ id, message }: { id: string; message?: string }) {
 
 export function ContactForm() {
   const [isPending, startTransition] = useTransition();
-  const [sent, setSent] = useState(false);
-  const [serverError, setServerError] = useState<string | null>(null);
+  const [sentTo, setSentTo] = useState<string | null>(null);
+  const [serverError, setServerError] = useState<ContactErrorCode | null>(null);
+  const [engagement, setEngagement] = useState<string | undefined>(undefined);
   const successRef = useRef<HTMLDivElement>(null);
+  // Hydration time, for the time-to-submit check (CV-15).
+  const [renderedAt, setRenderedAt] = useState(0);
 
   // onTouched: a field validates the first time the visitor leaves it, then
   // re-validates live as they fix it, so feedback is inline, not a wall of
@@ -57,30 +53,31 @@ export function ContactForm() {
     handleSubmit,
     setValue,
     control,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm<ContactInput>({
     resolver: zodResolver(contactSchema),
     mode: "onTouched",
-    defaultValues: { budget: "", projectType: "", website: "" },
+    defaultValues: { budget: "", projectType: "", hp_ref: "" },
   });
 
-  // Pre-select from ?plan= (budget) and ?type= (project type, from the service
-  // tiles). Client-side, so the page stays static.
+  // ?plan= (from the /services tiers) records the engagement and may pick a
+  // project type; it never touches the budget (CV-05). ?type= (from the
+  // service tiles) picks the project type. Client-side, so the page stays static.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const plan = params.get("plan");
-    const budget = plan ? planToBudget[plan] : undefined;
-    if (budget) setValue("budget", budget);
-    const type = params.get("type");
-    if (type && (contact.projectTypes as readonly string[]).includes(type)) {
-      setValue("projectType", type);
-    }
+    const plan = contact.plans[params.get("plan") ?? ""];
+    const type = params.get("type") ?? plan?.projectType;
+    /* eslint-disable react-hooks/set-state-in-effect -- one-time read after hydration */
+    setRenderedAt(Date.now());
+    if (plan) setEngagement(plan.label);
+    /* eslint-enable react-hooks/set-state-in-effect */
+    if (type && contact.projectTypes.includes(type)) setValue("projectType", type);
   }, [setValue]);
 
   // Move focus to the confirmation so keyboard / screen-reader users land on it.
   useEffect(() => {
-    if (sent) successRef.current?.focus();
-  }, [sent]);
+    if (sentTo) successRef.current?.focus();
+  }, [sentTo]);
 
   const [budget, projectType, message = ""] = useWatch({
     control,
@@ -90,19 +87,26 @@ export function ContactForm() {
   const onSubmit = (data: ContactInput) => {
     setServerError(null);
     startTransition(async () => {
-      const result = await sendContactMessage(data);
+      const result = await sendContactMessage({
+        ...data,
+        engagement,
+        elapsedMs: Date.now() - renderedAt,
+      });
       if (result.ok) {
-        setSent(true);
+        setSentTo(data.email);
         track("contact_sent", { budget: data.budget, type: data.projectType });
       } else {
-        setServerError(result.error);
+        // The form keeps every value, so nothing typed is lost.
+        setServerError(result.code);
       }
     });
   };
 
+  const sending = isPending || isSubmitting;
+
   return (
-    <div className="relative">
-      {sent ? (
+    <div id="contact-form" className="relative scroll-mt-28">
+      {sentTo ? (
           <div
             ref={successRef}
             tabIndex={-1}
@@ -118,10 +122,10 @@ export function ContactForm() {
               className="relative size-14 text-positive motion-safe:animate-[success-pop_0.5s_var(--ease-out-expo)_both]"
             />
             <h2 className="relative mt-5 font-display text-2xl font-semibold text-ink">
-              Message sent!
+              {contact.success.heading}
             </h2>
             <p className="relative mt-2 max-w-sm text-sm leading-relaxed text-ink-dim">
-              {contact.responseTime}. If it&apos;s urgent, reach me at{" "}
+              {contact.success.body.replace("{email}", sentTo)} {contact.success.urgent}{" "}
               <a
                 href={`mailto:${siteConfig.email}`}
                 className="link-inline font-medium"
@@ -141,18 +145,25 @@ export function ContactForm() {
           <form
             onSubmit={handleSubmit(onSubmit)}
             noValidate
-            aria-busy={isPending}
+            aria-busy={sending}
             className="flex flex-col gap-6"
           >
+            {engagement && (
+              <p className="text-sm text-ink-dim">
+                {contact.form.engagementPrefix} <span className="font-medium text-ink">{engagement}</span>
+              </p>
+            )}
             <div className="grid gap-6 sm:grid-cols-2">
               <div>
                 <label htmlFor="contact-name" className={labelClasses}>
-                  Name
+                  {contact.form.name}
                 </label>
                 <input
                   id="contact-name"
                   type="text"
                   autoComplete="name"
+                  autoCapitalize="words"
+                  enterKeyHint="next"
                   required
                   aria-invalid={Boolean(errors.name)}
                   aria-describedby={errors.name ? "contact-name-error" : undefined}
@@ -164,7 +175,7 @@ export function ContactForm() {
 
               <div>
                 <label htmlFor="contact-email" className={labelClasses}>
-                  Email
+                  {contact.form.email}
                 </label>
                 <input
                   id="contact-email"
@@ -172,6 +183,7 @@ export function ContactForm() {
                   inputMode="email"
                   autoComplete="email"
                   autoCapitalize="off"
+                  enterKeyHint="next"
                   spellCheck={false}
                   required
                   aria-invalid={Boolean(errors.email)}
@@ -186,7 +198,7 @@ export function ContactForm() {
             <div className="grid gap-6 sm:grid-cols-2">
               <div>
                 <label htmlFor="contact-budget" className={labelClasses}>
-                  Budget range
+                  {contact.form.budget}
                 </label>
                 {/* appearance-none strips the native arrow, so draw our own —
                     without it the select doesn't read as a select at all. */}
@@ -200,7 +212,7 @@ export function ContactForm() {
                     {...register("budget")}
                   >
                     <option value="" disabled>
-                      Select a range
+                      {contact.form.budgetPlaceholder}
                     </option>
                     {contact.budgetOptions.map((option) => (
                       <option key={option} value={option} className="text-ink">
@@ -218,7 +230,7 @@ export function ContactForm() {
 
               <div>
                 <label htmlFor="contact-type" className={labelClasses}>
-                  Project type
+                  {contact.form.projectType}
                 </label>
                 <div className="relative mt-2">
                   <select
@@ -230,7 +242,7 @@ export function ContactForm() {
                     {...register("projectType")}
                   >
                     <option value="" disabled>
-                      Select a type
+                      {contact.form.projectTypePlaceholder}
                     </option>
                     {contact.projectTypes.map((option) => (
                       <option key={option} value={option} className="text-ink">
@@ -249,55 +261,94 @@ export function ContactForm() {
 
             <div>
               <label htmlFor="contact-message" className={labelClasses}>
-                Message
+                {contact.form.message}
               </label>
               <textarea
                 id="contact-message"
                 rows={5}
                 required
-                placeholder="Tell me about your project: what you're building, the problem it solves, and any timeline constraints."
+                placeholder={contact.form.messagePlaceholder}
                 aria-invalid={Boolean(errors.message)}
                 aria-describedby={errors.message ? "contact-message-error" : "contact-message-hint"}
                 className={cn(fieldClasses, "mt-2 min-h-32 resize-y leading-relaxed")}
                 {...register("message")}
               />
-              {errors.message ? (
-                <FieldError id="contact-message-error" message={errors.message.message} />
-              ) : (
-                // State the requirement up front instead of only erroring on it.
-                <p id="contact-message-hint" className={cn(hintClasses, "flex justify-between gap-4")}>
-                  <span>A couple of sentences is plenty.</span>
-                  <span aria-hidden className={cn("tabular-nums", message.length >= 20 && "text-ink")}>
-                    {message.length < 20 ? `${20 - message.length} more` : "✓"}
-                  </span>
-                </p>
-              )}
+              {/* The requirement is stated up front (CV-07); the counter stays
+                  visible in the error state too. */}
+              <div className="flex items-start justify-between gap-4">
+                {errors.message ? (
+                  <FieldError id="contact-message-error" message={errors.message.message} />
+                ) : (
+                  <p id="contact-message-hint" className={hintClasses}>
+                    {contact.form.messageHint}
+                  </p>
+                )}
+                <span
+                  aria-hidden
+                  className={cn(hintClasses, "shrink-0 tabular-nums", message.length >= MESSAGE_MIN && "text-ink")}
+                >
+                  {message.length < MESSAGE_MIN ? `${MESSAGE_MIN - message.length} ${contact.form.counterMore}` : "✓"}
+                </span>
+              </div>
             </div>
 
-            {/* Honeypot: visually hidden, tab-skipped; bots fill it. */}
+            {/* Honeypot: visually hidden, tab-skipped; bots fill it. The name
+                and the ignore attributes keep autofill and password managers
+                out of it, so a real lead is never dropped (CV-15). */}
             <div aria-hidden className="absolute -left-[9999px] size-px overflow-hidden">
-              <label htmlFor="contact-website">Website</label>
+              <label htmlFor="contact-hp-ref">{contact.form.honeypotLabel}</label>
               <input
-                id="contact-website"
+                id="contact-hp-ref"
                 type="text"
                 tabIndex={-1}
                 autoComplete="off"
-                {...register("website")}
+                data-1p-ignore=""
+                data-lpignore="true"
+                data-bwignore=""
+                data-form-type="other"
+                {...register("hp_ref")}
               />
             </div>
 
             {serverError && (
-              <p role="alert" className="anim-fade flex items-start gap-2 rounded-field border border-err/30 bg-err/[0.06] px-4 py-3 text-sm text-err">
-                <CircleAlert aria-hidden className="mt-0.5 size-(--icon-sm) shrink-0" />
-                {serverError}
-              </p>
+              <div role="alert" className="anim-fade rounded-field border border-err/30 bg-err/[0.06] px-4 py-3 text-sm">
+                <p className="flex items-start gap-2 text-err">
+                  <CircleAlert aria-hidden className="mt-0.5 size-(--icon-sm) shrink-0" />
+                  {contact.errors[serverError]}
+                </p>
+                {serverError === "failed" && (
+                  <>
+                    <p className="mt-2 text-ink-dim">{contact.errors.stillHere}</p>
+                    <p className="mt-1 flex flex-wrap gap-x-5">
+                      <a
+                        href={`mailto:${siteConfig.email}`}
+                        className="link-inline inline-flex min-h-11 items-center gap-2 font-medium"
+                      >
+                        <Mail aria-hidden className="size-(--icon-sm)" />
+                        {contact.errors.emailLabel}
+                      </a>
+                      <a
+                        href={siteConfig.whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="link-inline inline-flex min-h-11 items-center gap-2 font-medium"
+                      >
+                        <WhatsAppIcon className="size-(--icon-sm)" />
+                        {contact.errors.whatsappLabel}
+                        <span className="sr-only"> {uiCopy.newTab}</span>
+                      </a>
+                    </p>
+                  </>
+                )}
+              </div>
             )}
 
-            <Button type="submit" size="lg" className="w-full" loading={isPending}>
+            <Button type="submit" size="lg" className="w-full" loading={sending}>
               {contact.submitLabel}
             </Button>
-            <p className="-mt-2 text-center text-xs text-ink-dim">
-              {contact.responseTime}.
+            {/* Announce the pending state (CV-22). */}
+            <p role="status" className="sr-only">
+              {isPending ? contact.form.sending : ""}
             </p>
           </form>
         )}

@@ -2,16 +2,17 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
 import { JsonLd } from "@/lib/json-ld";
 import { breadcrumbs } from "@/lib/structured-data";
-import { CalendarDays, Clock, Mail, MapPin } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
 import { booking, contact, sections, seo, siteConfig } from "@/data/content";
+import { BookingButton } from "@/components/booking/BookingButton";
 import { BookingInline } from "@/components/booking/BookingInline";
 import { GitHubIcon, LinkedInIcon, UpworkIcon, WhatsAppIcon } from "@/components/ui/BrandIcon";
 import { IconButton } from "@/components/ui/IconButton";
 import { NavLink } from "@/components/ui/NavLink";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { FadeUp } from "@/components/motion/FadeUp";
 import { Spotlight } from "@/components/motion/Spotlight";
 import { ContactForm } from "@/components/contact/ContactForm";
+import { WhatNext } from "@/components/contact/WhatNext";
 import { ParticleFinale } from "@/components/contact/ParticleFinale";
 import { Testimonials } from "@/components/sections/Testimonials";
 
@@ -50,36 +51,34 @@ export default function ContactPage() {
               {siteConfig.isAvailable && (
                 <p className="mt-8 inline-flex items-center gap-2.5 rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium text-positive">
                   <span aria-hidden className="size-2 rounded-full bg-positive" />
-                  {contact.availability}
+                  {siteConfig.availabilityNote}
                 </p>
               )}
 
-              <ul className="mt-10 space-y-5">
-                {siteConfig.bookingUrl && (
-                  <li>
-                    <NavLink href="#book" className="-my-2.5 gap-3.5 font-medium">
-                      <CalendarDays aria-hidden className="size-(--icon-md) text-accent" />
-                      {siteConfig.bookingLabel}
-                    </NavLink>
-                  </li>
-                )}
+              {/* Booking is a co-primary action beside the form (CV-L2). */}
+              {siteConfig.bookingUrl && (
+                <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3">
+                  <p className="text-base text-ink-dim">{booking.prompt}</p>
+                  <BookingButton variant="secondary" />
+                </div>
+              )}
+
+              {/* Rows are 44 px tall (CV-14). The reply time is stated once,
+                  in "What happens next" (CV-28). */}
+              <ul className="mt-8 space-y-1">
                 <li>
-                  <NavLink href={`mailto:${siteConfig.email}`} className="-my-2.5 gap-3.5 font-medium">
+                  <NavLink href={`mailto:${siteConfig.email}`} className="min-h-11 gap-3.5 font-medium">
                     <Mail aria-hidden className="size-(--icon-md) text-accent" />
                     {siteConfig.email}
                   </NavLink>
                 </li>
                 <li>
-                  <NavLink href={siteConfig.whatsappUrl} external className="-my-2.5 gap-3.5 font-medium">
+                  <NavLink href={siteConfig.whatsappUrl} external className="min-h-11 gap-3.5 font-medium">
                     <WhatsAppIcon className="size-(--icon-md) text-accent" />
                     WhatsApp {siteConfig.phone}
                   </NavLink>
                 </li>
-                <li className="flex items-center gap-3.5 text-ink-dim">
-                  <Clock aria-hidden className="size-(--icon-md) text-accent" />
-                  <span className="text-sm">{contact.responseTime}</span>
-                </li>
-                <li className="flex items-center gap-3.5 text-ink-dim">
+                <li className="flex min-h-11 items-center gap-3.5 text-ink-dim">
                   <MapPin aria-hidden className="size-(--icon-md) text-accent" />
                   <span className="text-sm">{contact.location}</span>
                 </li>
@@ -98,6 +97,8 @@ export default function ContactPage() {
           <ContactForm />
         </div>
 
+        <WhatNext heading={contact.whatNextHeading} id="what-next-heading" className="mt-24" />
+
         {siteConfig.bookingUrl && (
           <section id="book" aria-labelledby="book-heading" className="mt-24 scroll-mt-28 border-t border-line pt-14">
             <h2 id="book-heading" className="font-display text-h2 font-bold text-ink">
@@ -108,22 +109,6 @@ export default function ContactPage() {
           </section>
         )}
 
-        {/* "What happens next" — a genuine ordered flow, so the numbers are earned. */}
-        <section className="mt-24 border-t border-line pt-14">
-          <h2 className="font-display text-h2 font-bold text-ink">What happens next</h2>
-          <FadeUp as="ol" stagger className="mt-10 grid gap-8 sm:grid-cols-3">
-            {contact.whatNext.map((step, i) => (
-              <li key={step.title}>
-                <span aria-hidden className="font-mono text-xs tabular-nums text-accent">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-2 font-display text-lg font-semibold text-ink">{step.title}</h3>
-                <p className="mt-2 text-base text-ink-dim">{step.desc}</p>
-              </li>
-            ))}
-          </FadeUp>
-        </section>
-
       </div>
 
       <Testimonials className="mt-24 border-t border-line" />
@@ -133,6 +118,7 @@ export default function ContactPage() {
         <ParticleFinale
           text={sections.contactPage.finale.wordmark}
           tagline={sections.contactPage.finale.tagline}
+          backLabel={sections.contactPage.finale.backToForm}
         />
       </div>
     </main>

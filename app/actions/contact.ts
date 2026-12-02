@@ -1,33 +1,32 @@
 "use server";
 
 import { Resend } from "resend";
-import { contactSchema, type ContactInput } from "@/lib/contact-schema";
+import { contactSchema, screenSubmission, type ContactInput } from "@/lib/contact-schema";
 import { ContactEmail } from "@/emails/ContactEmail";
-import { siteConfig } from "@/data/content";
+import { contact, siteConfig } from "@/data/content";
 
-export type ContactResult =
-  | { ok: true }
-  | { ok: false; error: string };
+/** Error codes map to copy in `contact.errors` (CV-08). */
+export type ContactErrorCode = "invalid" | "tooFast" | "failed";
 
-const FALLBACK_ERROR = `Something went wrong sending your message. Email me directly at ${siteConfig.email}.`;
+export type ContactResult = { ok: true } | { ok: false; code: ContactErrorCode };
 
 export async function sendContactMessage(input: ContactInput): Promise<ContactResult> {
   const parsed = contactSchema.safeParse(input);
-  if (!parsed.success) {
-    return { ok: false, error: "Please check the highlighted fields and try again." };
-  }
+  if (!parsed.success) return { ok: false, code: "invalid" };
 
+  const screen = screenSubmission(parsed.data);
   // Honeypot filled: a bot. Pretend success, send nothing.
-  if (parsed.data.website) {
-    return { ok: true };
-  }
+  if (screen === "spam") return { ok: true };
+  if (screen === "tooFast") return { ok: false, code: "tooFast" };
 
   const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
-    return { ok: false, error: FALLBACK_ERROR };
-  }
+  if (!apiKey) return { ok: false, code: "failed" };
 
   const { name, email, budget, projectType, message } = parsed.data;
+  // Only a known engagement label reaches the subject line.
+  const engagement = Object.values(contact.plans).some((p) => p.label === parsed.data.engagement)
+    ? parsed.data.engagement
+    : undefined;
 
   try {
     const resend = new Resend(apiKey);
@@ -38,14 +37,11 @@ export async function sendContactMessage(input: ContactInput): Promise<ContactRe
       from: process.env.CONTACT_FROM_EMAIL || "Portfolio <onboarding@resend.dev>",
       to: siteConfig.email,
       replyTo: email,
-      subject: `New inquiry from ${name}: ${projectType}`,
-      react: ContactEmail({ name, email, budget, projectType, message }),
+      subject: `New inquiry from ${name}: ${engagement ? `${engagement}, ` : ""}${projectType}`,
+      react: ContactEmail({ name, email, budget, projectType, message, engagement }),
     });
-    if (error) {
-      return { ok: false, error: FALLBACK_ERROR };
-    }
-    return { ok: true };
+    return error ? { ok: false, code: "failed" } : { ok: true };
   } catch {
-    return { ok: false, error: FALLBACK_ERROR };
+    return { ok: false, code: "failed" };
   }
 }

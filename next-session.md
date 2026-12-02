@@ -621,8 +621,8 @@ Gates for **every** batch (`plan.md` §5): `npm run lint`, `npm test`, `npm run 
 | **B5: Home restructure** | §7 home order, HM-21/22/27/28/29…33/39/40/44/46/48…51 | B4, Q2, Q7 | Home ≈6,000 px; booking primary in hero and CTA | **DONE** (2026-12-02; home 10,229 → 6,173 px at 1440, CLS 0) |
 | **B6: Descent Arena** | HM-01…09 | – (parallel with B1–B5) | Canvas idle after the fold; pause toggle; nothing bright behind the H1 | **DONE** (2026-12-02) |
 | **B7: The Flight** | FL-02, FL-05…12, FL-14…19 | B2, Q1 | Runway ≤ n × 55vh; 12 px floor; "View as list" visible; no boot overlay | **DONE** (2026-12-02; /work 12,076 → 8,158 px at 1440) |
-| **B8: Conversion pages** | CV-02…11, CV-14…17, CV-19, CV-21…29, CV-32, CV-36/37, CV-L1…L3 | B2, Q5, Q6 | Every "Book" opens a calendar; tiers show model + timeline; contact rows ≥44 px | |
-| **B9: Case studies + notes** | CS-R1, CS-04…07, CS-09, CS-13…35, CS-32/33 | B3 | Outcome strip on top; next-project thumb filled; notes measure fixed | |
+| **B8: Conversion pages** | CV-02…11, CV-14…17, CV-19, CV-21…29, CV-32, CV-36/37, CV-L1…L3 | B2, Q5, Q6 | Every "Book" opens a calendar; tiers show model + timeline; contact rows ≥44 px | **DONE** (2026-12-02; form errors + ?plan=lead verified without sending) |
+| **B9: Case studies + notes** | CS-R1, CS-04…07, CS-09, CS-13…35, CS-32/33 | B3 | Outcome strip on top; next-project thumb filled; notes measure fixed | **DONE** (2026-12-02) |
 | **B10: Copy + content rules** | All hard-coded strings (FL-18, CS-10/11/12, CV-20, HM-33, about page headings), casing (DS-25, CV-21), copy rewrites (Q7), G-08 | B5, B8 | `grep` for quoted English in `components/**` finds only aria-free tokens |  |
 | **B11: Verify + record** | Lighthouse every route, mobile + desktop; 375 / 768 / 1440 / 1920; reduced motion; keyboard-only through /work and /contact; Windows High Contrast spot check; a real mid-range Android | all | Numbers recorded in `plan.md` §7; this file deleted |  |
 
@@ -716,4 +716,17 @@ Gates for **every** batch (`plan.md` §5): `npm run lint`, `npm test`, `npm run 
 - Active-card glow only (24 px/25%), ignite flash 40 px/500 ms from token colours, ignite at ≥80% on-screen; rail numerals on hover/focus; no cyan/violet in flight UI (canvas only); copy in `flightCopy`.
 - Q1: /about uses the new `components/about/CareerTimeline.tsx` (static vertical timeline, GSAP `scaleY` progress line, static under reduced motion). The `epoch` variant and loss figures are gone.
 - Browser: /work filters one row at 1440, card text legible; /work 375 filters + labels; /about timeline clean. Phones show text metrics (e.g. BobiHealth "AI companion across chat and voice") in mono at 18 px: acceptable, could switch to body font later.
+
+**B8 (2026-12-02)**
+- /services order: What I build → Ways to work together (tiers + "Not sure which fits?" booking row + hidden sprint) → How it starts (`components/contact/WhatNext.tsx`) → FAQ (hidden until answered) → Testimonials → CTA. H1 "How I can help".
+- Tiers: `price` → `model` (a small label, not styled as a price); `fromPrice` / `timeline` render only once set (Q8). Advisory CTA "Ask about advisory" ("Book" only on BookingButton); AI Lead keeps "Most requested" (Q5), CTA "Discuss an AI lead role".
+- Contact: `?plan=` maps to `contact.plans` (engagement sent and whitelisted server-side, may set the project type, never the budget). Server errors return codes → `contact.errors` copy (mailto + WhatsApp, "your message is still here"). Honeypot `hp_ref` with password-manager ignore attrs; a submit under 3 s asks to resend (no silent drop; test added). Empty email → "Enter your email."; "Prefer a call?" booking ghost button by the intro; reply time stated once; finale band has booking + "Back to the form", 40vh on phones.
+- BookingButton: in-flight guard, spinner + `aria-busy` after 300 ms, Calendly prefetch on hover/focus. Popup makes the page `inert`; GDPR banner shown (Q6). Inline calendar 1000 px tall below sm (check on a real phone).
+- Lead browser pass: empty submit focuses Name with 5 inline errors, bad email message, no POST; `?plan=lead` → type "AI Lead / Architecture", budget empty. Success / server-error states not exercised (would send).
+
+**B9 (2026-12-02)**
+- CS-R1 "Outcome" strip under the meta row (≤4 results, or the `result` line). Without a cover file the hero cover box is skipped (it repeated the strip); a real cover is a plain `<Image priority className="ken-burns">`, alt `coverAlt ?? ""`. Lead fix: outcome/results stats top-aligned (`flex-col-reverse justify-end`).
+- Next-project thumbnail = `MetricCover size="sm" decorative`; CTABanner ends every case study (mobile "Building something similar?" card removed).
+- CS-35 per-project OG alt via `generateImageMetadata`: URL is now `/work/<slug>/opengraph-image/card` (JSON-LD updated), rendered on first request and cached, not prerendered (returns 200 image/png).
+- CS-09 build guard against "[JAY" in published notes; one long-form style (`longformText`); notes `max-w-3xl` + measure on body; neutral draft styling; latent media: `video.captions` → `<track>`, diagrams link to full size. `FlowImage`/`FlowImageCanvas` deleted (no users left).
 

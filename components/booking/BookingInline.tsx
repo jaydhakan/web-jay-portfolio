@@ -47,10 +47,12 @@ export function BookingInline() {
 
   return (
     <div className="surface-card mt-10 overflow-hidden">
-      {/* Calendly mounts its iframe in here. Fixed height = no CLS. The light
-          color-scheme matches Calendly's page; with our dark scheme inherited,
-          the browser paints an opaque white canvas around its dark card. */}
-      <div ref={hostRef} className="h-[700px] w-full [color-scheme:light] sm:h-[720px]" />
+      {/* Calendly mounts its iframe in here. Fixed height = no CLS. Phones get
+          the height of Calendly's stacked mobile layout, so the page scrolls,
+          not the iframe (CV-17). The light color-scheme matches Calendly's
+          page; with our dark scheme inherited, the browser paints an opaque
+          white canvas around its dark card. */}
+      <div ref={hostRef} className="h-[1000px] w-full [color-scheme:light] sm:h-[720px]" />
       {status !== "ready" && (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-6 text-center">
           <p className="max-w-sm text-sm text-ink-dim" aria-live="polite">

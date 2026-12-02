@@ -35,6 +35,8 @@ export type Service = {
   description: string;
   /** Tile id on /services; the home bento links to `/services#<anchor>` (HM-39). */
   anchor?: string;
+  /** The /contact project type this tile pre-selects (one of `contact.projectTypes`). */
+  projectType: string;
 };
 
 export type ProjectCategory =
@@ -64,7 +66,8 @@ export type MediaImage = {
 export type ProjectMedia = {
   diagrams?: MediaImage[];
   screenshots?: MediaImage[];
-  video?: { src: string; title: string; poster?: string };
+  /** `captions`: a WebVTT file in /public for a local video (CS-30). */
+  video?: { src: string; title: string; poster?: string; captions?: string };
 };
 
 export type Project = {
@@ -85,6 +88,8 @@ export type Project = {
   tech: string[];
   result: string; // headline outcome for card footer
   coverImage: string;
+  /** What the cover shows, when the file exists. Omit to treat it as decorative. */
+  coverAlt?: string;
   caseStudy: {
     /** Only "AI Lead" or "Team Lead". */
     role: "AI Lead" | "Team Lead";
@@ -175,6 +180,8 @@ export const booking = {
   inlineFailed: "The calendar couldn't load here. You can still book on Calendly.",
   openInNewTab: "Open the booking page",
   afterMessage: "Want to talk sooner?",
+  /** Lead-in beside the booking button on /contact (CV-L2). */
+  prompt: "Prefer a call?",
   closeLabel: "Close the booking calendar",
 };
 
@@ -288,6 +295,7 @@ export const services: Service[] = [
     icon: "Bot",
     title: "AI Agents & Voice AI",
     anchor: "agents",
+    projectType: "AI Agent / Voice Agent",
     description:
       "Inbound and outbound voice agents, multi-agent orchestration, and tool-using assistants, with state machines that own the rules and humans who take over when it matters.",
   },
@@ -295,6 +303,7 @@ export const services: Service[] = [
     icon: "MessageSquareText",
     title: "LLM, RAG & Document AI",
     anchor: "llm-document-ai",
+    projectType: "LLM / RAG / Document AI",
     description:
       "Retrieval over your documents, structured extraction from PDFs and scans, and evidence-grounded evaluation, so every answer can be traced to its source.",
   },
@@ -302,18 +311,21 @@ export const services: Service[] = [
     icon: "Zap",
     title: "Applied ML",
     anchor: "applied-ml",
+    projectType: "Applied ML (forecasting, scoring, vision)",
     description:
       "Forecasting, ranking, risk scoring and computer vision with calibrated outputs, honest baselines, and an abstain path when the model isn't sure.",
   },
   {
     icon: "Globe",
     title: "AI Products, End to End",
+    projectType: "AI Product (end to end)",
     description:
       "From architecture to a deployed, multi-tenant product: APIs, auth, billing, dashboards, and the AI features at the core.",
   },
   {
     icon: "Server",
     title: "AI Team Lead & Architecture",
+    projectType: "AI Lead / Architecture",
     description:
       "I lead the team, own the architecture and code reviews, and run delivery from discovery to production. As a lead embedded in your team or as the team itself.",
   },
@@ -321,6 +333,7 @@ export const services: Service[] = [
     icon: "Database",
     title: "Data Infrastructure",
     anchor: "data",
+    projectType: "Data Pipeline",
     description:
       "Large-scale data pipelines and master-worker crawling fleets that keep AI systems fed with fresh, clean data.",
   },
@@ -1126,15 +1139,18 @@ export const howIWork = [
 ];
 
 // ──────────────────────────────────────────── Services page: ways to work ──
-// No price list: every engagement is scoped on a call. `price` is the
-// commercial model, not an amount. `fromPrice` (optional, e.g. "$4,000") adds
-// a "From …" anchor under it; leave it empty to show no figure.
+// No price list: every engagement is scoped on a call. `model` is the
+// commercial model, shown as a small label (never in the price slot, CV-03).
+// `fromPrice` / `timeline` show only once Jay sets them (Q8). Never invent them.
 
 export type EngagementModel = {
   name: string;
-  price: string;
-  /** TODO(JAY): optional starting price. Empty = no anchor shown. */
+  /** Commercial model ("Fixed scope", "Monthly"): a label, not an amount. */
+  model: string;
+  /** TODO(JAY): starting price, e.g. "$4,000". Empty = no price shown. */
   fromPrice?: string;
+  /** TODO(JAY): one timeline line, e.g. "Typically 4–8 weeks". Empty = hidden. */
+  timeline?: string;
   bestFor: string;
   features: string[];
   cta: { label: string; href: string };
@@ -1145,7 +1161,7 @@ export type EngagementModel = {
 export const pricing: EngagementModel[] = [
   {
     name: "AI Build",
-    price: "Fixed scope",
+    model: "Fixed scope",
     bestFor: "A defined AI product, agent or pipeline, delivered end to end",
     features: [
       "Discovery call and written scope",
@@ -1154,12 +1170,12 @@ export const pricing: EngagementModel[] = [
       "Production deployment and handover",
       "Post-launch support window",
     ],
-    cta: { label: "Discuss a Build", href: "/contact?plan=build" },
+    cta: { label: "Discuss a build", href: "/contact?plan=build" },
     highlighted: false,
   },
   {
     name: "AI Lead",
-    price: "Monthly",
+    model: "Monthly",
     bestFor: "Ongoing AI leadership for your product and team",
     features: [
       "Own your AI architecture and roadmap",
@@ -1168,13 +1184,13 @@ export const pricing: EngagementModel[] = [
       "Hands-on delivery of critical pieces",
       "Evaluation, monitoring and cost control",
     ],
-    cta: { label: "Let's Talk", href: "/contact?plan=lead" },
+    cta: { label: "Discuss an AI lead role", href: "/contact?plan=lead" },
     highlighted: true,
-    badge: "Most Requested",
+    badge: "Most requested",
   },
   {
     name: "Advisory",
-    price: "Per session",
+    model: "Per session",
     bestFor: "A second opinion before you build or scale",
     features: [
       "AI feasibility and approach review",
@@ -1182,13 +1198,16 @@ export const pricing: EngagementModel[] = [
       "Model and vendor selection",
       "Written recommendations",
     ],
-    cta: { label: "Book a Session", href: "/contact?plan=advisory" },
+    cta: { label: "Ask about advisory", href: "/contact?plan=advisory" },
     highlighted: false,
   },
 ];
 
 export const pricingCopy = {
+  heading: "Ways to work together",
   fromPrefix: "From",
+  notSureHeading: "Not sure which fits?",
+  notSureBody: "Book a free 30-minute call and I'll tell you which shape fits your project.",
 };
 
 // ─────────────────────────────────────── Services page: paid first step ──
@@ -1209,7 +1228,7 @@ export const feasibilitySprint = {
     "A fixed quote for the build",
   ],
   creditNote: "The fee is credited in full if we go on to the build.",
-  cta: { label: "Ask About a Sprint", href: "/contact?type=Other" },
+  cta: { label: "Ask about a sprint", href: "/contact?plan=sprint" },
 };
 
 // ───────────────────────────────────────────────────────────────── FAQ ──
@@ -1221,7 +1240,7 @@ export type FaqItem = { q: string; a: string };
 
 export const faq = {
   eyebrow: "FAQ",
-  heading: "Working With Me From India",
+  heading: "Working with me from India",
   items: [
     // e.g. your Calendly hours (5:30 pm – 2:00 am IST) mapped to US ET/PT, UK and AU.
     { q: "Which hours overlap with my team?", a: "" },
@@ -1244,7 +1263,7 @@ export const contact = {
   submitLabel: "Send message",
   responseTime: "I reply within 24 hours",
   location: "Based in India · Available worldwide",
-  availability: "Currently accepting new projects", // shown with pulsing dot
+  whatNextHeading: "What happens next",
   whatNext: [
     { title: "You send the brief", desc: "What you're building, the problem it solves, and any timeline. A WhatsApp message works too." },
     { title: "I reply within 24 hours", desc: "Usually the same day, with first questions or a quick call to align." },
@@ -1252,8 +1271,8 @@ export const contact = {
   ],
   budgetOptions: [
     "Under $5k",
-    "$5k-$15k",
-    "$15k-$50k",
+    "$5k–$15k",
+    "$15k–$50k",
     "$50k+",
     "Let's discuss",
   ],
@@ -1263,8 +1282,49 @@ export const contact = {
     "Applied ML (forecasting, scoring, vision)",
     "AI Lead / Architecture",
     "Data Pipeline",
+    "AI Product (end to end)",
     "Other",
   ],
+  /** ?plan= from /services: the engagement is sent with the message and may
+      pre-select a project type. It never pre-fills the budget (CV-05). */
+  plans: {
+    build: { label: "AI Build" },
+    lead: { label: "AI Lead", projectType: "AI Lead / Architecture" },
+    advisory: { label: "Advisory" },
+    sprint: { label: "AI Feasibility Sprint" },
+  } as Record<string, { label: string; projectType?: string }>,
+  form: {
+    name: "Name",
+    email: "Email",
+    budget: "Budget range",
+    budgetPlaceholder: "Select a range",
+    projectType: "Project type",
+    projectTypePlaceholder: "Select a type",
+    message: "Message",
+    messagePlaceholder:
+      "Tell me about your project: what you're building, the problem it solves, and any timeline constraints.",
+    messageHint: "At least 20 characters. A couple of sentences is plenty.",
+    /** "{n} more" while the message is under the minimum. */
+    counterMore: "more",
+    engagementPrefix: "About:",
+    sending: "Sending your message",
+    honeypotLabel: "Leave this field empty",
+  },
+  success: {
+    heading: "Message sent",
+    /** {email} is replaced with the sender's address (CV-27). */
+    body: "I'll reply to {email} within 24 hours.",
+    urgent: "If it's urgent, email me at",
+  },
+  /** Server error codes from app/actions/contact.ts → copy (CV-08). */
+  errors: {
+    invalid: "Some fields need another look. They're marked above.",
+    tooFast: "That was quick. Check the form and send it again.",
+    failed: "Your message didn't send. That's a problem on my side, not yours.",
+    stillHere: "Your message is still here, so you can try again, or reach me directly:",
+    emailLabel: "Email me",
+    whatsappLabel: "WhatsApp me",
+  },
 };
 
 // ──────────────────────────────────────────────────────────── Section copy ──
@@ -1333,6 +1393,17 @@ export const sections = {
   caseStudy: {
     backLabel: "All Work",
     nextProject: "Next project",
+    viewCaseStudy: "View case study",
+    meta: { client: "Client", timeline: "Timeline", role: "My Role", category: "Category" },
+    /** Label of the stat strip under the meta row (CS-R1). */
+    outcomeLabel: "Outcome",
+    sectionsNavLabel: "Case study sections",
+    ctaLabel: "Start a Similar Project",
+    relatedNote: "Read the note",
+    openFullSize: "Open full size",
+    captionsLabel: "English",
+    shareAlt: "Case study share card",
+    ogEyebrow: "Case study",
     sections: {
       problem: "The Problem",
       approach: "My Approach",
@@ -1352,17 +1423,21 @@ export const sections = {
   },
   servicesPage: {
     eyebrow: "SERVICES",
-    heading: "How We Can Work Together",
+    heading: "How I can help",
     subheading: "Every engagement is scoped on a call. Tell me the problem and I'll propose the right shape and a clear quote.",
-    coverageHeading: "What I Build",
+    coverageHeading: "What I build",
+    /** Visible cue on each service tile (the link name is the tile title). */
+    tileCta: "Start this project",
+    howItStartsHeading: "How it starts",
   },
   contactPage: {
     eyebrow: "GET IN TOUCH",
-    heading: "Let's Build Something Together",
+    heading: "Let's build something together",
     subheading: "Tell me what you're building. Send the form, email me, or message me on WhatsApp.",
     finale: {
       wordmark: "LET'S BUILD",
-      tagline: "Tens of thousands of particles, one idea: ship it.",
+      tagline: "Tell me the problem. You'll get a straight answer on whether AI fits and what it takes.",
+      backToForm: "Back to the form",
     },
   },
 };
@@ -1395,6 +1470,8 @@ export const notesCopy = {
   backLabel: "All notes",
   relatedLabel: "Read the case study",
   draftBanner: "Draft: visible only in local development, never on the live site.",
+  draftLabel: "Draft",
+  shareAlt: "Note share card",
 };
 
 // ─────────────────────────────────────────────────────── Privacy & terms ──

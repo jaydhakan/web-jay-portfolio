@@ -11,9 +11,9 @@ import {
 } from "@react-email/components";
 import type { ContactInput } from "@/lib/contact-schema";
 
-type ContactEmailProps = Omit<ContactInput, "website">;
+type ContactEmailProps = Omit<ContactInput, "hp_ref" | "elapsedMs">;
 
-export function ContactEmail({ name, email, budget, projectType, message }: ContactEmailProps) {
+export function ContactEmail({ name, email, budget, projectType, message, engagement }: ContactEmailProps) {
   return (
     <Html lang="en">
       <Head />
@@ -38,6 +38,11 @@ export function ContactEmail({ name, email, budget, projectType, message }: Cont
             <Text style={rowStyle}>
               <strong>Email:</strong> {email}
             </Text>
+            {engagement && (
+              <Text style={rowStyle}>
+                <strong>Engagement:</strong> {engagement}
+              </Text>
+            )}
             <Text style={rowStyle}>
               <strong>Project type:</strong> {projectType}
             </Text>

@@ -31,11 +31,11 @@ const THEME = {
   primary_color: "4356ee", // --accent-solid
 };
 
-/** Booking URL with the dark theme and without Calendly's cookie banner. */
+/** Booking URL with the dark theme. Calendly's own cookie (GDPR) banner stays
+    on: it sets third-party cookies (Q6, CV-33). */
 export function themedBookingUrl(url: string): string {
   const u = new URL(url);
   for (const [k, v] of Object.entries(THEME)) u.searchParams.set(k, v);
-  u.searchParams.set("hide_gdpr_banner", "1");
   return u.toString();
 }
 
@@ -77,8 +77,9 @@ export function loadCalendly(): Promise<CalendlyApi> {
 /**
  * Opens Calendly's popup and patches its keyboard/screen-reader gaps: the
  * overlay gets dialog semantics, the close "button" (a bare div) becomes a
- * real focusable button that takes initial focus, Escape closes it, and focus
- * returns to the trigger when the popup goes away.
+ * real focusable button that takes initial focus, Escape closes it, the page
+ * behind is `inert` while it is open (CV-32), and focus returns to the trigger
+ * when the popup goes away.
  */
 export function openCalendlyPopup(calendly: CalendlyApi, url: string, opts: { label: string; closeLabel: string; trigger?: HTMLElement | null }) {
   calendly.initPopupWidget({ url: themedBookingUrl(url) });
@@ -88,6 +89,13 @@ export function openCalendlyPopup(calendly: CalendlyApi, url: string, opts: { la
   overlay.setAttribute("role", "dialog");
   overlay.setAttribute("aria-modal", "true");
   overlay.setAttribute("aria-label", opts.label);
+
+  // Make everything beside the popup inert (header, main, footer, skip links),
+  // so neither Tab nor a screen reader's virtual cursor escapes the dialog.
+  const inerted = Array.from(document.body.children).filter(
+    (el): el is HTMLElement => el instanceof HTMLElement && !el.contains(overlay) && !el.inert,
+  );
+  for (const el of inerted) el.inert = true;
 
   const iframe = overlay.querySelector<HTMLIFrameElement>("iframe");
   const close = overlay.querySelector<HTMLElement>(".calendly-popup-close");
@@ -120,6 +128,7 @@ export function openCalendlyPopup(calendly: CalendlyApi, url: string, opts: { la
     if (overlay.isConnected) return;
     mo.disconnect();
     document.removeEventListener("keydown", onKey, true);
+    for (const el of inerted) el.inert = false;
     opts.trigger?.focus();
   });
   mo.observe(overlay.parentNode ?? document.body, { childList: true });

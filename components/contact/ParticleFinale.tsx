@@ -3,6 +3,8 @@
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import { useGovernedCanvas } from "@/lib/webgl-governance";
+import { BookingButton } from "@/components/booking/BookingButton";
+import { Button } from "@/components/ui/Button";
 
 const ParticleFinaleCanvas = dynamic(() => import("./ParticleFinaleCanvas"), { ssr: false });
 
@@ -12,9 +14,10 @@ const ParticleFinaleCanvas = dynamic(() => import("./ParticleFinaleCanvas"), { s
  * from the cursor. The wordmark also ships as a real, visible DOM heading
  * underneath: it is the SSR / a11y / no-JS / reduced-motion / no-WebGL layer,
  * and the particle canvas (desktop + motion + WebGL + in-view only) fades in
- * over it. Lazy, governed, one route.
+ * over it. Lazy, governed, one route. It ends on an action: booking, or back
+ * to the form (CV-16).
  */
-export function ParticleFinale({ text, tagline }: { text: string; tagline: string }) {
+export function ParticleFinale({ text, tagline, backLabel }: { text: string; tagline: string; backLabel: string }) {
   // Scroll-driven set-piece (no cursor dependency) -> "desktop-motion".
   const { ref, show, inView } = useGovernedCanvas<HTMLElement>({
     profile: "desktop-motion",
@@ -35,7 +38,7 @@ export function ParticleFinale({ text, tagline }: { text: string; tagline: strin
   return (
     <section
       ref={ref}
-      className="relative mt-24 flex min-h-[60vh] items-center justify-center overflow-hidden rounded-card border border-line bg-canvas py-20"
+      className="relative mt-24 flex min-h-[40vh] items-center justify-center overflow-hidden rounded-card border border-line bg-canvas py-16 sm:min-h-[60vh] sm:py-20"
     >
       {/* Particle canvas (desktop + motion + WebGL). */}
       {(everShown || show) && (
@@ -59,7 +62,13 @@ export function ParticleFinale({ text, tagline }: { text: string; tagline: strin
         >
           {text}
         </h2>
-        <p className="mt-6 text-base text-ink-dim sm:text-lg">{tagline}</p>
+        <p className="mx-auto mt-6 max-w-xl text-base text-ink-dim sm:text-lg">{tagline}</p>
+        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <BookingButton size="lg" className="w-full sm:w-auto" />
+          <Button href="#contact-form" variant="secondary" size="lg" className="w-full sm:w-auto">
+            {backLabel}
+          </Button>
+        </div>
       </div>
     </section>
   );
