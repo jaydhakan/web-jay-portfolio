@@ -36,11 +36,20 @@ export function CTABanner() {
           <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-ink-dim sm:text-lg">
             {banner.subheading}
           </p>
-          <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <Button href={banner.cta.href} size="lg" withArrow>
-              {banner.cta.label}
-            </Button>
-            <BookingButton variant="secondary" size="lg" />
+          {/* Booking primary, the form secondary (HM-48), as in the hero. */}
+          <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
+            {siteConfig.bookingUrl ? (
+              <>
+                <BookingButton size="lg" className="w-full sm:w-auto" />
+                <Button href={banner.cta.href} variant="secondary" size="lg" className="w-full sm:w-auto">
+                  {banner.cta.label}
+                </Button>
+              </>
+            ) : (
+              <Button href={banner.cta.href} size="lg" withArrow className="w-full sm:w-auto">
+                {banner.cta.label}
+              </Button>
+            )}
           </div>
           <p className="mt-6 text-sm text-ink-dim">
             {banner.altContact}{" "}

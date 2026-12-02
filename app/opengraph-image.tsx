@@ -67,12 +67,12 @@ export default function OpengraphImage() {
           </div>
         </div>
 
-        {/* Name + tagline */}
+        {/* Tagline: the hero H1 grew to the real nouns (HM-49), so 76 px and it may wrap. */}
         <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-          <div style={{ color: INK, fontSize: 120, fontWeight: 800, lineHeight: 1, letterSpacing: -3 }}>
+          <div style={{ color: INK, fontSize: 76, fontWeight: 800, lineHeight: 1.05, letterSpacing: -2 }}>
             {hero.h1Line1}
           </div>
-          <div style={{ color: INK, fontSize: 120, fontWeight: 800, lineHeight: 1.05, letterSpacing: -3 }}>
+          <div style={{ color: INK, fontSize: 76, fontWeight: 800, lineHeight: 1.05, letterSpacing: -2 }}>
             {hero.h1Line2}
           </div>
         </div>

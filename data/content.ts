@@ -33,6 +33,8 @@ export type Service = {
   icon: string; // Lucide icon name, resolved in components
   title: string;
   description: string;
+  /** Tile id on /services; the home bento links to `/services#<anchor>` (HM-39). */
+  anchor?: string;
 };
 
 export type ProjectCategory =
@@ -117,8 +119,8 @@ export type TimelineEntry = {
   period: string;
   title: string;
   description: string;
-  /** Capability tags; a tag shared by two milestones draws a bridge between
-   *  them in the /about flight. Keep labels short and reuse them verbatim. */
+  /** Capability tags, shown as chips on the /about timeline. Keep labels
+   *  short and reuse them verbatim. */
   connections?: string[];
 };
 
@@ -205,18 +207,18 @@ export const profile = {
 // ──────────────────────────────────────────────────────────────────── Hero ──
 
 export const hero = {
-  h1Line1: "I Build AI Systems",
-  h1Line2: "That Actually Ship.",
+  h1Line1: "I build voice agents, document AI and ML",
+  h1Line2: "that run in production.",
   subheading:
     "I help startup founders and CTOs ship voice agents, LLM and document-AI features, and applied ML, then lead the team that runs them in production.",
-  ctaPrimary: { label: "See My Work", href: "/work" },
-  ctaSecondary: { label: "Let's Talk", href: "/contact" },
+  ctaPrimary: { label: "See my work", href: "/work" },
+  ctaSecondary: { label: "Let's talk", href: "/contact" },
   // Credibility proof near the fold. Static, exact-formatted figures.
   proof: [
     { value: "5+", label: "Years shipping production systems" },
-    { value: "100%", label: "Of sales calls QA-scored by AI" },
-    { value: "25", label: "Document types read by AI" },
-    { value: "5K+", label: "Support queries answered by AI" },
+    { value: "100%", label: "Sales calls QA-scored (from ~2%)" },
+    { value: "25", label: "Document types read automatically" },
+    { value: "5K+", label: "Support queries answered" },
   ],
   // Right-side "live system" console. Icon names resolve to lucide components.
   visual: {
@@ -248,9 +250,9 @@ export const arena = {
 // Oversized home impact moment. Each number is bound to the system it came from.
 
 export const impact = {
-  heading: "Numbers That Held Up in Production",
+  heading: "Results from production",
   intro:
-    "Not vanity metrics. Each one came out of a real system I designed, shipped, and kept running under real traffic.",
+    "Each one came out of a real system I designed, shipped, and kept running under real traffic.",
   transform: {
     from: "21d",
     to: 3,
@@ -285,18 +287,21 @@ export const services: Service[] = [
   {
     icon: "Bot",
     title: "AI Agents & Voice AI",
+    anchor: "agents",
     description:
       "Inbound and outbound voice agents, multi-agent orchestration, and tool-using assistants, with state machines that own the rules and humans who take over when it matters.",
   },
   {
     icon: "MessageSquareText",
     title: "LLM, RAG & Document AI",
+    anchor: "llm-document-ai",
     description:
       "Retrieval over your documents, structured extraction from PDFs and scans, and evidence-grounded evaluation, so every answer can be traced to its source.",
   },
   {
     icon: "Zap",
     title: "Applied ML",
+    anchor: "applied-ml",
     description:
       "Forecasting, ranking, risk scoring and computer vision with calibrated outputs, honest baselines, and an abstain path when the model isn't sure.",
   },
@@ -315,6 +320,7 @@ export const services: Service[] = [
   {
     icon: "Database",
     title: "Data Infrastructure",
+    anchor: "data",
     description:
       "Large-scale data pipelines and master-worker crawling fleets that keep AI systems fed with fresh, clean data.",
   },
@@ -325,6 +331,8 @@ export const services: Service[] = [
 
 export type Capability = {
   key: "agents" | "pipelines" | "apis" | "chatbots";
+  /** The matching /services tile (`Service.anchor`); the tile links there. */
+  serviceAnchor: string;
   title: string;
   blurb: string;
   metric?: { value: string; label: string };
@@ -333,12 +341,14 @@ export type Capability = {
 export const capabilities: Capability[] = [
   {
     key: "agents",
+    serviceAnchor: "agents",
     title: "AI Agents & Voice AI",
     blurb:
       "Voice agents that navigate phone trees, sit through hold queues, qualify leads and book appointments, then hand off to a human cleanly.",
   },
   {
     key: "pipelines",
+    serviceAnchor: "llm-document-ai",
     title: "Document AI & Data Foundations",
     blurb:
       "Pipelines that read tax, legal and financial documents into clean, structured data that every downstream system can trust.",
@@ -346,6 +356,7 @@ export const capabilities: Capability[] = [
   },
   {
     key: "apis",
+    serviceAnchor: "applied-ml",
     title: "Applied ML",
     blurb:
       "Forecasting, ranking and risk scoring with calibrated outputs, plus vision models that know when to say \"I don't know\".",
@@ -353,6 +364,7 @@ export const capabilities: Capability[] = [
   },
   {
     key: "chatbots",
+    serviceAnchor: "llm-document-ai",
     title: "LLM & RAG Systems",
     blurb:
       "Assistants and agents grounded in your documents, with citation checks so answers stay traceable to their sources.",
@@ -917,7 +929,7 @@ export const alsoBuilt = [
 // Only names Jay has cleared for public use. Empty list = strip hidden.
 
 export const trustedBy = {
-  label: "Trusted by teams at",
+  label: "Clients",
   names: ["BobiHealth", "CinqCare", "Kinetiq", "Markerr", "Call2Let"],
 };
 
@@ -975,7 +987,7 @@ export const process: ProcessStep[] = [
     step: "03",
     title: "Build",
     description:
-      "Short cycles with working software at every step, measured against the metrics we agreed, so you see the product come alive.",
+      "Short cycles with working software at every step, measured against the metrics we agreed.",
   },
   {
     step: "04",
@@ -1076,6 +1088,21 @@ export const timeline: TimelineEntry[] = [
     connections: ["Leadership", "Machine Learning", "Delivery"],
   },
 ];
+
+// ─────────────────────────────────────────────────────── The Flight (/work) ──
+
+/** Interface copy for the /work flight and its list view (FL-08, FL-18). */
+export const flightCopy = {
+  /** Two lines under the intro eyebrow; the count is filled in by data/work.ts. */
+  headlineTail: "Fly through them.",
+  hint: "Scroll to fly. Use the arrow keys to jump between stations.",
+  skipLink: "Skip the flight and jump to the list",
+  viewAsList: "View as list",
+  filterLabel: "Filter projects by category",
+  readCaseStudy: "Read the case study",
+  /** Rail button name: "Fly to station 3: <title>". */
+  railLabel: "Fly to station",
+};
 
 export const howIWork = [
   {
@@ -1244,19 +1271,20 @@ export const contact = {
 
 export const sections = {
   featuredWork: {
-    eyebrow: "MY WORK",
-    heading: "AI Systems That Moved the Needle",
-    viewAll: { label: "View All Work", href: "/work" },
+    heading: "Selected work",
+    viewAll: { label: "View all work", href: "/work" },
+    /** Visible card cue; the card's link name is the project title (HM-33). */
+    viewCaseStudy: "Read the case study",
   },
   services: {
     eyebrow: "WHAT I DO",
     heading: "AI Systems, End to End",
   },
   capabilities: {
-    heading: "Production AI, End to End",
+    heading: "What I build",
     subheading:
       "From voice agents to calibrated ML models: this is what I design, lead, and ship.",
-    viewAll: { label: "Explore Services", href: "/services" },
+    viewAll: { label: "Explore services", href: "/services" },
     /** Bento proof figures. Real (confirmed by Jay, 2026-12-01, Q4); each
         names the build it comes from in `alsoBuilt`. */
     proof: {
@@ -1274,11 +1302,11 @@ export const sections = {
     },
   },
   process: {
-    eyebrow: "MY PROCESS",
-    heading: "From Idea to Live Product",
+    eyebrow: "Process",
+    heading: "How a project runs",
   },
   testimonials: {
-    heading: "What Clients Say",
+    heading: "What clients say",
     caseStudyHeading: "What the Client Said",
     linkedinLabel: "on LinkedIn",
   },
@@ -1287,9 +1315,10 @@ export const sections = {
     heading: "My Toolkit",
   },
   ctaBanner: {
-    heading: "Have an AI project in mind?",
-    subheading: "Tell me what you're building. I reply within 24 hours.",
-    cta: { label: "Start a Project", href: "/contact" },
+    heading: "Tell me what you're building.",
+    subheading: "I reply within 24 hours.",
+    /** Secondary to the booking button (HM-48). */
+    cta: { label: "Send a message", href: "/contact" },
     altContact: "Or reach me directly at",
     whatsappLabel: "Message me on WhatsApp",
   },

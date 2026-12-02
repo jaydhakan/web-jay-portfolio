@@ -21,13 +21,13 @@ export function ImpactStats() {
         {/* Featured transformation — the signature before -> after. */}
         <FadeUp className="mt-16 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <div className="flex items-end gap-4 font-mono tabular-nums leading-none">
+            <div className="flex items-baseline gap-4 font-mono tabular-nums leading-none">
               <span className="text-stat font-semibold text-ink-dim line-through decoration-ink-dim/40 decoration-[3px]">
                 {impact.transform.from}
               </span>
               <ArrowRight
                 aria-hidden
-                className="mb-2 size-8 shrink-0 text-accent lg:size-10"
+                className="size-8 shrink-0 self-center text-accent lg:size-10"
               />
               <span className="text-mega font-bold text-ink">
                 {impact.transform.to.toFixed(impact.transform.decimals)}

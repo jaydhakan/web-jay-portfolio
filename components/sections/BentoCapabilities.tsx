@@ -150,7 +150,7 @@ function TypingDots() {
 
 /* The wrapper and h3 stay static so the link's ::after anchors to the tile
    <article>; each child is lifted above the SVG motif individually. */
-function CapabilityBody({ cap, href }: { cap: Capability; href: string }) {
+function CapabilityBody({ cap }: { cap: Capability }) {
   const Icon = iconFor[cap.key];
   return (
     <div>
@@ -160,7 +160,7 @@ function CapabilityBody({ cap, href }: { cap: Capability; href: string }) {
       />
       <h3 className="mt-4 font-display text-lg font-semibold text-ink">
         <Link
-          href={href}
+          href={`/services#${cap.serviceAnchor}`}
           className="after:absolute after:inset-0 after:z-10 after:rounded-card after:content-[''] focus-visible:outline-none"
         >
           <span className="relative">{cap.title}</span>
@@ -204,7 +204,7 @@ export function BentoCapabilities() {
           {/* Feature tile — AI agents */}
           <article className={cn(tileBase, tileLinked, "min-h-[20rem] sm:col-span-2 lg:row-span-2")}>
             <AgentGraph />
-            <CapabilityBody cap={agents} href={sections.capabilities.viewAll.href} />
+            <CapabilityBody cap={agents} />
           </article>
 
           {/* Live metric tile. Figures and their source: content.ts sections.capabilities.proof */}
@@ -226,20 +226,20 @@ export function BentoCapabilities() {
           {/* Pipelines */}
           <article className={cn(tileBase, tileLinked, "min-h-[13.5rem]")}>
             <PipelineFlow />
-            <CapabilityBody cap={pipelines} href={sections.capabilities.viewAll.href} />
+            <CapabilityBody cap={pipelines} />
           </article>
 
           {/* APIs */}
           <article className={cn(tileBase, tileLinked, "min-h-[13.5rem]")}>
             <ApiPulse />
-            <CapabilityBody cap={apis} href={sections.capabilities.viewAll.href} />
+            <CapabilityBody cap={apis} />
           </article>
 
           {/* Chatbots — wide footer tile */}
           <article
             className={cn(tileBase, tileLinked, "min-h-[12rem] sm:col-span-2 lg:col-span-4 lg:flex-row lg:items-center lg:justify-between lg:gap-8")}
           >
-            <CapabilityBody cap={chatbots} href={sections.capabilities.viewAll.href} />
+            <CapabilityBody cap={chatbots} />
             <div className="mt-6 flex items-center gap-4 lg:mt-0 lg:shrink-0">
               <div className="flex items-center gap-2 rounded-full bg-canvas px-4 py-2.5 ring-1 ring-line">
                 <TypingDots />

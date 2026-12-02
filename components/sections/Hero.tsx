@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { hero, siteConfig } from "@/data/content";
+import { hero, siteConfig, trustedBy } from "@/data/content";
 import { Button } from "@/components/ui/Button";
 import { BookingButton } from "@/components/booking/BookingButton";
 import { HeroHeadlineKinetic } from "@/components/sections/HeroHeadlineKinetic";
@@ -113,6 +113,24 @@ export function Hero() {
                 </li>
               ))}
             </ul>
+
+            {/* Client names as one quiet line under the proof (HM-21/22: the
+                standalone TrustedBy strip is gone). Plain text, no logos. */}
+            {trustedBy.names.length > 0 && (
+              <div
+                className="anim-rise mt-8 flex max-w-2xl flex-wrap items-baseline gap-x-4 gap-y-2"
+                style={{ animationDelay: "0.18s" }}
+              >
+                <p id="hero-clients" className="text-label font-medium uppercase text-ink-dim">
+                  {trustedBy.label}
+                </p>
+                <ul aria-labelledby="hero-clients" className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium text-ink/70">
+                  {trustedBy.names.map((name) => (
+                    <li key={name}>{name}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         </div>
       </div>

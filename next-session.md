@@ -618,9 +618,9 @@ Gates for **every** batch (`plan.md` §5): `npm run lint`, `npm test`, `npm run 
 | **B2: Primitives** | §6 seven primitives, DS-03/04/12/13/17/20/23/24/27/33/35/36, CV-30/31 | B1 | One focus style; no `ring` focus; inventory reduced to 7 | **DONE** (2026-12-02; browser pass: 8 routes × 3 widths clean, one 2 px outline on every tab stop) |
 | **B3: Type + layout system** | DS-07 (`.surface-card` everywhere), DS-09/10/11, DS-14/16/28/30/31/32/37, G-04, HM-52/53 | B1 | Floor 12 px; ≤11 sizes; one card language | **DONE** (2026-12-02; browser pass clean) |
 | **B4: Motion cut + grammar** | §4 CUT list, FadeUp tune, G-02/G-03, HM-15…19/23/24/26/36/38/41/43/45/47/54/55/57/58, CV-12/13/18/34, CS-02/03/08/20, DS-19, G-06, G-09 | B2, Q3 | ≤8 ScrollTriggers on home; nothing readable waits >0.5 s; no infinite loop beside text | **DONE** (2026-12-02; browser pass: H1 two lines at 1280/1440, routes clean) |
-| **B5: Home restructure** | §7 home order, HM-21/22/27/28/29…33/39/40/44/46/48…51 | B4, Q2, Q7 | Home ≈6,000 px; booking primary in hero and CTA | |
+| **B5: Home restructure** | §7 home order, HM-21/22/27/28/29…33/39/40/44/46/48…51 | B4, Q2, Q7 | Home ≈6,000 px; booking primary in hero and CTA | **DONE** (2026-12-02; home 10,229 → 6,173 px at 1440, CLS 0) |
 | **B6: Descent Arena** | HM-01…09 | – (parallel with B1–B5) | Canvas idle after the fold; pause toggle; nothing bright behind the H1 | **DONE** (2026-12-02) |
-| **B7: The Flight** | FL-02, FL-05…12, FL-14…19 | B2, Q1 | Runway ≤ n × 55vh; 12 px floor; "View as list" visible; no boot overlay | |
+| **B7: The Flight** | FL-02, FL-05…12, FL-14…19 | B2, Q1 | Runway ≤ n × 55vh; 12 px floor; "View as list" visible; no boot overlay | **DONE** (2026-12-02; /work 12,076 → 8,158 px at 1440) |
 | **B8: Conversion pages** | CV-02…11, CV-14…17, CV-19, CV-21…29, CV-32, CV-36/37, CV-L1…L3 | B2, Q5, Q6 | Every "Book" opens a calendar; tiers show model + timeline; contact rows ≥44 px | |
 | **B9: Case studies + notes** | CS-R1, CS-04…07, CS-09, CS-13…35, CS-32/33 | B3 | Outcome strip on top; next-project thumb filled; notes measure fixed | |
 | **B10: Copy + content rules** | All hard-coded strings (FL-18, CS-10/11/12, CV-20, HM-33, about page headings), casing (DS-25, CV-21), copy rewrites (Q7), G-08 | B5, B8 | `grep` for quoted English in `components/**` finds only aria-free tokens |  |
@@ -703,3 +703,17 @@ Gates for **every** batch (`plan.md` §5): `npm run lint`, `npm test`, `npm run 
 - **Footer:** CTA is a plain `text-h2 font-bold` (KineticHeadline rendered it at 500), email plain mono text.
 - **Left for later:** TechStack spotlight (HM-46, B5), WorkReel pin + parallax + `will-change` (B5), bento glow/motif matching (HM-37, B5), Flight internals (B7).
 - **ScrollTriggers on home:** 6 outside the reel (FadeUp ×5: ImpactStats ×2, Bento, TechStack, CTA; Process ×1) + WorkReel up to 10 at ≥768 px (pin + 3 parallaxes × 3 panels). After B5 removes the reel: 6.
+
+**B5 (2026-12-02)**
+- Home order per §7: Hero (client names as one quiet "Clients" line under the proof strip) → Selected work (static 2×2 of all 4 featured, insurance payer included; whole card links, link name = title) → Results → Testimonials → What I build → Process → CTA. WorkReel and TrustedBy deleted (`trustedBy` data kept). TechStack deleted too: /about's SkillBag toolkit already covers it.
+- Copy (Q7): H1 "I build voice agents, document AI and ML" / "that run in production." (3 visual lines at ≥1280 because line 1 is long; reads fine, flagged to Jay). Proof labels, "Selected work", "Results from production", "What I build", "How a project runs", CTA "Tell me what you're building." / "I reply within 24 hours." with booking primary (site-wide CTABanner).
+- HM-39: bento tiles link to `/services#agents|llm-document-ai|applied-ml` (`Service.anchor`). OG card headline 76 px to fit the longer line.
+- Browser: home 6,173 px at 1440, CLS 0 at every width (the `.reel-root` pin is gone), 6 ScrollTriggers.
+
+**B7 (2026-12-02)**
+- `runwayVh(n)` = min(50n + 40, 55n) in `path.ts`: /work 1180vh → 740vh (10,620 → 6,660 px at 900 for 14 items); new path test pins it.
+- HUD fades over the last 5% (`data-flight-hud`), boot overlay + CSS deleted (canvas fades in 200 ms, 1.5 s safety). Filters are `Chip variant="filter"` in one row (the old row was squeezed by `left-1/2 -translate-x-1/2` to 50% width) with a "View as list" secondary button (`data-flight-list="open"` keeps the list visible). The list repeats the filter for phones and shows `metricLabel`.
+- Active-card glow only (24 px/25%), ignite flash 40 px/500 ms from token colours, ignite at ≥80% on-screen; rail numerals on hover/focus; no cyan/violet in flight UI (canvas only); copy in `flightCopy`.
+- Q1: /about uses the new `components/about/CareerTimeline.tsx` (static vertical timeline, GSAP `scaleY` progress line, static under reduced motion). The `epoch` variant and loss figures are gone.
+- Browser: /work filters one row at 1440, card text legible; /work 375 filters + labels; /about timeline clean. Phones show text metrics (e.g. BobiHealth "AI companion across chat and voice") in mono at 18 px: acceptable, could switch to body font later.
+

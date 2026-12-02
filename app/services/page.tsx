@@ -159,8 +159,9 @@ export default function ServicesPage() {
               return (
                 <li
                   key={service.title}
+                  id={service.anchor}
                   className={cn(
-                    "group surface-card surface-card-link flex flex-col overflow-hidden p-7",
+                    "group surface-card surface-card-link flex scroll-mt-28 flex-col overflow-hidden p-7",
                     span,
                   )}
                 >
