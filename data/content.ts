@@ -236,15 +236,6 @@ export const hero = {
     chipTop: { metric: "100%", label: "calls QA-scored" },
     chipBottom: { metric: "5K+", label: "queries answered" },
   },
-  marquee: [
-    "AI Agents",
-    "Voice AI",
-    "LLM & RAG Systems",
-    "Document AI",
-    "Applied ML",
-    "AI Architecture",
-    "Team Leadership",
-  ],
 };
 
 // The Descent Arena's motion toggle (HM-01, WCAG 2.2.2). The label stays fixed;

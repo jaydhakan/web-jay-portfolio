@@ -3,8 +3,6 @@
 import { useEffect } from "react";
 import { siteConfig } from "@/data/content";
 import { Button } from "@/components/ui/Button";
-import { RevealText } from "@/components/motion/RevealText";
-import { LineDraw } from "@/components/motion/LineDraw";
 
 /**
  * Branded runtime-error boundary — "the descent diverged": the optimizer left
@@ -32,28 +30,18 @@ export default function Error({
       tabIndex={-1}
       className="flex min-h-[80vh] flex-col items-center justify-center px-6 pb-24 pt-32 text-center"
     >
-      <LineDraw
-        viewBox="0 0 48 48"
-        className="size-16 text-accent"
-        ariaLabel="Descent diverged"
-      >
-        <circle data-draw cx="24" cy="24" r="7" stroke="currentColor" strokeWidth="1.5" fill="none" />
-        <circle data-draw cx="24" cy="24" r="14" stroke="currentColor" strokeWidth="1.25" fill="none" />
-        <circle data-draw cx="24" cy="24" r="22" stroke="currentColor" strokeWidth="1" fill="none" />
-      </LineDraw>
+      <svg viewBox="0 0 48 48" fill="none" role="img" aria-label="Descent diverged" className="size-16 text-accent">
+        <circle cx="24" cy="24" r="7" stroke="currentColor" strokeWidth="1.5" />
+        <circle cx="24" cy="24" r="14" stroke="currentColor" strokeWidth="1.25" />
+        <circle cx="24" cy="24" r="22" stroke="currentColor" strokeWidth="1" />
+      </svg>
 
       <p className="mt-10 flex items-center justify-center gap-3 text-label font-medium uppercase text-ink-dim">
         <span aria-hidden className="block h-px w-6 bg-accent" />
         Error / Descent diverged
       </p>
 
-      <RevealText
-        as="h1"
-        type="words"
-        className="mt-5 max-w-xl font-display text-h1 font-bold text-ink"
-      >
-        Something broke on my end.
-      </RevealText>
+      <h1 className="mt-5 max-w-xl font-display text-h1 font-bold text-ink">Something broke on my end.</h1>
 
       <p className="mt-5 max-w-md text-base leading-relaxed text-ink-dim">
         That one is on me, not you. Try again, and if it keeps happening, reach

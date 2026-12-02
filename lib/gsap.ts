@@ -8,7 +8,7 @@
  * PERF (Phase 9): only the core + ScrollTrigger + CustomEase are registered
  * eagerly (they drive every scroll reveal and the signature ease, and nothing
  * above the fold needs more). The heavy/specialized plugins — SplitText,
- * DrawSVG, Flip, ScrambleText — were the bulk of the initial GSAP chunk (~1.6s
+ * DrawSVG, Flip, Draggable — were the bulk of the initial GSAP chunk (~1.6s
  * to evaluate on a 4x-CPU phone) and are now lazy-loaded as a single chunk after
  * mount. Consumers read useExtraPlugins() and create their tweens SYNCHRONOUSLY
  * inside useGSAP once it flips true, so the GSAP context still auto-reverts them
@@ -51,15 +51,13 @@ export function loadExtraPlugins(): Promise<void> {
       import("gsap/SplitText"),
       import("gsap/DrawSVGPlugin"),
       import("gsap/Flip"),
-      import("gsap/ScrambleTextPlugin"),
       import("gsap/Draggable"),
       import("gsap/InertiaPlugin"),
-    ]).then(([st, draw, fl, scr, drag, inertia]) => {
+    ]).then(([st, draw, fl, drag, inertia]) => {
       gsap.registerPlugin(
         st.SplitText,
         draw.DrawSVGPlugin,
         fl.Flip,
-        scr.ScrambleTextPlugin,
         drag.Draggable,
         inertia.InertiaPlugin,
       );

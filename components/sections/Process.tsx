@@ -1,13 +1,9 @@
 "use client";
 
 import { useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
+import { gsap, useGSAP } from "@/lib/gsap";
 import { process as processSteps, sections } from "@/data/content";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 /**
  * GSAP-only tree (never mixed with Motion). The connector line draws in and
@@ -30,23 +26,23 @@ export function Process() {
           const { desktop } = context.conditions as { desktop: boolean };
           const fill = desktop ? ".process-fill-h" : ".process-fill-v";
 
-          gsap.set(".process-step", { opacity: 0, y: 28 });
+          gsap.set(".process-step", { opacity: 0, y: 8 });
           gsap.set(fill, desktop ? { scaleX: 0 } : { scaleY: 0 });
 
           const tl = gsap.timeline({
-            scrollTrigger: { trigger: sectionRef.current, start: "top 72%" },
+            scrollTrigger: { trigger: sectionRef.current, start: "top 88%", once: true },
           });
           tl.to(".process-step", {
             opacity: 1,
             y: 0,
-            duration: 0.6,
+            duration: 0.45,
             ease: "power3.out",
-            stagger: 0.12,
+            stagger: 0.06,
           }).to(
             fill,
             desktop
-              ? { scaleX: 1, duration: 1.1, ease: "power3.inOut" }
-              : { scaleY: 1, duration: 1.1, ease: "power3.inOut" },
+              ? { scaleX: 1, duration: 0.6, ease: "power3.inOut" }
+              : { scaleY: 1, duration: 0.6, ease: "power3.inOut" },
             "<0.15",
           );
         },

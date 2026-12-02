@@ -10,7 +10,6 @@ import { hex } from "@/lib/tokens";
 import { Analytics } from "@/components/analytics/Analytics";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { ScrollTriggerLeakCounter } from "@/components/motion/ScrollTriggerLeakCounter";
 
 // Loaded as the VARIABLE font (no static `weight` array) so the wght axis is
@@ -87,7 +86,6 @@ export default function RootLayout({
         <JsonLd data={siteGraph()} />
         <ScrollTriggerLeakCounter />
         <Analytics />
-        <ScrollProgress />
         <Header showNotes={hasVisibleNotes()} />
         {children}
         <Footer showNotes={hasVisibleNotes()} />

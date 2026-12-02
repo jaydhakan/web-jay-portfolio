@@ -107,7 +107,7 @@ export function SkillBag({ toolkit }: { toolkit: ToolkitGroup[] }) {
       {toolkit.map((group) => (
         <div
           key={group.group}
-          className="skill-bag group surface-card overflow-hidden p-7 transition duration-300 ease-out hover:bg-elevated hover:[--card-edge:var(--accent-edge)]"
+          className="skill-bag group surface-card overflow-hidden p-7 transition duration-(--duration-hover) ease-out hover:bg-elevated hover:[--card-edge:var(--accent-edge)]"
         >
           <div className="flex items-baseline justify-between">
             <h3 className="text-label font-medium uppercase text-ink-dim">{group.group}</h3>
@@ -128,7 +128,7 @@ export function SkillBag({ toolkit }: { toolkit: ToolkitGroup[] }) {
           {/* Hint, desktop + motion only (CSS-gated; appears once the bag is interactive). */}
           <span
             aria-hidden
-            className="pointer-events-none absolute bottom-4 right-6 hidden text-label uppercase text-ink-dim/80 transition-colors duration-300 group-hover:text-ink-dim motion-safe:md:block"
+            className="pointer-events-none absolute bottom-4 right-6 hidden text-label uppercase text-ink-dim/80 transition-colors duration-(--duration-hover) group-hover:text-ink-dim motion-safe:md:block"
           >
             drag me
           </span>

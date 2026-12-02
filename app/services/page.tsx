@@ -17,10 +17,7 @@ import {
 import { pricing, pricingCopy, sections, seo, services } from "@/data/content";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Button } from "@/components/ui/Button";
-import { RevealText } from "@/components/motion/RevealText";
 import { FadeUp } from "@/components/motion/FadeUp";
-import { ClipReveal } from "@/components/motion/ClipReveal";
-import { LineDraw } from "@/components/motion/LineDraw";
 import { LatentField } from "@/components/three/LatentField";
 import { ServiceMotif } from "@/components/sections/ServiceMotif";
 import { CTABanner } from "@/components/sections/CTABanner";
@@ -66,23 +63,20 @@ export default function ServicesPage() {
         <header className="max-w-3xl">
           <SectionLabel>{sections.servicesPage.eyebrow}</SectionLabel>
           <h1 className="mt-4 font-display text-h1 font-bold text-ink">{sections.servicesPage.heading}</h1>
-          <FadeUp delay={0.1} className="mt-5 max-w-xl text-base leading-relaxed text-ink-dim sm:text-lg">
+          <p className="anim-rise mt-5 max-w-xl text-base leading-relaxed text-ink-dim sm:text-lg">
             {sections.servicesPage.subheading}
-          </FadeUp>
+          </p>
         </header>
 
-        <ClipReveal
-          as="ul"
-          stagger={0.12}
-          className="mt-16 grid items-start gap-6 lg:grid-cols-3"
-        >
+        {/* No reveal on pricing (CV-12): decision content is there on arrival. */}
+        <ul className="mt-16 grid items-start gap-6 lg:grid-cols-3">
           {pricing.map((plan) => {
             const highlighted = plan.highlighted;
             return (
               <li key={plan.name} className="h-full">
                 {/* Double-bezel (plan reserves the full bezel for pricing). The
                     highlighted tier gets an accent shell + the concentric-arc
-                    "growth ring" echo of The Field, drawn on scroll entry. */}
+                    "growth ring" echo of The Field (static). */}
                 <div
                   className={cn(
                     "h-full rounded-bezel p-1.5 ring-1",
@@ -93,14 +87,16 @@ export default function ServicesPage() {
                 >
                   <div className="relative flex h-full flex-col overflow-hidden rounded-card bg-surface p-8 ring-1 ring-inset ring-line-subtle">
                     {highlighted && (
-                      <LineDraw
+                      <svg
+                        aria-hidden
                         viewBox="0 0 96 96"
+                        fill="none"
                         className="pointer-events-none absolute right-0 top-0 size-32 text-accent/35"
                       >
-                        <circle data-draw cx="96" cy="0" r="26" stroke="currentColor" strokeWidth="1" fill="none" />
-                        <circle data-draw cx="96" cy="0" r="46" stroke="currentColor" strokeWidth="1" fill="none" />
-                        <circle data-draw cx="96" cy="0" r="66" stroke="currentColor" strokeWidth="1" fill="none" />
-                      </LineDraw>
+                        <circle cx="96" cy="0" r="26" stroke="currentColor" strokeWidth="1" />
+                        <circle cx="96" cy="0" r="46" stroke="currentColor" strokeWidth="1" />
+                        <circle cx="96" cy="0" r="66" stroke="currentColor" strokeWidth="1" />
+                      </svg>
                     )}
 
                     <div className="flex items-center justify-between gap-3">
@@ -140,25 +136,20 @@ export default function ServicesPage() {
               </li>
             );
           })}
-        </ClipReveal>
+        </ul>
 
         <FeasibilitySprint />
 
         <section className="section-y">
-          <RevealText
-            as="h2"
-            className="font-display text-h2 font-bold text-ink"
-          >
-            {sections.servicesPage.coverageHeading}
-          </RevealText>
+          <h2 className="font-display text-h2 font-bold text-ink">{sections.servicesPage.coverageHeading}</h2>
 
           {/* Bento 2.0 (P7): a deliberately varied tile grid — a wide feature
               tile + a wide footer tile + standard tiles. Every tile links to the
               contact form for that service (CardLink: fill + accent edge on
               hover, a press, no lift). */}
-          <ClipReveal
+          <FadeUp
             as="ul"
-            stagger={0.09}
+            stagger
             className="mt-12 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
           >
             {services.map((service, i) => {
@@ -204,7 +195,7 @@ export default function ServicesPage() {
                 </li>
               );
             })}
-          </ClipReveal>
+          </FadeUp>
         </section>
       </div>
 

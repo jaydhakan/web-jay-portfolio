@@ -3,18 +3,16 @@ import { Bot, Database, MessageSquareText, Zap } from "lucide-react";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { capabilities, sections, type Capability } from "@/data/content";
 import { cn } from "@/lib/utils";
-import { RevealText } from "@/components/motion/RevealText";
-import { VelocityText } from "@/components/motion/VelocityText";
-import { ClipReveal } from "@/components/motion/ClipReveal";
+import { FadeUp } from "@/components/motion/FadeUp";
 
 /**
  * "What I Build" bento (P4 / Big Swing 4) — the home's capability showcase. A
  * deliberately varied-size grid (not an identical card grid): one large feature
  * tile, two compact tiles, a live-metric tile, and a wide footer tile. Each tile
- * carries a small *live computational* motif that reinforces the one idea (a
- * system, alive) and comes alive on hover; the section's single motion moment is
- * the staggered clip-reveal. All motifs are transform/opacity/stroke-only and
- * `motion-safe`-gated, so reduced motion shows a clean static frame. The full
+ * carries a small computational motif that moves only while the tile is hovered
+ * (HM-36: nothing loops at rest); the section enters with the shared FadeUp.
+ * All motifs are transform/opacity/stroke-only and `motion-safe`-gated, so
+ * reduced motion shows a clean static frame. The full
  * service detail lives on /services.
  */
 
@@ -32,7 +30,7 @@ const tileBase = "group surface-card flex flex-col justify-end overflow-hidden p
    area (stretched link in CapabilityBody). */
 const tileLinked = "surface-card-link";
 
-/* Agent swarm: a manager node wired to workers; edges flow, nodes pulse. */
+/* Agent swarm: a manager node wired to workers; on hover edges flow, nodes pulse. */
 function AgentGraph() {
   const nodes = [
     { cx: 100, cy: 60, r: 7, delay: 0, violet: true },
@@ -66,7 +64,7 @@ function AgentGraph() {
           stroke="currentColor"
           strokeWidth="1"
           strokeDasharray="3 6"
-          className="text-accent opacity-40 transition-opacity duration-300 group-hover:opacity-80 motion-safe:animate-bento-flow"
+          className="text-accent opacity-40 transition-opacity duration-(--duration-hover) group-hover:opacity-80 motion-safe:group-hover:animate-bento-flow"
           style={{ animationDelay: `${i * 0.18}s` }}
         />
       ))}
@@ -77,7 +75,7 @@ function AgentGraph() {
           cy={n.cy}
           r={n.r}
           fill="currentColor"
-          className={cn("motion-safe:animate-bento-node", n.violet ? "text-accent-violet" : "text-accent")}
+          className={cn("motion-safe:group-hover:animate-bento-node", n.violet ? "text-accent-violet" : "text-accent")}
           style={{ animationDelay: `${n.delay}s` }}
         />
       ))}
@@ -85,7 +83,7 @@ function AgentGraph() {
   );
 }
 
-/* Data pipelines: dashed lanes whose dashes flow like records in transit. */
+/* Data pipelines: dashed lanes whose dashes flow like records in transit (on hover). */
 function PipelineFlow() {
   const lanes = [30, 54, 78];
   return (
@@ -106,7 +104,7 @@ function PipelineFlow() {
           strokeWidth="2.5"
           strokeDasharray="2 9"
           strokeLinecap="round"
-          className="opacity-25 transition-opacity duration-300 group-hover:opacity-70 motion-safe:animate-bento-flow"
+          className="opacity-25 transition-opacity duration-(--duration-hover) group-hover:opacity-70 motion-safe:group-hover:animate-bento-flow"
           style={{ animationDelay: `${i * 0.3}s`, animationDuration: `${1.6 + i * 0.5}s` }}
         />
       ))}
@@ -158,7 +156,7 @@ function CapabilityBody({ cap, href }: { cap: Capability; href: string }) {
     <div>
       <Icon
         aria-hidden
-        className="relative size-(--icon-md) text-accent transition-transform duration-(--duration-spring) ease-spring group-hover:-translate-y-0.5"
+        className="relative size-(--icon-md) text-accent"
       />
       <h3 className="mt-4 font-display text-lg font-semibold text-ink">
         <Link
@@ -191,14 +189,7 @@ export function BentoCapabilities() {
       <div className="mx-auto max-w-7xl px-6">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
-            <VelocityText>
-              <RevealText
-                as="h2"
-                className="font-display text-h2 font-bold text-ink"
-              >
-                {sections.capabilities.heading}
-              </RevealText>
-            </VelocityText>
+            <h2 className="font-display text-h2 font-bold text-ink">{sections.capabilities.heading}</h2>
             <p className="mt-4 max-w-md text-ink-dim">{sections.capabilities.subheading}</p>
           </div>
           <ArrowLink href={sections.capabilities.viewAll.href} className="shrink-0">
@@ -206,9 +197,8 @@ export function BentoCapabilities() {
           </ArrowLink>
         </div>
 
-        <ClipReveal
-          as="div"
-          stagger={0.09}
+        <FadeUp
+          stagger
           className="mt-14 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:auto-rows-[minmax(13.5rem,auto)]"
         >
           {/* Feature tile — AI agents */}
@@ -257,7 +247,7 @@ export function BentoCapabilities() {
               <span className="text-xs text-ink-dim">{proof.chatbots.label}</span>
             </div>
           </article>
-        </ClipReveal>
+        </FadeUp>
       </div>
     </section>
   );

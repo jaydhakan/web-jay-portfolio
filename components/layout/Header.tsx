@@ -86,6 +86,18 @@ export function Header({ showNotes = false }: { showNotes?: boolean }) {
     return () => window.removeEventListener("scroll", handler);
   }, []);
 
+  // The overlay stays mounted for a 150 ms fade after it closes (G-06).
+  // `menuShown` = mounted; `menuOpen && !menuShown` adjusts during render.
+  const [menuShown, setMenuShown] = useState(false);
+  if (menuOpen && !menuShown) setMenuShown(true);
+  const menuExiting = menuShown && !menuOpen;
+  useEffect(() => {
+    if (!menuExiting) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const t = window.setTimeout(() => setMenuShown(false), reduce ? 0 : 150);
+    return () => window.clearTimeout(t);
+  }, [menuExiting]);
+
   // Close the overlay on navigation (state adjustment during render, per
   // react.dev "adjusting state when props change" — no effect needed).
   const [prevPathname, setPrevPathname] = useState(pathname);
@@ -195,7 +207,7 @@ export function Header({ showNotes = false }: { showNotes?: boolean }) {
             </div>
             <span
               aria-hidden
-              className="pointer-events-none absolute left-0 size-1 rounded-full bg-accent transition-[transform,opacity] duration-500 ease-out-expo motion-reduce:transition-none"
+              className="pointer-events-none absolute left-0 size-1 rounded-full bg-accent transition-[transform,opacity] duration-(--duration-ui) ease-out-strong motion-reduce:transition-none"
               style={{
                 top: indicator.top,
                 transform: `translateX(${indicator.x}px)`,
@@ -218,13 +230,17 @@ export function Header({ showNotes = false }: { showNotes?: boolean }) {
         </div>
       </header>
 
-      {menuOpen && (
+      {menuShown && (
           <div
             ref={dialogRef}
             role="dialog"
             aria-modal="true"
             aria-label="Navigation"
-            className="material-sheet anim-fade fixed inset-0 z-(--z-overlay) flex flex-col bg-canvas/95 backdrop-blur-xl md:hidden"
+            inert={menuExiting}
+            className={cn(
+              "fixed inset-0 z-(--z-overlay) flex flex-col bg-canvas md:hidden",
+              menuExiting ? "anim-fade-out pointer-events-none" : "anim-fade",
+            )}
           >
             <div className="flex h-16 items-center justify-end px-6">
               <IconButton label="Close menu" onClick={() => setMenuOpen(false)} className="-mr-1.5 text-ink">
@@ -232,12 +248,8 @@ export function Header({ showNotes = false }: { showNotes?: boolean }) {
               </IconButton>
             </div>
             <nav aria-label="Mobile" className="flex flex-1 flex-col justify-center gap-2 px-8 pb-24">
-              {navLinks.map((link, i) => (
-                <div
-                  key={link.href}
-                  className="anim-rise"
-                  style={{ animationDelay: `${0.05 + i * 0.06}s` }}
-                >
+              {navLinks.map((link) => (
+                <div key={link.href}>
                   <Link
                     href={link.href}
                     onClick={() => setMenuOpen(false)}
@@ -251,22 +263,15 @@ export function Header({ showNotes = false }: { showNotes?: boolean }) {
                   </Link>
                 </div>
               ))}
-              <div
-                className="anim-rise mt-6"
-                style={{ animationDelay: `${0.05 + navLinks.length * 0.06}s` }}
-                onClick={() => setMenuOpen(false)}
-              >
+              <div className="mt-6" onClick={() => setMenuOpen(false)}>
                 <Button href={talkHref} size="lg" withArrow>
                   Let&apos;s Talk
                 </Button>
               </div>
-              <div
-                className="anim-rise mt-10 border-t border-line pt-6"
-                style={{ animationDelay: `${0.05 + (navLinks.length + 1) * 0.06}s` }}
-              >
+              <div className="mt-10 border-t border-line pt-6">
                 {siteConfig.isAvailable && (
                   <p className="flex items-center gap-2 text-sm font-medium text-positive">
-                    <span aria-hidden className="size-2 animate-pulse-dot rounded-full bg-positive" />
+                    <span aria-hidden className="size-2 rounded-full bg-positive" />
                     {siteConfig.availabilityNote}
                   </p>
                 )}

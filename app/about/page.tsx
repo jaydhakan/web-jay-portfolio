@@ -15,9 +15,8 @@ import { blurProps } from "@/lib/blur";
 import { GitHubIcon, LinkedInIcon, UpworkIcon } from "@/components/ui/BrandIcon";
 import { IconButton } from "@/components/ui/IconButton";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { RevealText } from "@/components/motion/RevealText";
 import { Teleprompter } from "@/components/motion/Teleprompter";
-import { ClipReveal } from "@/components/motion/ClipReveal";
+import { FadeUp } from "@/components/motion/FadeUp";
 import { LineDraw } from "@/components/motion/LineDraw";
 import { SkillBag } from "@/components/about/SkillBag";
 import { FlightStage } from "@/components/flight/FlightStage";
@@ -55,10 +54,10 @@ export default function AboutPage() {
 
         {/* Identity row — the headshot tile. */}
         <div className="mt-14 flex flex-col gap-8 sm:flex-row sm:items-center">
-          <div className="group relative aspect-square w-40 shrink-0 overflow-hidden rounded-card ring-1 ring-line transition duration-300 ease-out hover:ring-accent/40 sm:w-48">
+          <div className="group relative aspect-square w-40 shrink-0 overflow-hidden rounded-card ring-1 ring-line transition duration-(--duration-hover) ease-out hover:ring-accent/40 sm:w-48">
             <span
               aria-hidden
-              className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-tr from-accent/25 via-transparent to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-0"
+              className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-tr from-accent/25 via-transparent to-transparent opacity-60 transition-opacity duration-(--duration-hover) group-hover:opacity-0"
             />
             {hasPhoto ? (
               // TODO(JAY): drop a real 400x400+ photo at public/images/profile/jay.jpg.
@@ -107,9 +106,7 @@ export default function AboutPage() {
         {/* Toolkit — throwable skill bag (V3 P8 / S11): grab, fling, self-heal.
             Plain wrap grid under mobile / touch / reduced motion / no-JS. */}
         <section className="pb-(--section-y)">
-          <RevealText as="h2" className="font-display text-h2 font-bold text-ink">
-            What I Work With
-          </RevealText>
+          <h2 className="font-display text-h2 font-bold text-ink">What I Work With</h2>
           <SkillBag toolkit={profile.toolkit} />
         </section>
       </div>
@@ -141,16 +138,11 @@ export default function AboutPage() {
       </div>
 
       <div className="mx-auto max-w-7xl px-6">
-        {/* How I Work — staggered left-wipe reveal. Static items: no hover treatment,
+        {/* How I Work — the shared FadeUp. Static items: no hover treatment,
             since they are not interactive and shouldn't look it. */}
         <section className="pb-(--section-y)">
-          <RevealText
-            as="h2"
-            className="font-display text-h2 font-bold text-ink"
-          >
-            How I Work
-          </RevealText>
-          <ClipReveal as="ul" stagger={0.12} className="mt-12 grid gap-10 md:grid-cols-3">
+          <h2 className="font-display text-h2 font-bold text-ink">How I Work</h2>
+          <FadeUp as="ul" stagger className="mt-12 grid gap-10 md:grid-cols-3">
             {howIWork.map((value) => {
               const Icon = howIconMap[value.icon];
               return (
@@ -168,7 +160,7 @@ export default function AboutPage() {
                 </li>
               );
             })}
-          </ClipReveal>
+          </FadeUp>
         </section>
 
         <section className="border-t border-line py-14">

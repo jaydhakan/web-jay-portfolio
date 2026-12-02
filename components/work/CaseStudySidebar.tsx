@@ -15,8 +15,9 @@ type CaseStudySidebarProps = {
  * Sticky section nav for the case-study split (catalog #13). An accent indicator
  * slides along the rail to the section in view — the active-item line indicator
  * formalizing the scrollytelling. IntersectionObserver drives the active id;
- * the indicator transform/height are written straight to the DOM (no per-frame
- * state). Anchor clicks are native jumps (scroll-mt clears the header).
+ * the indicator is a 1 px bar placed with translateY + scaleY (transform only,
+ * DS-19), written straight to the DOM. The first placement is instant; only
+ * later moves glide (CS-20). Anchor clicks are native jumps (scroll-mt clears the header).
  */
 export function CaseStudySidebar({ title, items }: CaseStudySidebarProps) {
   const [activeId, setActiveId] = useState<string | null>(items[0]?.id ?? null);
@@ -78,8 +79,12 @@ export function CaseStudySidebar({ title, items }: CaseStudySidebarProps) {
     if (!list || !indicator || !activeId) return;
     const el = list.querySelector<HTMLElement>(`[data-id="${activeId}"]`);
     if (!el) return;
-    indicator.style.transform = `translateY(${el.offsetTop}px)`;
-    indicator.style.height = `${el.offsetHeight}px`;
+    indicator.style.transform = `translateY(${el.offsetTop}px) scaleY(${el.offsetHeight})`;
+    if (indicator.dataset.placed) return;
+    // First placement: show it in place, then enable the transition for later moves.
+    indicator.style.opacity = "1";
+    const raf = requestAnimationFrame(() => (indicator.dataset.placed = "true"));
+    return () => cancelAnimationFrame(raf);
   }, [activeId, items]);
 
   return (
@@ -90,8 +95,8 @@ export function CaseStudySidebar({ title, items }: CaseStudySidebarProps) {
         <span
           ref={indicatorRef}
           aria-hidden
-          className="absolute left-0 top-0 w-px bg-accent transition-[transform,height] duration-(--duration-spring) ease-spring"
-          style={{ height: 0 }}
+          className="absolute left-0 top-0 h-px w-px origin-top bg-accent motion-safe:data-placed:transition-transform motion-safe:data-placed:duration-(--duration-spring) motion-safe:data-placed:ease-spring"
+          style={{ opacity: 0 }}
         />
         <ul ref={listRef} className="flex flex-col">
           {items.map((item) => (

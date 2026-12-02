@@ -1,20 +1,19 @@
 /**
- * Always-on "computational motif" behind a services bento tile (V3 P12 / S of
- * the services elevation). A faint, perpetually-running SVG animation keyed to
- * the service type — data lanes streaming, a node graph pulsing, request rings
- * radiating, throughput bars breathing — so the tiles read as LIVE systems, not
- * static cards (the plan: "live computational motifs, always-on, not hover-only").
+ * "Computational motif" behind a services tile (V3 P12): a faint SVG keyed to
+ * the service type (data lanes streaming, a node graph pulsing, request rings
+ * radiating). It sits still at rest and runs only while the tile (the parent
+ * `group`) is hovered or holds focus (CV-34: nothing loops beside decision
+ * content); see `.service-motif` in globals.css.
  *
- * Pure SVG + CSS (compositor-only stroke-dashoffset / opacity / transform), no
- * canvas — cheap enough to run several at once without touching the WebGL budget.
- * Brightens slightly on tile hover (the parent `group`). Decorative: aria-hidden,
- * and every animation is disabled under `prefers-reduced-motion` via motion-safe.
+ * Pure SVG + CSS (compositor-only stroke-dashoffset / opacity / transform).
+ * Decorative: aria-hidden, and every animation is disabled under
+ * `prefers-reduced-motion` via motion-safe.
  */
 export function ServiceMotif({ icon }: { icon: string }) {
   return (
     <span
       aria-hidden
-      className="pointer-events-none absolute inset-0 overflow-hidden opacity-[0.5] transition-opacity duration-500 group-hover:opacity-100"
+      className="service-motif pointer-events-none absolute inset-0 overflow-hidden opacity-[0.5] transition-opacity duration-(--duration-hover) group-hover:opacity-100 group-focus-within:opacity-100"
     >
       <svg
         viewBox="0 0 200 200"

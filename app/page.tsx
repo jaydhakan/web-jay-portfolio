@@ -1,7 +1,5 @@
-import { hero } from "@/data/content";
 import { DescentArena } from "@/components/hero/DescentArena";
 import { Hero } from "@/components/sections/Hero";
-import { Marquee } from "@/components/sections/Marquee";
 import { TrustedBy } from "@/components/sections/TrustedBy";
 import { ImpactStats } from "@/components/sections/ImpactStats";
 import { FeaturedWork } from "@/components/sections/FeaturedWork";
@@ -18,7 +16,6 @@ export default function Home() {
       {/* After <Hero/> so its Pause toggle follows the hero copy in tab order; the canvas itself is fixed behind the page. */}
       <DescentArena />
       <TrustedBy />
-      <Marquee items={hero.marquee} />
       <ImpactStats />
       <FeaturedWork />
       <BentoCapabilities />

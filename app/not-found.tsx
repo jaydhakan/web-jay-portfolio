@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/data/content";
 import { Button } from "@/components/ui/Button";
-import { RevealText } from "@/components/motion/RevealText";
 import { LineDraw } from "@/components/motion/LineDraw";
 
 export const metadata: Metadata = {
@@ -12,9 +11,9 @@ export const metadata: Metadata = {
 /**
  * Branded 404 — "Off the contour": a coordinate that fell outside the mapped
  * terrain of The Field. Server component composing the existing client
- * primitives (LineDraw / RevealText / Button), so the page itself stays a
- * server component. The contour-ring LineDraw is the one motion moment (echoing
- * the About-page divider); RevealText is the standard sitewide reveal grammar.
+ * primitives (LineDraw / Button), so the page itself stays a server component.
+ * The contour-ring LineDraw is the one motion moment (echoing the About-page
+ * divider); the heading is static (B4 motion grammar).
  * Both render fully drawn / fully visible under reduced motion and no-JS (R7).
  */
 export default function NotFound() {
@@ -39,13 +38,7 @@ export default function NotFound() {
         404 / Not on the map
       </p>
 
-      <RevealText
-        as="h1"
-        type="words"
-        className="mt-5 max-w-xl font-display text-h1 font-bold text-ink"
-      >
-        I can&rsquo;t find that page.
-      </RevealText>
+      <h1 className="mt-5 max-w-xl font-display text-h1 font-bold text-ink">I can&rsquo;t find that page.</h1>
 
       <p className="mt-5 max-w-md text-base leading-relaxed text-ink-dim">
         The link is broken or the page moved. Nothing is lost. Let me point you

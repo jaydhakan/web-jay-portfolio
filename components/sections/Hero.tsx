@@ -1,6 +1,6 @@
+import { Fragment } from "react";
 import { hero, siteConfig } from "@/data/content";
 import { Button } from "@/components/ui/Button";
-import { MagneticButton } from "@/components/ui/MagneticButton";
 import { BookingButton } from "@/components/booking/BookingButton";
 import { HeroHeadlineKinetic } from "@/components/sections/HeroHeadlineKinetic";
 
@@ -12,67 +12,86 @@ import { HeroHeadlineKinetic } from "@/components/sections/HeroHeadlineKinetic";
  * gradient-descent run the visitor can perturb and seed. The old static "console"
  * mock was removed: a real system replaced the picture of one.
  *
- * All copy is server-rendered with a CSS entrance (`.anim-rise`); the client
- * islands are the booking button and the magnetic CTA wrapper.
+ * All copy is server-rendered. The H1 (LCP) paints in place with no entrance;
+ * the rest rises with the CSS `.anim-rise` (8 px, 500 ms, delays 0/.06/.12/.18).
  */
+
+/**
+ * One H1 line, pre-split into per-letter spans on the server (HM-13) so React
+ * owns the markup HeroHeadlineKinetic animates. Words are `whitespace-nowrap`
+ * groups so a line can only wrap between words.
+ */
+function HeadlineLine({ text }: { text: string }) {
+  const words = text.split(" ");
+  return (
+    <span data-hero-line className="block">
+      {words.map((word, wi) => (
+        <Fragment key={wi}>
+          <span className="inline-block whitespace-nowrap">
+            {Array.from(word).map((ch, ci) => (
+              <span key={ci} data-hero-letter className="inline-block text-center">
+                {ch}
+              </span>
+            ))}
+          </span>
+          {wi < words.length - 1 && " "}
+        </Fragment>
+      ))}
+    </span>
+  );
+}
 export function Hero() {
   return (
     <section className="relative isolate flex min-h-[100dvh] items-center overflow-hidden">
       <div className="mx-auto w-full max-w-7xl px-6 pt-16">
         <div className="hero-parallax">
-          <div className="max-w-2xl">
-            <p
-              className="anim-rise flex items-center gap-2.5 text-sm font-medium text-positive"
-              style={{ animationDelay: "0.05s" }}
-            >
-              <span aria-hidden className="size-2 animate-pulse-dot rounded-full bg-positive" />
+          <div>
+            <p className="anim-rise flex items-center gap-2.5 text-sm font-medium text-positive">
+              <span aria-hidden className="size-2 rounded-full bg-positive" />
               {siteConfig.availabilityNote}
             </p>
 
             {/* H1 ships server-rendered at opacity:1 in final position: it is the
-                LCP element. [data-hero-line] spans are the hook for the kinetic
-                letter-weight effect (HeroHeadlineKinetic). */}
-            <h1 className="mt-6 font-display text-[clamp(2.75rem,8vw,4.9rem)] font-bold leading-[1.04] tracking-[-0.03em] text-ink">
+                LCP element. Two designed lines (G-02); the letter spans are the
+                hook for the kinetic letter-weight effect (HeroHeadlineKinetic). */}
+            <h1
+              data-hero-h1
+              className="mt-6 max-w-[17ch] font-display text-display font-bold text-ink"
+            >
               <span className="sr-only">
                 {hero.h1Line1} {hero.h1Line2}
               </span>
-              <span aria-hidden className="block overflow-hidden pb-[0.12em]">
-                <span data-hero-line className="block">{hero.h1Line1}</span>
-              </span>
-              <span aria-hidden className="block overflow-hidden pb-[0.12em]">
-                <span data-hero-line className="block">{hero.h1Line2}</span>
+              <span aria-hidden className="block">
+                <HeadlineLine text={hero.h1Line1} />
+                <HeadlineLine text={hero.h1Line2} />
               </span>
             </h1>
             <HeroHeadlineKinetic />
 
             <p
               className="anim-rise mt-6 max-w-lg text-base leading-relaxed text-ink-dim sm:text-lg"
-              style={{ animationDelay: "0.4s" }}
+              style={{ animationDelay: "0.06s" }}
             >
               {hero.subheading}
             </p>
 
             <div
-              className="anim-rise mt-10 flex flex-wrap items-center gap-4"
-              style={{ animationDelay: "0.55s" }}
+              className="anim-rise mt-10 flex max-w-2xl flex-col gap-4 sm:flex-row sm:items-center"
+              style={{ animationDelay: "0.12s" }}
             >
               {siteConfig.bookingUrl ? (
                 <>
-                  <MagneticButton>
-                    <BookingButton size="lg" />
-                  </MagneticButton>
-                  <Button href={hero.ctaPrimary.href} variant="secondary" size="lg">
+                  <BookingButton size="lg" className="w-full sm:w-auto" />
+                  <Button href={hero.ctaPrimary.href} variant="secondary" size="lg" className="w-full sm:w-auto">
                     {hero.ctaPrimary.label}
                   </Button>
                 </>
               ) : (
                 <>
-                  <MagneticButton>
-                    <Button href={hero.ctaPrimary.href} size="lg">
-                      {hero.ctaPrimary.label}
-                    </Button>
-                  </MagneticButton>
-                  <Button href={hero.ctaSecondary.href} variant="secondary" size="lg">
+                  <Button href={hero.ctaPrimary.href} size="lg" className="w-full sm:w-auto">
+                    {hero.ctaPrimary.label}
+                  </Button>
+                  <Button href={hero.ctaSecondary.href} variant="secondary" size="lg" className="w-full sm:w-auto">
                     {hero.ctaSecondary.label}
                   </Button>
                 </>
@@ -82,8 +101,8 @@ export function Hero() {
             {/* Credibility proof — visible on every breakpoint (the console is xl+
                 only, so this carries the proof on mobile/tablet). */}
             <ul
-              className="anim-rise mt-12 grid max-w-xl grid-cols-2 gap-x-8 gap-y-6 border-t border-line pt-8 sm:grid-cols-4"
-              style={{ animationDelay: "0.7s" }}
+              className="anim-rise mt-12 grid max-w-2xl grid-cols-2 gap-x-8 gap-y-6 border-t border-line pt-8 sm:grid-cols-4"
+              style={{ animationDelay: "0.18s" }}
             >
               {hero.proof.map((metric) => (
                 <li key={metric.label}>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { gsap, useGSAP, useExtraPlugins, getSplitText } from "@/lib/gsap";
+import { gsap, useGSAP, useExtraPlugins, getSplitText, type ScrollTrigger } from "@/lib/gsap";
 import { hex } from "@/lib/tokens";
 
 type TeleprompterProps = {
@@ -12,8 +12,8 @@ type TeleprompterProps = {
 
 /**
  * Scroll-lit word reveal (catalog #2). Words start dim and light up in sequence
- * tied to scroll progress (scrubbed), resolving to full ink by the time the
- * statement is read — a teleprompter for the about statement. Built on SplitText
+ * tied to scroll progress (scrubbed), resolving to full ink by 40% of the
+ * element's travel — a teleprompter for the about statement. Built on SplitText
  * (words, aria:auto so the text stays exposed). Runtime-set dim state under
  * no-preference only; reduced motion / no-JS keep it fully lit and readable (R7).
  */
@@ -45,11 +45,16 @@ export function Teleprompter({ children, className, as = "p" }: TeleprompterProp
               color: hex.ink,
               ease: "none",
               stagger: 0.08,
+              // Fully lit by 40% of the element's travel through the
+              // viewport (entering at the bottom to leaving at the top), so
+              // the words are bright while they are still being read.
               scrollTrigger: {
                 trigger: ref.current,
-                start: "top 78%",
-                end: "bottom 62%",
+                start: "top bottom",
+                end: (st: ScrollTrigger) =>
+                  st.start + 0.4 * (window.innerHeight + (ref.current?.offsetHeight ?? 0)),
                 scrub: true,
+                invalidateOnRefresh: true,
               },
             });
           },

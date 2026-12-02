@@ -11,7 +11,6 @@ import { NavLink } from "@/components/ui/NavLink";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { FadeUp } from "@/components/motion/FadeUp";
 import { Spotlight } from "@/components/motion/Spotlight";
-import { KineticHeadline } from "@/components/ui/KineticHeadline";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { ParticleFinale } from "@/components/contact/ParticleFinale";
 import { Testimonials } from "@/components/sections/Testimonials";
@@ -36,23 +35,21 @@ export default function ContactPage() {
               section's one motion moment). */}
           <Spotlight className="-m-6 rounded-bezel p-6">
             <SectionLabel>{sections.contactPage.eyebrow}</SectionLabel>
-            {/* Statement headline — kinetic Syne weight follows the cursor (desktop);
-                sr-only text carries the accessible name since the visual is aria-hidden. */}
-            <h1 className="mt-4">
-              <span className="sr-only">{sections.contactPage.heading}</span>
-              <KineticHeadline
-                text={sections.contactPage.heading}
-                className="block font-display text-h1 font-bold text-ink"
-              />
+            <h1 className="mt-4 font-display text-h1 font-bold text-ink">
+              {sections.contactPage.heading}
             </h1>
-            <FadeUp delay={0.1} className="mt-6 max-w-lg text-base leading-relaxed text-ink-dim sm:text-lg">
+            {/* Above the fold: CSS entrance only (CV-13), no hydration flicker. */}
+            <p
+              className="anim-rise mt-6 max-w-lg text-base leading-relaxed text-ink-dim sm:text-lg"
+              style={{ animationDelay: "0.06s" }}
+            >
               {sections.contactPage.subheading}
-            </FadeUp>
+            </p>
 
-            <FadeUp delay={0.16}>
+            <div className="anim-rise" style={{ animationDelay: "0.12s" }}>
               {siteConfig.isAvailable && (
                 <p className="mt-8 inline-flex items-center gap-2.5 rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium text-positive">
-                  <span aria-hidden className="size-2 animate-pulse-dot rounded-full bg-positive" />
+                  <span aria-hidden className="size-2 rounded-full bg-positive" />
                   {contact.availability}
                 </p>
               )}
@@ -95,7 +92,7 @@ export default function ContactPage() {
                   </IconButton>
                 ))}
               </div>
-            </FadeUp>
+            </div>
           </Spotlight>
 
           <ContactForm />
@@ -113,10 +110,8 @@ export default function ContactPage() {
 
         {/* "What happens next" — a genuine ordered flow, so the numbers are earned. */}
         <section className="mt-24 border-t border-line pt-14">
-          <FadeUp as="h2" className="font-display text-h2 font-bold text-ink">
-            What happens next
-          </FadeUp>
-          <FadeUp as="ol" stagger={0.1} className="mt-10 grid gap-8 sm:grid-cols-3">
+          <h2 className="font-display text-h2 font-bold text-ink">What happens next</h2>
+          <FadeUp as="ol" stagger className="mt-10 grid gap-8 sm:grid-cols-3">
             {contact.whatNext.map((step, i) => (
               <li key={step.title}>
                 <span aria-hidden className="font-mono text-xs tabular-nums text-accent">

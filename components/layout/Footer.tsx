@@ -4,9 +4,7 @@ import { Mail } from "lucide-react";
 import { GitHubIcon, LinkedInIcon, UpworkIcon, WhatsAppIcon } from "@/components/ui/BrandIcon";
 import { IconButton } from "@/components/ui/IconButton";
 import { NavLink } from "@/components/ui/NavLink";
-import { ScrambleText } from "@/components/ui/ScrambleText";
 import { AvailabilityBadge } from "@/components/ui/AvailabilityBadge";
-import { KineticHeadline } from "@/components/ui/KineticHeadline";
 import { notesCopy, siteConfig, profile, privacyPolicy, termsOfUse } from "@/data/content";
 
 const baseFooterNav = [
@@ -38,10 +36,9 @@ export function Footer({ showNotes = false }: { showNotes?: boolean }) {
             aria-label={siteConfig.footerCta}
             className="inline-block rounded-lg focus-visible:outline-offset-4"
           >
-            <KineticHeadline
-              text={siteConfig.footerCta}
-              className="block max-w-3xl font-display text-h2 text-ink transition-colors duration-300 hover:text-accent"
-            />
+            <span className="block max-w-3xl font-display text-h2 font-bold text-ink transition-colors duration-(--duration-hover) hover:text-accent">
+              {siteConfig.footerCta}
+            </span>
           </Link>
         </div>
         <div className="flex flex-col justify-between gap-10 md:flex-row">
@@ -63,9 +60,7 @@ export function Footer({ showNotes = false }: { showNotes?: boolean }) {
               {siteConfig.role}. {profile.location}.
             </p>
             <NavLink href={`mailto:${siteConfig.email}`} className="mt-2 font-mono">
-              {/* ScrambleText is aria-hidden; this carries the name. */}
-              <span className="sr-only">Email {siteConfig.email}</span>
-              <ScrambleText text={siteConfig.email} />
+              {siteConfig.email}
             </NavLink>
             <div className="mt-6 -ml-2.5 flex items-center gap-1">
               <IconButton href={siteConfig.githubUrl} external label="GitHub profile">

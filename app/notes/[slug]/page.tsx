@@ -8,6 +8,7 @@ import { JsonLd } from "@/lib/json-ld";
 import { breadcrumbs } from "@/lib/structured-data";
 import { NoteBody } from "@/components/notes/NoteBody";
 import { CTABanner } from "@/components/sections/CTABanner";
+import { ScrollProgress } from "@/components/layout/ScrollProgress";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -43,6 +44,7 @@ export default async function NotePage({ params }: PageProps) {
 
   return (
     <main id="main-content" tabIndex={-1} className="pt-32">
+      <ScrollProgress />
       {note.published && (
         <JsonLd
           data={[

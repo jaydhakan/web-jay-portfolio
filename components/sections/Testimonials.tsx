@@ -2,8 +2,6 @@ import Image from "next/image";
 import { testimonials as allTestimonials, sections, uiCopy, type Testimonial } from "@/data/content";
 import { publicImageExists } from "@/lib/images";
 import { LinkedInIcon } from "@/components/ui/BrandIcon";
-import { RevealText } from "@/components/motion/RevealText";
-import { FadeUp } from "@/components/motion/FadeUp";
 import { cn } from "@/lib/utils";
 
 function TestimonialCard({ t }: { t: Testimonial }) {
@@ -14,11 +12,7 @@ function TestimonialCard({ t }: { t: Testimonial }) {
         &ldquo;
       </span>
       <blockquote className="mt-5 flex-1">
-        {/* FadeUp rather than RevealText: SplitText's aria-label is
-            prohibited on a <p> and fails the a11y audit. */}
-        <FadeUp as="p" className="text-base leading-relaxed text-ink sm:text-lg">
-          {t.quote}
-        </FadeUp>
+        <p className="text-base leading-relaxed text-ink sm:text-lg">{t.quote}</p>
       </blockquote>
       <figcaption className="mt-8 flex items-center gap-4 border-t border-line pt-5">
         {photo && (
@@ -93,12 +87,7 @@ export function Testimonials({ projectSlug, className }: { projectSlug?: string;
   return (
     <section className={cn("section-y-tight", className)}>
       <div className="mx-auto max-w-7xl px-6">
-        <RevealText
-          as="h2"
-          className="font-display text-h2 font-bold text-ink"
-        >
-          {sections.testimonials.heading}
-        </RevealText>
+        <h2 className="font-display text-h2 font-bold text-ink">{sections.testimonials.heading}</h2>
 
         <ul className={cn("mt-14 grid gap-6", items.length > 1 && "md:grid-cols-2")}>
           {items.map((t) => (

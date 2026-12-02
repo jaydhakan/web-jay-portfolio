@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { techStack, sections } from "@/data/content";
-import { RevealText } from "@/components/motion/RevealText";
 import { FadeUp } from "@/components/motion/FadeUp";
 import { cn } from "@/lib/utils";
 
@@ -101,12 +100,7 @@ export function TechStack() {
   return (
     <section className="overflow-x-clip section-y">
       <div className="mx-auto max-w-7xl px-6">
-        <RevealText
-          as="h2"
-          className="font-display text-h2 font-bold text-ink"
-        >
-          {sections.techStack.heading}
-        </RevealText>
+        <h2 className="font-display text-h2 font-bold text-ink">{sections.techStack.heading}</h2>
 
         <FadeUp className="mt-14">
           <div

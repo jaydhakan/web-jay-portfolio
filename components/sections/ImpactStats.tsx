@@ -1,10 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { impact } from "@/data/content";
-import { RevealText } from "@/components/motion/RevealText";
-import { VelocityText } from "@/components/motion/VelocityText";
 import { FadeUp } from "@/components/motion/FadeUp";
-import { Counter } from "@/components/motion/Counter";
-import { LineDraw } from "@/components/motion/LineDraw";
 
 /**
  * Oversized impact set-piece (P5 / Big Swing 5). Promotes the proof numbers from
@@ -12,24 +8,15 @@ import { LineDraw } from "@/components/motion/LineDraw";
  * transformation in huge tabular figures, then three oversized stats, each
  * *bound to the system it came from* (anti the SaaS hero-metric template). Real
  * numbers only (PRODUCT.md), distinct from the bento's live tile so the home
- * never triple-counts the same figure. Section motion = the staggered reveal +
- * scroll-counted figures; accent stays scarce (white numerals, accent accents).
+ * never triple-counts the same figure. Motion: the shared FadeUp only; the
+ * numbers are static (counters cut in B4, HM-26).
  */
 export function ImpactStats() {
   return (
     <section className="border-y border-line section-y-tight">
       <div className="mx-auto max-w-7xl px-6">
-        <VelocityText className="max-w-2xl">
-          <RevealText
-            as="h2"
-            className="font-display text-h2 font-bold text-ink"
-          >
-            {impact.heading}
-          </RevealText>
-        </VelocityText>
-        <FadeUp as="p" delay={0.1} className="mt-4 max-w-xl text-ink-dim">
-          {impact.intro}
-        </FadeUp>
+        <h2 className="max-w-2xl font-display text-h2 font-bold text-ink">{impact.heading}</h2>
+        <p className="mt-4 max-w-xl text-ink-dim">{impact.intro}</p>
 
         {/* Featured transformation — the signature before -> after. */}
         <FadeUp className="mt-16 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
@@ -42,16 +29,11 @@ export function ImpactStats() {
                 aria-hidden
                 className="mb-2 size-8 shrink-0 text-accent lg:size-10"
               />
-              <Counter
-                value={impact.transform.to}
-                suffix={impact.transform.suffix}
-                decimals={impact.transform.decimals}
-                className="text-mega font-bold text-ink"
-              />
+              <span className="text-mega font-bold text-ink">
+                {impact.transform.to.toFixed(impact.transform.decimals)}
+                {impact.transform.suffix}
+              </span>
             </div>
-            <LineDraw viewBox="0 0 120 2" className="mt-6 h-[2px] w-28 text-accent">
-              <line data-draw x1="0" y1="1" x2="120" y2="1" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-            </LineDraw>
           </div>
           <div className="max-w-sm lg:pb-3 lg:text-right">
             <p className="font-display text-lg font-semibold text-ink">{impact.transform.label}</p>
@@ -62,7 +44,7 @@ export function ImpactStats() {
         {/* Three supporting stats, hairline-divided, oversized + bound to context. */}
         <FadeUp
           as="ul"
-          stagger={0.12}
+          stagger
           className="mt-16 grid gap-px overflow-hidden rounded-card bg-line ring-1 ring-line sm:grid-cols-3"
         >
           {impact.stats.map((stat) => (

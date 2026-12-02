@@ -4,6 +4,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowRight, Check } from "lucide-react";
 import { projects, sections, testimonials } from "@/data/content";
+import { formatStat } from "@/data/work";
 import { publicImageExists } from "@/lib/images";
 import { pageMetadata } from "@/lib/site";
 import { JsonLd } from "@/lib/json-ld";
@@ -15,10 +16,9 @@ import { FlowImage } from "@/components/media/FlowImage";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { Chip } from "@/components/ui/Chip";
 import { Button } from "@/components/ui/Button";
-import { Counter } from "@/components/motion/Counter";
-import { RevealText } from "@/components/motion/RevealText";
 import { ScrubReveal } from "@/components/motion/ScrubReveal";
 import { CaseStudySidebar } from "@/components/work/CaseStudySidebar";
+import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { Testimonials } from "@/components/sections/Testimonials";
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -79,6 +79,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
 
   return (
     <main id="main-content" tabIndex={-1} className="pb-24 pt-32">
+      <ScrollProgress />
       <JsonLd
         data={[
           caseStudyArticle(project),
@@ -106,12 +107,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 <Chip>{project.industry}</Chip>
                 {project.year && <span className="text-xs text-ink-dim">{project.year}</span>}
               </div>
-              <RevealText
-                as="h1"
-                className="mt-5 font-display text-h1 font-bold text-ink"
-              >
-                {project.title}
-              </RevealText>
+              <h1 className="mt-5 font-display text-h1 font-bold text-ink">{project.title}</h1>
               <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-dim sm:text-xl">
                 {project.description}
               </p>
@@ -206,12 +202,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                     <div key={stat.label} className="flex flex-col-reverse">
                       <dt className="mt-3 text-sm leading-snug text-ink-dim">{stat.label}</dt>
                       <dd className="whitespace-nowrap font-mono text-stat font-semibold tabular-nums text-ink">
-                        <Counter
-                          value={stat.value}
-                          prefix={stat.prefix}
-                          suffix={stat.suffix}
-                          decimals={stat.decimals}
-                        />
+                        {formatStat(stat)}
                       </dd>
                     </div>
                   ))}
