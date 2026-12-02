@@ -41,7 +41,7 @@ export default function NotesPage() {
                   {note.published ? (
                     <time dateTime={note.date}>{formatNoteDate(note.date)}</time>
                   ) : (
-                    <span className="text-err">Draft</span>
+                    <span className="rounded-full px-2 py-0.5 ring-1 ring-inset ring-line">{notesCopy.draftLabel}</span>
                   )}
                   <span aria-hidden> · </span>
                   {readingMinutes(note)} {notesCopy.readingTime}

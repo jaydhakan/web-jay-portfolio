@@ -1,9 +1,12 @@
 import type { NoteBlock } from "@/data/notes";
 
+/** The one long-form body style, shared by notes and case studies (CS-33). */
+export const longformText = "text-lg leading-[1.7]";
+
 /** Long-form article body: a readable measure, real headings and lists. */
 export function NoteBody({ blocks }: { blocks: NoteBlock[] }) {
   return (
-    <div className="mt-10">
+    <div className="mt-10 measure">
       {blocks.map((b, i) => {
         switch (b.type) {
           case "h2":
@@ -14,7 +17,7 @@ export function NoteBody({ blocks }: { blocks: NoteBlock[] }) {
             );
           case "ul":
             return (
-              <ul key={i} className="mt-5 list-disc space-y-3 pl-5 text-lg text-ink-dim marker:text-accent">
+              <ul key={i} className={`mt-5 list-disc space-y-3 pl-5 text-ink-dim marker:text-accent ${longformText}`}>
                 {b.items.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
@@ -22,13 +25,13 @@ export function NoteBody({ blocks }: { blocks: NoteBlock[] }) {
             );
           case "quote":
             return (
-              <blockquote key={i} className="mt-8 border-l-2 border-accent pl-5 text-lg leading-relaxed text-ink">
+              <blockquote key={i} className={`mt-8 border-l-2 border-accent pl-5 text-ink ${longformText}`}>
                 {b.text}
               </blockquote>
             );
           default:
             return (
-              <p key={i} className="mt-5 text-lg text-ink-dim">
+              <p key={i} className={`mt-5 text-ink-dim ${longformText}`}>
                 {b.text}
               </p>
             );

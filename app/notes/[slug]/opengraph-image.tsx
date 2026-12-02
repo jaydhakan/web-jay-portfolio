@@ -5,7 +5,7 @@ import { metricCard, ogSize } from "@/lib/og-card";
 
 export const size = ogSize;
 export const contentType = "image/png";
-export const alt = "Note share card";
+export const alt = notesCopy.shareAlt;
 export const dynamicParams = false;
 
 export function generateStaticParams() {

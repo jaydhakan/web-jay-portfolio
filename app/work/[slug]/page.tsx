@@ -6,22 +6,27 @@ import { ArrowRight, Check } from "lucide-react";
 import { projects, sections, testimonials } from "@/data/content";
 import { formatStat } from "@/data/work";
 import { publicImageExists } from "@/lib/images";
+import { visibleNotes } from "@/lib/notes";
 import { pageMetadata } from "@/lib/site";
 import { JsonLd } from "@/lib/json-ld";
 import { breadcrumbs, caseStudyArticle } from "@/lib/structured-data";
 import { MetricCover } from "@/components/work/MetricCover";
 import { ArchitectureSection, DemoSection, availableImages, availableVideo } from "@/components/work/CaseStudyMedia";
 import { blurProps } from "@/lib/blur";
-import { FlowImage } from "@/components/media/FlowImage";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { Chip } from "@/components/ui/Chip";
-import { Button } from "@/components/ui/Button";
 import { ScrubReveal } from "@/components/motion/ScrubReveal";
 import { CaseStudySidebar } from "@/components/work/CaseStudySidebar";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { Testimonials } from "@/components/sections/Testimonials";
+import { CTABanner } from "@/components/sections/CTABanner";
+import { longformText } from "@/components/notes/NoteBody";
+import { cn } from "@/lib/utils";
 
 type PageProps = { params: Promise<{ slug: string }> };
+
+/* sm column count of the outcome strip, by number of stats (static classes). */
+const outcomeCols = ["", "", "sm:grid-cols-2", "sm:grid-cols-3", "sm:grid-cols-4"];
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -50,10 +55,13 @@ export default async function CaseStudyPage({ params }: PageProps) {
   const project = projects[index];
   const next = projects[(index + 1) % projects.length];
   const { caseStudy } = project;
+  const copy = sections.caseStudy;
   const hasCover = publicImageExists(project.coverImage);
   const nextHasCover = publicImageExists(next.coverImage);
+  const outcome = caseStudy.results.slice(0, 4);
+  const relatedNote = visibleNotes().find((n) => n.projectSlug === project.slug);
 
-  const labels = sections.caseStudy.sections;
+  const labels = copy.sections;
   const diagrams = availableImages(project.media?.diagrams);
   const screenshots = availableImages(project.media?.screenshots);
   const video = availableVideo(project.media?.video);
@@ -71,14 +79,16 @@ export default async function CaseStudyPage({ params }: PageProps) {
   ];
 
   const meta = [
-    { label: "Client", value: project.client },
-    { label: "Timeline", value: caseStudy.timeline },
-    { label: "My Role", value: caseStudy.role },
-    { label: "Category", value: project.category },
+    { label: copy.meta.client, value: project.client },
+    { label: copy.meta.timeline, value: caseStudy.timeline },
+    { label: copy.meta.role, value: caseStudy.role },
+    { label: copy.meta.category, value: project.category },
   ].filter((item): item is { label: string; value: string } => Boolean(item.value));
 
+  const paragraph = cn("mt-4 measure text-ink-dim", longformText);
+
   return (
-    <main id="main-content" tabIndex={-1} className="pb-24 pt-32">
+    <main id="main-content" tabIndex={-1} className="pt-32">
       <ScrollProgress />
       <JsonLd
         data={[
@@ -89,9 +99,9 @@ export default async function CaseStudyPage({ params }: PageProps) {
           ]),
         ]}
       />
-      <div className="mx-auto max-w-7xl px-6">
+      <div className="mx-auto max-w-7xl px-6 pb-(--section-y)">
         <ArrowLink href="/work" back>
-          {sections.caseStudy.backLabel}
+          {copy.backLabel}
         </ArrowLink>
 
         <div className="mt-10 lg:grid lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-16">
@@ -105,14 +115,17 @@ export default async function CaseStudyPage({ params }: PageProps) {
             <header>
               <div className="flex items-center gap-3">
                 <Chip>{project.industry}</Chip>
-                {project.year && <span className="text-xs text-ink-dim">{project.year}</span>}
+                {/* The timeline in the meta row already carries the dates (CS-27). */}
+                {project.year && !caseStudy.timeline && (
+                  <span className="text-xs text-ink-dim">{project.year}</span>
+                )}
               </div>
               <h1 className="mt-5 font-display text-h1 font-bold text-ink">{project.title}</h1>
               <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-dim sm:text-xl">
                 {project.description}
               </p>
 
-              <dl className="mt-9 grid grid-cols-2 gap-x-6 gap-y-5 border-y border-line py-6 sm:grid-cols-4">
+              <dl className="mt-9 grid grid-cols-2 gap-x-6 gap-y-5 border-y border-line py-6 lg:grid-cols-4">
                 {meta.map((item) => (
                   <div key={item.label}>
                     <dt className="text-xs font-medium text-ink-dim">{item.label}</dt>
@@ -121,38 +134,76 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 ))}
               </dl>
 
-              {/* Cinematic cover hero — duotone overlay + subtle scale on hover
-                  (ken-burns proper lands in P11). */}
-              <div className="group surface-card mt-10 aspect-video w-full overflow-hidden">
-                <span
-                  aria-hidden
-                  className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-tr from-canvas/50 via-transparent to-accent/10"
-                />
-                <span
-                  aria-hidden
-                  className="pointer-events-none absolute inset-0 z-10 opacity-60 [box-shadow:inset_0_0_80px_-20px_var(--color-canvas)]"
-                />
-                {hasCover ? (
-                  <FlowImage
+              {/* Outcome strip (CS-R1): the headline results up front, so a skim
+                  gets the outcome before the story. The full Results section stays. */}
+              <section aria-labelledby="outcome-label" className="mt-8">
+                <p id="outcome-label" className="text-label font-medium uppercase text-ink-dim">
+                  {copy.outcomeLabel}
+                </p>
+                {outcome.length > 0 ? (
+                  <dl className={cn("mt-4 grid grid-cols-2 gap-x-6 gap-y-5", outcomeCols[outcome.length])}>
+                    {outcome.map((stat) => (
+                      <div key={stat.label} className="flex flex-col-reverse justify-end">
+                        <dt className="mt-1.5 text-sm leading-snug text-ink-dim">{stat.label}</dt>
+                        <dd className="font-mono text-2xl font-semibold tabular-nums text-ink">
+                          {formatStat(stat)}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                ) : (
+                  <p className="mt-3 font-display text-2xl font-semibold text-ink">{project.result}</p>
+                )}
+              </section>
+
+              {/* Only a real cover is shown: without one, the outcome strip above
+                  already says what a MetricCover would (CS-05, CS-14, CS-15). */}
+              {hasCover && (
+                <div className="surface-card mt-10 aspect-video w-full overflow-hidden">
+                  <Image
                     src={project.coverImage}
-                    alt={`${project.title}: ${project.description}`}
+                    alt={project.coverAlt ?? ""}
+                    fill
                     priority
                     sizes="(min-width: 1024px) 768px, 100vw"
-                    imageClassName="ken-burns"
+                    className="ken-burns object-cover"
+                    {...blurProps(project.coverImage)}
                   />
-                ) : (
-                  <MetricCover project={project} />
-                )}
-              </div>
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-canvas/50 via-transparent to-accent/10"
+                  />
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute inset-0 opacity-60 [box-shadow:inset_0_0_80px_-20px_var(--color-canvas)]"
+                  />
+                </div>
+              )}
             </header>
+
+            {/* Section jumps below lg, where the sidebar is hidden (CS-22). */}
+            <nav aria-label={copy.sectionsNavLabel} className="-mx-6 mt-10 lg:hidden">
+              <ul className="flex gap-2 overflow-x-auto px-6 py-1 [scrollbar-width:none]">
+                {sidebarItems.map((item) => (
+                  <li key={item.id} className="shrink-0">
+                    <a
+                      href={`#${item.id}`}
+                      className="pressable inline-flex min-h-11 items-center rounded-full px-4 text-sm font-medium text-ink-dim ring-1 ring-inset ring-line-control hover:bg-(--fill-hover) hover:text-ink"
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
 
             <section id="problem" className="scroll-mt-28">
               <h2 className="mt-16 font-display text-2xl font-semibold text-ink">
                 {labels.problem}
               </h2>
-              {caseStudy.problem.map((paragraph) => (
-                <p key={paragraph} className="mt-4 measure text-base text-ink-dim sm:text-lg">
-                  {paragraph}
+              {caseStudy.problem.map((text) => (
+                <p key={text} className={paragraph}>
+                  {text}
                 </p>
               ))}
             </section>
@@ -161,9 +212,9 @@ export default async function CaseStudyPage({ params }: PageProps) {
               <h2 className="mt-14 font-display text-2xl font-semibold text-ink">
                 {labels.approach}
               </h2>
-              {caseStudy.approach.map((paragraph) => (
-                <p key={paragraph} className="mt-4 measure text-base text-ink-dim sm:text-lg">
-                  {paragraph}
+              {caseStudy.approach.map((text) => (
+                <p key={text} className={paragraph}>
+                  {text}
                 </p>
               ))}
             </section>
@@ -178,7 +229,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 {caseStudy.built.map((item) => (
                   <li key={item} className="flex items-start gap-3">
                     <Check aria-hidden className="mt-1.5 size-(--icon-sm) shrink-0 text-accent" />
-                    <span className="measure text-base text-ink-dim sm:text-lg">{item}</span>
+                    <span className={cn("measure text-ink-dim", longformText)}>{item}</span>
                   </li>
                 ))}
               </ul>
@@ -191,17 +242,16 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 <h2 className="mt-14 font-display text-2xl font-semibold text-ink">
                   {labels.results}
                 </h2>
-                {/* Oversized scrubbed results set-piece (V3 P12) — the numbers
-                    scale up + brighten through the viewport as a cinematic beat. */}
+                {/* The numbers scale up and brighten as they scroll through. */}
                 <ScrubReveal
                   as="dl"
-                  className="mt-10 grid grid-cols-2 gap-x-8 gap-y-12"
+                  className="mt-10 grid grid-cols-1 gap-x-8 gap-y-12 min-[420px]:grid-cols-2"
                 >
                   {caseStudy.results.map((stat) => (
                     // dt before dd (valid <dl>, term read first); reversed visually.
-                    <div key={stat.label} className="flex flex-col-reverse">
+                    <div key={stat.label} className="flex flex-col-reverse justify-end">
                       <dt className="mt-3 text-sm leading-snug text-ink-dim">{stat.label}</dt>
-                      <dd className="whitespace-nowrap font-mono text-stat font-semibold tabular-nums text-ink">
+                      <dd className="font-mono text-stat font-semibold tabular-nums text-ink">
                         {formatStat(stat)}
                       </dd>
                     </div>
@@ -214,60 +264,43 @@ export default async function CaseStudyPage({ params }: PageProps) {
               {caseStudy.narrative}
             </p>
 
+            {relatedNote && (
+              <ArrowLink href={`/notes/${relatedNote.slug}`} className="mt-8 text-base">
+                {copy.relatedNote}: {relatedNote.title}
+              </ArrowLink>
+            )}
+
             <Testimonials projectSlug={project.slug} className="mt-14" />
 
-            {/* Contact path below lg, where the sidebar (and its CTA) is hidden —
-                every case study should end on a way to start one. */}
-            <div className="surface-card mt-12 flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:justify-between lg:hidden">
-              <p className="font-display text-lg font-semibold text-ink">Building something similar?</p>
-              <Button href="/contact" size="md" withArrow>
-                Start a Similar Project
-              </Button>
-            </div>
-
-            {/* Bold next-project card — chains case studies cinematically. */}
-            <nav aria-label="Next project" className="mt-20 border-t border-line pt-10">
+            <nav aria-label={copy.nextProject} className="mt-20 border-t border-line pt-10">
               <Link
                 href={`/work/${next.slug}`}
-                className="group flex items-center gap-6 rounded-card transition-[scale] duration-(--duration-spring) ease-spring focus-visible:outline-offset-4 active:scale-[0.985] active:duration-(--duration-press) active:ease-out"
+                className="group flex items-center gap-6 rounded-card transition-[scale] duration-(--duration-spring) ease-spring focus-visible:outline-offset-4 active:scale-[0.985] active:duration-(--duration-press) active:ease-out motion-reduce:active:scale-100"
               >
-                <div className="relative aspect-[16/10] w-32 shrink-0 overflow-hidden rounded-xl ring-1 ring-line sm:w-44">
-                  <span
-                    aria-hidden
-                    className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-tr from-canvas/40 to-transparent"
-                  />
+                <div className="surface-card aspect-[16/10] w-32 shrink-0 overflow-hidden sm:w-44">
                   {nextHasCover ? (
                     <Image
                       src={next.coverImage}
                       alt=""
                       fill
                       sizes="176px"
-                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                      className="object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-105"
                       {...blurProps(next.coverImage)}
                     />
                   ) : (
-                    <div
-                      aria-hidden
-                      className="size-full bg-elevated"
-                      style={{
-                        backgroundImage:
-                          "radial-gradient(ellipse 80% 90% at 70% 20%, color-mix(in oklab, var(--accent) 14%, transparent), transparent 65%)",
-                      }}
-                    />
+                    <MetricCover project={next} size="sm" decorative />
                   )}
                 </div>
                 <div className="min-w-0">
-                  <p className="text-label font-medium uppercase text-ink-dim">
-                    {sections.caseStudy.nextProject}
-                  </p>
-                  <h2 className="mt-2 font-display text-2xl font-bold text-ink transition-colors duration-200 group-hover:text-accent">
+                  <p className="text-label font-medium uppercase text-ink-dim">{copy.nextProject}</p>
+                  <p className="mt-2 font-display text-2xl font-bold text-ink transition-colors duration-200 group-hover:text-accent">
                     {next.title}
-                  </h2>
+                  </p>
                   <span className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-ink-dim">
-                    View case study
+                    {copy.viewCaseStudy}
                     <ArrowRight
                       aria-hidden
-                      className="size-(--icon-sm) transition-transform duration-200 ease-out group-hover:translate-x-1"
+                      className="size-(--icon-sm) transition-transform duration-200 ease-out motion-safe:group-hover:translate-x-1"
                     />
                   </span>
                 </div>
@@ -276,6 +309,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
           </article>
         </div>
       </div>
+      <CTABanner />
     </main>
   );
 }

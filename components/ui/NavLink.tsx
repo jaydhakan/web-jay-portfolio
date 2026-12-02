@@ -9,8 +9,8 @@ type NavLinkProps = {
   density?: NavLinkDensity;
   /** Marks the current page/section: accent colour + aria-current. */
   current?: boolean;
-  /** aria-current value when `current` (a section in a TOC is "true"). */
-  currentValue?: "page" | "true";
+  /** aria-current value when `current` (a section in a TOC is "location"). */
+  currentValue?: "page" | "location" | "true";
   external?: boolean;
   ref?: React.Ref<HTMLAnchorElement>;
   onClick?: React.MouseEventHandler<HTMLAnchorElement>;

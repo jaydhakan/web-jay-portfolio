@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { NavLink } from "@/components/ui/NavLink";
+import { sections } from "@/data/content";
 
 type SidebarItem = { id: string; label: string };
 
@@ -15,7 +16,7 @@ type CaseStudySidebarProps = {
  * Sticky section nav for the case-study split (catalog #13). An accent indicator
  * slides along the rail to the section in view — the active-item line indicator
  * formalizing the scrollytelling. IntersectionObserver drives the active id;
- * the indicator is a 1 px bar placed with translateY + scaleY (transform only,
+ * the indicator is a 2 px bar placed with translateY + scaleY (transform only,
  * DS-19), written straight to the DOM. The first placement is instant; only
  * later moves glide (CS-20). Anchor clicks are native jumps (scroll-mt clears the header).
  */
@@ -88,14 +89,14 @@ export function CaseStudySidebar({ title, items }: CaseStudySidebarProps) {
   }, [activeId, items]);
 
   return (
-    <nav aria-label="Case study sections" className="flex flex-col gap-6">
+    <nav aria-label={sections.caseStudy.sectionsNavLabel} className="flex flex-col gap-6">
       <p className="text-sm font-semibold text-ink">{title}</p>
       <div className="relative">
-        <span aria-hidden className="absolute left-0 top-0 h-full w-px bg-line" />
+        <span aria-hidden className="absolute left-0 top-0 h-full w-0.5 bg-line" />
         <span
           ref={indicatorRef}
           aria-hidden
-          className="absolute left-0 top-0 h-px w-px origin-top bg-accent motion-safe:data-placed:transition-transform motion-safe:data-placed:duration-(--duration-spring) motion-safe:data-placed:ease-spring"
+          className="absolute left-0 top-0 h-px w-0.5 origin-top bg-accent motion-safe:data-placed:transition-transform motion-safe:data-placed:duration-(--duration-spring) motion-safe:data-placed:ease-spring"
           style={{ opacity: 0 }}
         />
         <ul ref={listRef} className="flex flex-col">
@@ -105,7 +106,7 @@ export function CaseStudySidebar({ title, items }: CaseStudySidebarProps) {
                 href={`#${item.id}`}
                 density="toc"
                 current={activeId === item.id}
-                currentValue="true"
+                currentValue="location"
               >
                 {item.label}
               </NavLink>
@@ -113,8 +114,8 @@ export function CaseStudySidebar({ title, items }: CaseStudySidebarProps) {
           ))}
         </ul>
       </div>
-      <Button href="/contact" size="md" className="w-fit">
-        Start a Similar Project
+      <Button href="/contact" size="md" withArrow className="w-fit">
+        {sections.caseStudy.ctaLabel}
       </Button>
     </nav>
   );

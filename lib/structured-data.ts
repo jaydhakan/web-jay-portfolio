@@ -84,7 +84,7 @@ export function caseStudyArticle(project: Project) {
     description: project.description,
     url,
     mainEntityOfPage: url,
-    image: `${url}/opengraph-image`,
+    image: `${url}/opengraph-image/card`,
     datePublished: project.datePublished,
     dateModified: project.dateModified ?? project.datePublished,
     author: { "@id": PERSON_ID },

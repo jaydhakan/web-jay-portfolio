@@ -7,6 +7,10 @@ for (const note of notes) {
   if (note.published && !/^\d{4}-\d{2}-\d{2}$/.test(note.date)) {
     throw new Error(`data/notes.ts: published note "${note.slug}" needs an ISO \`date\` (YYYY-MM-DD).`);
   }
+  // CS-09: an unresolved "[JAY: …]" marker must never ship.
+  if (note.published && JSON.stringify(note).includes("[JAY")) {
+    throw new Error(`data/notes.ts: published note "${note.slug}" still contains a "[JAY" marker.`);
+  }
 }
 
 /** Notes this build may render, newest first. */

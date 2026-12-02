@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { MediaImage, ProjectMedia } from "@/data/content";
+import { sections, uiCopy, type MediaImage, type ProjectMedia } from "@/data/content";
 import { publicImageExists } from "@/lib/images";
 
 /**
@@ -32,20 +32,37 @@ function embedUrl(src: string): string {
   return src;
 }
 
-function Figure({ img, priority = false }: { img: MediaImage; priority?: boolean }) {
+/** `zoomable`: the image links to the full-size file in a new tab, for
+    diagrams that are unreadable at phone width (CS-31). */
+function Figure({ img, zoomable = false }: { img: MediaImage; zoomable?: boolean }) {
+  const image = (
+    <Image
+      src={img.src}
+      alt={img.alt}
+      width={img.width}
+      height={img.height}
+      sizes="(min-width: 1024px) 768px, 100vw"
+      className="h-auto w-full"
+    />
+  );
   return (
     <figure>
-      <div className="surface-card overflow-hidden">
-        <Image
-          src={img.src}
-          alt={img.alt}
-          width={img.width}
-          height={img.height}
-          sizes="(min-width: 1024px) 768px, 100vw"
-          priority={priority}
-          className="h-auto w-full"
-        />
-      </div>
+      {zoomable ? (
+        <a
+          href={img.src}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="surface-card surface-card-link block overflow-hidden"
+        >
+          {image}
+          <span className="sr-only">
+            {" "}
+            {sections.caseStudy.openFullSize} {uiCopy.newTab}
+          </span>
+        </a>
+      ) : (
+        <div className="surface-card overflow-hidden">{image}</div>
+      )}
       {img.caption && (
         <figcaption className="mt-3 text-sm leading-relaxed text-ink-dim">{img.caption}</figcaption>
       )}
@@ -60,7 +77,7 @@ export function ArchitectureSection({ id, heading, images }: { id: string; headi
       <h2 className="mt-14 font-display text-2xl font-semibold text-ink">{heading}</h2>
       <div className="mt-6 space-y-10">
         {images.map((img) => (
-          <Figure key={img.src} img={img} />
+          <Figure key={img.src} img={img} zoomable />
         ))}
       </div>
     </section>
@@ -95,13 +112,22 @@ export function DemoSection({
               aria-label={video.title}
             >
               <source src={video.src} type={video.src.endsWith(".webm") ? "video/webm" : "video/mp4"} />
+              {video.captions && publicImageExists(video.captions) && (
+                <track
+                  kind="captions"
+                  src={video.captions}
+                  srcLang="en"
+                  label={sections.caseStudy.captionsLabel}
+                  default
+                />
+              )}
             </video>
           ) : (
             <iframe
               src={embedUrl(video.src)}
               title={video.title}
               loading="lazy"
-              allow="fullscreen; picture-in-picture"
+              allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
               allowFullScreen
               className="aspect-video w-full"
             />

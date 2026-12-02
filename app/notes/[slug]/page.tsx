@@ -69,13 +69,13 @@ export default async function NotePage({ params }: PageProps) {
         />
       )}
 
-      <article className="mx-auto max-w-[68ch] px-6 pb-24">
+      <article className="mx-auto max-w-3xl px-6 pb-24">
         <ArrowLink href="/notes" back>
           {notesCopy.backLabel}
         </ArrowLink>
 
         {!note.published && (
-          <p role="note" className="mt-8 rounded-field border border-err/40 bg-err/[0.06] px-4 py-3 text-sm text-err">
+          <p role="note" className="mt-8 rounded-field bg-(--fill-hover) px-4 py-3 text-sm text-ink-dim ring-1 ring-inset ring-line">
             {notesCopy.draftBanner}
           </p>
         )}
@@ -93,7 +93,7 @@ export default async function NotePage({ params }: PageProps) {
                 )}
               </>
             ) : (
-              "Draft"
+              notesCopy.draftLabel
             )}
             <span aria-hidden> · </span>
             {readingMinutes(note)} {notesCopy.readingTime}
@@ -101,7 +101,7 @@ export default async function NotePage({ params }: PageProps) {
           <h1 className="mt-4 font-display text-h1 font-bold text-ink">
             {note.title}
           </h1>
-          <p className="mt-6 text-xl leading-relaxed text-ink">{note.description}</p>
+          <p className="mt-6 measure text-xl leading-relaxed text-ink">{note.description}</p>
         </header>
 
         <NoteBody blocks={note.body} />
