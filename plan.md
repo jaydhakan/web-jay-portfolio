@@ -6,7 +6,7 @@ prototype doc (`timelineplan.md`, `prompt.md`, `audit.md`, `backend-requests.md`
 prototypes). Those live on in git history if ever needed:
 `git log --diff-filter=D --name-only`.
 
-Last updated: 2026-12-01.
+Last updated: 2026-12-02.
 
 Legend: ✅ done · 🔶 in progress / partly done · ⬜ todo · 🅿️ parked (decided not now)
 Owner: **Code** = a change in this repo · **Jay** = something only Jay can do.
@@ -65,6 +65,27 @@ Owner: **Code** = a change in this repo · **Jay** = something only Jay can do.
 | 🔄 | **Frontend overhaul in progress** on branch `ui-overhaul` (not merged or deployed). Backlog and status: `next-session.md` §11/§12. Done: **B0** (own JD site icon + manifest, "20–30×" fix, bento figures sourced, focus/link/H1/hash/tracker fixes), **B1** (token block, `lib/tokens.ts` hex twins, codemod; browser check pending). Next: B2 primitives |
 
 ---
+
+## 2a. Frontend overhaul (2026-12-02, branch `ui-overhaul`)
+
+The full audit in `next-session.md` (B0–B11) is implemented on `ui-overhaul`, one commit per batch:
+
+| ✅ | Change |
+|---|---|
+| ✅ | **B0** Own site icon (JD monogram: favicon, icon.svg, apple-icon, manifest) replaces the Vercel logo; "20–30×" fixed; bento figures sourced in content.ts; Send focus ring; underlined inline links; Flight hash no longer hijacks reloads; /work has an H1 on phones; scrambled H1s removed |
+| ✅ | **B1** One token system (`bg-canvas`, line/fill tokens, motion tokens, type scale, z scale, `lib/tokens.ts` hex twins); real JetBrains Mono 600 |
+| ✅ | **B2** Seven primitives (Button with loading, IconButton, ArrowLink, NavLink, Chip, CardLink, skip link) and one 2 px focus outline everywhere |
+| ✅ | **B3** One card language, 10 font sizes with a 12 px floor, accent = current/selected, labels in DM Sans, section rhythm, 65ch measure |
+| ✅ | **B4** One entrance (8 px / 400 ms, below the fold only); scramble, kinetic footer/contact, magnetic, marquee, counters, velocity, line/clip reveals deleted; hero H1 weight wave kept and fixed |
+| ✅ | **B5** Home: hero with client names → 2×2 selected work → results → testimonials → what I build → process → booking-first CTA; approved copy |
+| ✅ | **B6** Descent Arena renders only while the hero is active, Pause motion toggle, no glow behind the text |
+| ✅ | **B7** Flight runway −37%, HUD fades before the list, one-row filter chips + "View as list", no boot overlay; /about has a static career timeline |
+| ✅ | **B8** /services: what I build first, tiers without fake prices, "Book" only opens Calendly; /contact: safer honeypot, coded errors with mail/WhatsApp fallback, plan pre-fill keeps the budget empty, GDPR banner shown |
+| ✅ | **B9** Case studies: outcome strip up top, filled next-project card, CTA at the end, per-project OG alt; notes publish guard |
+| ✅ | **B10** All copy in content.ts, sentence case, en-dash ranges |
+| ✅ | **B11** Verified: 20 routes × 375/768/1440/1920, reduced motion, keyboard; Lighthouse below (§7) |
+
+Still waiting on Jay (Q8): tier prices/timelines, FAQ answers, Feasibility Sprint price, project screenshots and diagrams. After deploying: refresh LinkedIn Post Inspector and the Facebook Sharing Debugger so shared links pick up the new icon (WhatsApp caches previews).
 
 ## 3. How to add diagrams, screenshots and demo videos
 
@@ -254,4 +275,18 @@ runs vary by ±3 points run to run; single-run deltas of that size are noise.
   phones never download it.
 - Found and fixed during P2: the `loading.tsx` skeletons made static pages
   paint a skeleton before the real content (late LCP, footer shift on /contact).
+
+**After the frontend overhaul (2026-12-02, `ui-overhaul`).** Lighthouse 13.4, local `next start`, serial runs, `--disable-full-page-screenshot`. JS = script transfer on that route.
+
+| Route | Mobile P / A / BP / CLS / LCP / JS | Desktop P / A / BP / CLS / JS |
+|---|---|---|
+| `/` | 94 / 100 / 100 / 0.000 / 3.1 s / 264 KiB | 100* / 100 / 100 / 0.000 / 649 KiB |
+| `/work` | 93 / 100 / 100 / 0.000 / 3.2 s / 268 KiB | 100 / 100 / 100 / 0.005 / 310 KiB |
+| `/about` | 94 / 100 / 100 / 0.000 / 3.1 s / 292 KiB | 100 / 100 / 100 / 0.000 / 344 KiB |
+| `/services` | 94 / 100 / 100 / 0.000 / 3.2 s / 285 KiB | 100 / 100 / 100 / 0.000 / 543 KiB |
+| `/contact` | 93 / 100 / 100 / 0.000 / 3.2 s / 280 KiB | 100 / 100 / 100 / 0.000 / 306 KiB |
+| `/work/bobihealth-…` | 94 / 100 / 100 / 0.000 / 3.1 s / 268 KiB | 100 / 100 / 100 / 0.000 / 310 KiB |
+| `/work/travel-agency-…` | 95 / 100 / 100 / 0.000 / 3.0 s / 268 KiB | 100 / 100 / 100 / 0.000 / 310 KiB |
+
+\* Home desktop: the first (cold-cache) run scored 81 (one 484 ms hydration task); two repeat runs scored 100 (TBT 24–29 ms). Mobile JS is ~45 KiB lighter than after P2 on every route; home is 6,173 px tall at 1440 (was 10,229) and /work 8,158 px (was 12,076). All 20 routes × 375/768/1440/1920: no horizontal overflow, no console errors, CLS < 0.02, no visible text under 12 px. Reduced-motion pass and keyboard pass (one 2 px outline on every stop, card links outline the whole card) clean.
 

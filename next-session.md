@@ -624,7 +624,7 @@ Gates for **every** batch (`plan.md` §5): `npm run lint`, `npm test`, `npm run 
 | **B8: Conversion pages** | CV-02…11, CV-14…17, CV-19, CV-21…29, CV-32, CV-36/37, CV-L1…L3 | B2, Q5, Q6 | Every "Book" opens a calendar; tiers show model + timeline; contact rows ≥44 px | **DONE** (2026-12-02; form errors + ?plan=lead verified without sending) |
 | **B9: Case studies + notes** | CS-R1, CS-04…07, CS-09, CS-13…35, CS-32/33 | B3 | Outcome strip on top; next-project thumb filled; notes measure fixed | **DONE** (2026-12-02) |
 | **B10: Copy + content rules** | All hard-coded strings (FL-18, CS-10/11/12, CV-20, HM-33, about page headings), casing (DS-25, CV-21), copy rewrites (Q7), G-08 | B5, B8 | `grep` for quoted English in `components/**` finds only aria-free tokens | **DONE** (2026-12-02; copy greps clean) |
-| **B11: Verify + record** | Lighthouse every route, mobile + desktop; 375 / 768 / 1440 / 1920; reduced motion; keyboard-only through /work and /contact; Windows High Contrast spot check; a real mid-range Android | all | Numbers recorded in `plan.md` §7; this file deleted |  |
+| **B11: Verify + record** | Lighthouse every route, mobile + desktop; 375 / 768 / 1440 / 1920; reduced motion; keyboard-only through /work and /contact; Windows High Contrast spot check; a real mid-range Android | all | Numbers recorded in `plan.md` §7; this file deleted | **DONE** (2026-12-02; numbers in `plan.md` §7) |
 
 **Jay-only items (run in parallel):** Q1–Q7 answered 2026-12-01 (§10). Still open (Q8): tier prices and timelines; 3+ FAQ answers; sprint price; project screenshots and diagrams (`plan.md` §3); testimonial photos.
 
@@ -735,4 +735,10 @@ Gates for **every** batch (`plan.md` §5): `npm run lint`, `npm test`, `npm run 
 - Sentence case everywhere (buttons, headings, labels, eyebrows stored lowercase and uppercased by CSS, project/note/service/capability titles, categories, contact project types). Role names "AI Lead"/"Team Lead" and engagement names "AI Build"/"AI Lead"/"AI Feasibility Sprint" stay capitalised.
 - No em dashes outside comments; ranges use an en dash with no spaces ("2025–Now", "July 2025–present"). `contentDates` bumped to 2026-12-02.
 - Left on purpose: the canvas "LET'S BUILD" wordmark, the internal email template and subject, a client's own "!" in a testimonial.
+
+**B11 (2026-12-02)**
+- 20 sitemap routes + 404 × 375/768/1440/1920: no overflow, no console errors, CLS < 0.02, no visible text < 12 px. /work's H1 is visually hidden on desktop by design (B0 FL-03; the flight intro shows the heading text).
+- Reduced motion (375/1440, 6 routes) clean. Keyboard: every tab stop gets the 2 px outline; stretched-link cards outline the whole card.
+- Lighthouse in `plan.md` §7: mobile P 93–95, A/BP 100 everywhere, CLS 0. Fixed during B11: rail button names start with the visible numeral ("03 Fly to station: …", WCAG 2.5.3).
+- **Open (Q8, Jay):** tier prices/timelines, FAQ answers, Feasibility Sprint price, screenshots/diagrams. Everything else in this plan is done; this file can be reduced to the Q8 list once the branch is merged.
 

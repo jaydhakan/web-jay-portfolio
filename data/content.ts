@@ -1169,7 +1169,7 @@ export const flightCopy = {
   viewAsList: "View as list",
   filterLabel: "Filter projects by category",
   readCaseStudy: "Read the case study",
-  /** Rail button name: "Fly to station 3: <title>". */
+  /** Rail button name: "03 Fly to station: <title>" (starts with the visible numeral, WCAG 2.5.3). */
   railLabel: "Fly to station",
   /** First headline line: "<n> systems, shipped." */
   headlineCountTail: "systems, shipped.",

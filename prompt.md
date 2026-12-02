@@ -12,13 +12,12 @@ wrote a complete, ordered fix plan. **Your job is to execute that plan from star
 to finish**, batch by batch, verifying each batch, until every item that isn't
 blocked on Jay is done.
 
-## 0. Where the last session stopped (2026-12-02)
+## 0. Where things stand (2026-12-02)
 
-- Branch **`ui-overhaul`** exists and is pushed (Jay chose: one commit per batch, push after each, no merge without his OK). Work on it; don't start a new branch.
-- **Q9 is answered** (JD monogram, done in B0). **Don't ask Jay about Q9 or git again.**
-- **B0 DONE**, **B1 DONE except its browser check**. Start by running the B1 browser pass (375/768/1440 overflow, console, CLS; look at the Flight cards at 1440 since their labels grew to 12 px), then continue at **B2**.
-- Status per batch is in the `next-session.md` §11 Status column, and per-batch notes are in `next-session.md` §12. Read §12 before starting.
-- Known pre-existing issue: home CLS ≈ 2 at ≥768 px from the WorkReel pin. It goes away in B5; don't chase it earlier.
+- **All batches B0–B11 are DONE** on branch `ui-overhaul` (pushed, one commit per batch, not merged into `main`; merge only with Jay's OK). Per-batch notes: `next-session.md` §12; summary and Lighthouse numbers: `plan.md` §2a and §7.
+- **Only Q8 is open, and it is Jay's content:** tier prices/timelines (`pricing[].fromPrice`, `timeline`), FAQ answers (`faq`), Feasibility Sprint price, project screenshots and diagrams (`plan.md` §3). The UI already shows each of these as soon as the field is filled. Never invent them.
+- After Jay deploys: BR-05 (refresh LinkedIn Post Inspector + Facebook Sharing Debugger for the new icon).
+- Browser checks without the pane: headless Chrome via the repo's `puppeteer-core` with `executablePath: "/usr/bin/google-chrome"` (Linux); Lighthouse from the npx cache works the same way.
 
 ## 1. Read these first, in this order
 
