@@ -2,7 +2,9 @@
  * SINGLE SOURCE OF TRUTH for all site content.
  * Zero hardcoded strings in components.
  *
- * Positioning: AI Lead & Team Lead. AI systems lead; data infrastructure
+ * Positioning: Forward Deployed AI Engineer (Jay, 2026-12-02): one title everywhere;
+ * AI Lead and Team Lead appear only as proof (bio, timeline, case-study roles,
+ * the AI Lead engagement). Data infrastructure
  * (scraping) is supporting experience, never the headline.
  *
  * Sources: Jay's case-study documents (travel, accounting/legal SaaS, payer
@@ -135,9 +137,9 @@ const WHATSAPP_NUMBER = "916352463411";
 
 export const siteConfig = {
   name: "Jay Dhakan",
-  role: "AI Lead & Team Lead",
+  role: "Forward Deployed AI Engineer",
   tagline:
-    "AI Lead and Team Lead. I design and ship voice agents, LLM and document-AI systems, and applied ML that hold up in production. Based in India, working worldwide.",
+    "Forward deployed AI engineer. I embed with your team, ship voice agents, LLM and document-AI systems, and applied ML that hold up in production, then lead the team that runs them. Based in India, working worldwide.",
   email: "jaydhakan11@gmail.com",
   phone: "+91 63524 63411",
   whatsappUrl: `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
@@ -243,10 +245,10 @@ export const booking = {
 
 export const profile = {
   name: "Jay Dhakan",
-  role: "AI Lead & Team Lead",
+  role: "Forward Deployed AI Engineer",
   location: "Based in India · Available worldwide",
   // First-person, conversational.
-  bio: "I'm Jay, an AI Lead and Team Lead with 5+ years of shipping production systems. I architect AI products end to end, from voice agents and LLM pipelines to forecasting and scoring models, and I lead the teams that build them. My rule: every model answers to evidence, every system answers to a metric, and nothing reaches a client until it survives real traffic.",
+  bio: "I'm Jay, a forward deployed AI engineer with 5+ years of shipping production systems. I work inside client teams: I architect AI products end to end, from voice agents and LLM pipelines to forecasting and scoring models, and as an AI Lead and Team Lead I've led the teams that build them, including an eight-person team. My rule: every model answers to evidence, every system answers to a metric, and nothing reaches a client until it survives real traffic.",
   skills: [
     "AI agents & voice AI",
     "LLM, RAG & document AI",
@@ -273,7 +275,7 @@ export const hero = {
   h1Line1: "I build voice agents, document AI and ML",
   h1Line2: "that run in production.",
   subheading:
-    "I help startup founders and CTOs ship voice agents, LLM and document-AI features, and applied ML, then lead the team that runs them in production.",
+    "Forward deployed AI engineer for startup founders and CTOs: I embed with your team, ship voice agents, LLM and document-AI features and applied ML into your stack, then lead the team that runs them.",
   ctaPrimary: { label: "See my work", href: "/work" },
   ctaSecondary: { label: "Let's talk", href: "/contact" },
   // Credibility proof near the fold. Static, exact-formatted figures.
@@ -1478,9 +1480,9 @@ export const sections = {
   },
   aboutPage: {
     eyebrow: "About me",
-    heading: "AI Lead. Team Lead. Shipping machine.",
+    heading: "Forward deployed AI engineer.",
     subheading:
-      "I'm Jay Dhakan, an AI Lead and Team Lead. I architect AI systems, lead the teams that build them, and stay accountable until they work in production.",
+      "I'm Jay Dhakan, a forward deployed AI engineer. I embed with your team, architect the AI system, lead the people who build it, and stay accountable until it works in production.",
     storyEyebrow: "How I got here",
     platformsLabel: "Find me on",
     toolkitHeading: "What I work with",
@@ -1651,9 +1653,9 @@ export const legalCopy = {
 
 export const seo = {
   home: {
-    title: "Jay Dhakan, AI Lead & Team Lead",
+    title: "Jay Dhakan, Forward Deployed AI Engineer",
     description:
-      "AI Lead and Team Lead building voice agents, LLM and document-AI systems, and applied ML that ship to production. Based in India, working worldwide.",
+      "Forward deployed AI engineer. I embed with your team, ship voice agents, LLM and document-AI systems and applied ML into your stack, and lead the team that runs them. Based in India, working worldwide.",
   },
   work: {
     title: "My work",
@@ -1663,7 +1665,7 @@ export const seo = {
   about: {
     title: "About Jay Dhakan",
     description:
-      "AI Lead and Team Lead with 5+ years shipping production systems. Youngest winner of the 2024 Mr Perfectionist award.",
+      "Forward deployed AI engineer with 5+ years shipping production systems. AI Lead and Team Lead; youngest winner of the 2024 Mr Perfectionist award.",
   },
   services: {
     title: "Services",

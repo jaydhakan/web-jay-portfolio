@@ -77,9 +77,8 @@ export default function AboutPage() {
           </div>
           <div className="min-w-0">
             <h2 className="font-display text-2xl font-bold text-ink">{profile.name}</h2>
-            <p className="mt-1 text-sm text-ink-dim">
-              {profile.role}, {profile.location}
-            </p>
+            <p className="mt-1 text-sm font-medium text-ink">{profile.role}</p>
+            <p className="mt-0.5 text-sm text-ink-dim">{profile.location}</p>
             <p className="mt-4 max-w-md text-base text-ink-dim">
               {siteConfig.tagline}
             </p>

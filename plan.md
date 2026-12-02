@@ -17,7 +17,7 @@ Owner: **Code** = a change in this repo · **Jay** = something only Jay can do.
 
 ## 1. What this site is for
 
-- **Who:** Jay Dhakan, AI Lead & Team Lead (India, works worldwide).
+- **Who:** Jay Dhakan, Forward Deployed AI Engineer (India, works worldwide). Positioning set 2026-12-02 (Jay): one title everywhere (tab, Google, share card, /about); "AI Lead" and "Team Lead" appear only as proof (bio, career timeline, case-study roles, the AI Lead engagement).
 - **Buyer:** startup founders, CTOs and product leads, arriving from Upwork,
   LinkedIn and referrals. They scan in seconds and need two answers fast:
   *what does he build?* and *can I trust him with money?*
@@ -226,7 +226,7 @@ sidebar link.
   find me.
 - **Recommended Calendly settings still to check:** 15-min buffer after calls, ~4
   calls/day limit, consider dropping Sunday, email reminders 24 h and 1 h before,
-  same profile photo as the site, landing name "Jay Dhakan — AI Lead & Team Lead".
+  same profile photo as the site, landing name "Jay Dhakan, Forward Deployed AI Engineer".
 - **Analytics:** count `booking_click` once analytics lands (parked with the backend work).
 
 ---
