@@ -14,10 +14,9 @@ import { CTABanner } from "@/components/sections/CTABanner";
 export default function Home() {
   return (
     <main id="main-content" tabIndex={-1}>
-      {/* THE DESCENT ARENA (plan.md): a live, playable gradient-descent loss landscape
-          — home's one page-wide governed canvas; poster on mobile/RM. */}
-      <DescentArena />
       <Hero />
+      {/* After <Hero/> so its Pause toggle follows the hero copy in tab order; the canvas itself is fixed behind the page. */}
+      <DescentArena />
       <TrustedBy />
       <Marquee items={hero.marquee} />
       <ImpactStats />

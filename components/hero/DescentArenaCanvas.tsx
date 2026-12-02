@@ -5,7 +5,7 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { EffectComposer, Bloom, Vignette } from "@react-three/postprocessing";
 import * as THREE from "three";
 import { silenceThreeClockDeprecation } from "@/lib/three-console";
-import { DPR_CAP, createFpsGuard } from "@/lib/webgl-governance";
+import { createFpsGuard } from "@/lib/webgl-governance";
 import { hex } from "@/lib/tokens";
 
 silenceThreeClockDeprecation();
@@ -26,13 +26,16 @@ silenceThreeClockDeprecation();
  *   a local minimum get an SGD-style random kick (on-thesis, and it reads as life).
  * - The POINTER raises a gaussian bump in the height function (same term in GLSL and
  *   JS): you deform the objective and the optimizers physically swerve around it.
- * - CLICK drops a new probe at the cursor with a birth flare (window listener —
- *   the canvas layer itself stays pointer-events-none; clicks on links/buttons are
- *   ignored; spawning is limited to the hero fold).
  * - SCROLL past the fold pulls the camera up toward a quiet top-down contour view and
  *   dims everything (uDim) — the arena becomes ambient cartography for the page body.
  *
- * Governance: DPR-capped, FPS-guarded (strain drops bloom first), desktop-tier only
+ * Frame budget (HM-01): `frameloop="demand"` driven by our own ~60 Hz invalidate loop
+ * while the hero is on screen. Past the fold it renders one final frame and stops
+ * (static contour map) until the visitor scrolls back up; a hidden tab or the
+ * "Pause motion" toggle stops it too. Time is an accumulated, clamped `simTime`, so
+ * the hills never jump after a pause.
+ *
+ * Governance: DPR [1, 1.5], FPS-guarded (strain drops bloom first), desktop-tier only
  * mounts this file at all (the DescentArena gate); reduced-motion / mobile / no-WebGL
  * live on the poster. All motion is time+scroll-driven uniforms and one small typed-
  * array update per frame — no per-frame allocations.
@@ -120,8 +123,8 @@ const TERRAIN_VERT = /* glsl */ `
 
 const TERRAIN_FRAG = /* glsl */ `
   precision highp float;
-  uniform vec3 uBase, uColorA, uColorB, uColorC;
-  uniform float uTime, uScroll, uIntensity, uFogNear, uFogFar;
+  uniform vec3 uBase, uColorA, uColorB;
+  uniform float uIntensity, uFogNear, uFogFar;
   varying float vHeight;
   varying float vNdcX;
   varying float vNdcY;
@@ -149,18 +152,10 @@ const TERRAIN_FRAG = /* glsl */ `
     // Valley-floor wash so the basin reads as depth, not just outline.
     float basin = smoothstep(2.0, -5.2, h);
 
-    // A band of light sweeps from the ridges down into the basin (the optimizer
-    // stepping downhill; scroll advances it).
-    float level = mix(3.0, -5.5, fract(uTime * 0.05 + uScroll * 0.6));
-    float descend = 1.0 - smoothstep(0.0, 0.5, abs(h - level));
-    float live = 1.0 + 0.6 * descend;
-
     vec3 col = uBase;
     col = mix(col, uColorB, basin * 0.22 * gate * uIntensity);
-    col = mix(col, uColorA, minorLine * (0.5 + 0.4 * steep) * gate * live * uIntensity);
-    col = mix(col, uColorB, majorLine * (0.7 + 0.3 * steep) * gate * live * uIntensity);
-    float crest = majorLine * descend * gate;
-    col = mix(col, uColorC, clamp(crest, 0.0, 1.0) * uIntensity * 0.6);
+    col = mix(col, uColorA, minorLine * (0.5 + 0.4 * steep) * gate * uIntensity);
+    col = mix(col, uColorB, majorLine * (0.7 + 0.3 * steep) * gate * uIntensity);
 
     float fog = smoothstep(uFogNear, uFogFar, vFog);
     col = mix(col, uBase, fog);
@@ -174,14 +169,16 @@ const TRAIL_VERT = /* glsl */ `
   attribute float aSlot; attribute float aProbe; attribute float aHue;
   uniform float uHeads[${PROBES}];
   uniform float uPixelRatio, uDim;
-  varying float vA; varying float vHue;
+  varying float vA; varying float vHue; varying float vNdcX;
   void main(){
     float head = uHeads[int(aProbe + 0.5)];
     float K = ${TRAIL.toFixed(1)};
     float age = mod(head - aSlot + K, K) / K;
     vA = pow(1.0 - age, 1.8) * uDim;
     vHue = aHue;
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    vec4 clip = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    vNdcX = clip.x / clip.w;
+    gl_Position = clip;
     gl_PointSize = uPixelRatio * (2.0 + 7.0 * vA);
   }
 `;
@@ -189,14 +186,16 @@ const TRAIL_VERT = /* glsl */ `
 const TRAIL_FRAG = /* glsl */ `
   precision highp float;
   uniform vec3 uColA, uColB, uColC;
-  varying float vA; varying float vHue;
+  varying float vA; varying float vHue; varying float vNdcX;
   vec3 ramp(float t){ t = clamp(t,0.0,1.0); return t < 0.5 ? mix(uColA,uColB,t*2.0) : mix(uColB,uColC,(t-0.5)*2.0); }
   void main(){
     vec2 q = gl_PointCoord - 0.5;
     float d2 = dot(q, q);
     float soft = smoothstep(0.25, 0.0, d2);
     vec3 col = ramp(vHue);
-    gl_FragColor = vec4(col * (0.25 + vA), soft * vA * 0.55);
+    // Same text-column guard as the terrain: nothing bright behind the H1.
+    float guard = smoothstep(0.05, 0.45, vNdcX);
+    gl_FragColor = vec4(col * (0.25 + vA), soft * vA * 0.55 * guard);
   }
 `;
 
@@ -205,11 +204,13 @@ const HEAD_VERT = /* glsl */ `
   attribute float aProbe; attribute float aHue;
   uniform float uFlare[${PROBES}];
   uniform float uPixelRatio, uDim;
-  varying float vF; varying float vHue;
+  varying float vF; varying float vHue; varying float vNdcX;
   void main(){
     vF = uFlare[int(aProbe + 0.5)];
     vHue = aHue;
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    vec4 clip = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    vNdcX = clip.x / clip.w;
+    gl_Position = clip;
     gl_PointSize = uPixelRatio * (10.0 + 26.0 * vF) * (0.7 + 0.3 * uDim);
   }
 `;
@@ -218,7 +219,7 @@ const HEAD_FRAG = /* glsl */ `
   precision highp float;
   uniform vec3 uColA, uColB, uColC;
   uniform float uDim;
-  varying float vF; varying float vHue;
+  varying float vF; varying float vHue; varying float vNdcX;
   vec3 ramp(float t){ t = clamp(t,0.0,1.0); return t < 0.5 ? mix(uColA,uColB,t*2.0) : mix(uColB,uColC,(t-0.5)*2.0); }
   void main(){
     vec2 q = gl_PointCoord - 0.5;
@@ -227,6 +228,7 @@ const HEAD_FRAG = /* glsl */ `
     float halo = exp(-d2 * 14.0);
     vec3 col = mix(ramp(vHue), vec3(1.0), core * 0.8);
     float a = (core * 1.1 + halo * 0.45) * (0.55 + 0.45 * vF) * (0.6 + 0.4 * uDim);
+    a *= smoothstep(0.05, 0.45, vNdcX);
     gl_FragColor = vec4(col * (0.8 + 1.4 * vF), a);
   }
 `;
@@ -332,8 +334,8 @@ type Sim = {
   flare: Float32Array;
   stuck: Float32Array;
   heads: Float32Array;
-  spawnCursor: number;
   writeTimer: number;
+  simTime: number;
 };
 
 function createSim(): Sim {
@@ -346,14 +348,28 @@ function createSim(): Sim {
     flare: new Float32Array(PROBES),
     stuck: new Float32Array(PROBES),
     heads: new Float32Array(PROBES),
-    spawnCursor: 0,
     writeTimer: 0,
+    simTime: 0,
   };
 }
 
 // ── scene ─────────────────────────────────────────────────────────────────────
-function ArenaScene({ segments, onStrain }: { segments: [number, number]; onStrain: () => void }) {
+/** ~60 Hz render cap: rAF accumulator, so 120/144 Hz displays average 60 fps. */
+const FRAME_MS = 1000 / 60;
+/** Resume line: the arena re-wakes above 1.25 viewports (its scroll span). */
+const FOLD_SPAN = 1.25;
+
+function ArenaScene({
+  segments,
+  onStrain,
+  paused,
+}: {
+  segments: [number, number];
+  onStrain: () => void;
+  paused: boolean;
+}) {
   const gl = useThree((s) => s.gl);
+  const invalidate = useThree((s) => s.invalidate);
   const px = useMemo(() => gl.getPixelRatio(), [gl]);
 
   const colA = useMemo(() => new THREE.Color(COL_A), []);
@@ -363,7 +379,6 @@ function ArenaScene({ segments, onStrain }: { segments: [number, number]; onStra
   const terrainUniforms = useMemo(
     () => ({
       uTime: { value: 0 },
-      uScroll: { value: 0 },
       uIntensity: { value: 1.0 },
       uFogNear: { value: 14.0 },
       uFogFar: { value: 62.0 },
@@ -371,9 +386,8 @@ function ArenaScene({ segments, onStrain }: { segments: [number, number]; onStra
       uBase: { value: new THREE.Color(BASE_HEX) },
       uColorA: { value: colA },
       uColorB: { value: colB },
-      uColorC: { value: colC },
     }),
-    [colA, colB, colC],
+    [colA, colB],
   );
 
   // Probe state (plane coords): lazy ref — see Sim above.
@@ -464,52 +478,81 @@ function ArenaScene({ segments, onStrain }: { segments: [number, number]; onStra
     [trailGeo, trailMat, headGeo, headMat],
   );
 
-  // Pointer (NDC) + bump state + click-to-spawn.
+  // Pointer (client px) + bump state. `lastMove` stays negative until a real move.
   const pointerNdc = useRef({ x: 0, y: 0, lastMove: -10 });
   const bump = useRef({ x: 0, y: 0, amp: 0 });
-  const spawnQueue = useRef<{ x: number; y: number }[]>([]);
   const camRef = useRef<THREE.Camera | null>(null);
   const raycaster = useMemo(() => new THREE.Raycaster(), []);
   const ndcVec = useMemo(() => new THREE.Vector2(), []);
+  // Set by useFrame once the eased scroll settles past the fold (that frame is the
+  // final one); cleared by the scroll listener below when the visitor comes back up.
+  const frozen = useRef(false);
 
   useEffect(() => {
-    const toPlane = (clientX: number, clientY: number) => {
-      const cam = camRef.current;
-      if (!cam) return null;
-      ndcVec.set((clientX / window.innerWidth) * 2 - 1, -((clientY / window.innerHeight) * 2 - 1));
-      raycaster.setFromCamera(ndcVec, cam);
-      const o = raycaster.ray.origin;
-      const d = raycaster.ray.direction;
-      if (d.y >= -1e-4) return null;
-      const t = -o.y / d.y;
-      const wx = o.x + d.x * t;
-      const wz = o.z + d.z * t;
-      // world (x, 0, z) -> plane coords (x, -z) (group is rotated -PI/2 about X)
-      return { x: wx, y: -wz };
-    };
     const onMove = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
       pointerNdc.current.x = e.clientX;
       pointerNdc.current.y = e.clientY;
       pointerNdc.current.lastMove = performance.now() / 1000;
     };
-    const onClick = (e: MouseEvent) => {
-      // Only a "playing the arena" click: hero fold, not on an interactive element.
-      if (window.scrollY > window.innerHeight * 1.1) return;
-      const el = e.target as HTMLElement | null;
-      if (el?.closest("a,button,input,textarea,select,[role='button'],[data-no-spawn]")) return;
-      const hit = toPlane(e.clientX, e.clientY);
-      if (!hit) return;
-      if (Math.abs(hit.x) > PLANE_W / 2 || Math.abs(hit.y) > PLANE_H / 2) return;
-      spawnQueue.current.push(hit);
-    };
     window.addEventListener("pointermove", onMove, { passive: true });
-    window.addEventListener("click", onClick);
-    return () => {
-      window.removeEventListener("pointermove", onMove);
-      window.removeEventListener("click", onClick);
+    return () => window.removeEventListener("pointermove", onMove);
+  }, []);
+
+  // HM-01: our own ~60 Hz loop drives the demand frameloop. It runs only while the
+  // hero is live (not frozen past the fold, tab visible, motion not paused).
+  useEffect(() => {
+    let raf = 0;
+    let prev = 0;
+    let acc = 0;
+    let lastRaw = -1;
+    const running = () => !paused && !document.hidden && !frozen.current;
+    const tick = (now: number) => {
+      raf = 0;
+      if (!running()) return;
+      acc += prev ? now - prev : FRAME_MS;
+      prev = now;
+      if (acc >= FRAME_MS - 1) {
+        acc = Math.min(acc - FRAME_MS, FRAME_MS);
+        invalidate();
+      }
+      raf = window.requestAnimationFrame(tick);
     };
-  }, [raycaster, ndcVec]);
+    const start = () => {
+      if (raf || !running()) return;
+      prev = 0;
+      acc = 0;
+      raf = window.requestAnimationFrame(tick);
+    };
+    const onScroll = () => {
+      const fold = window.innerHeight * FOLD_SPAN;
+      if (frozen.current && window.scrollY < fold) {
+        frozen.current = false;
+        start();
+      }
+      // Paused: no autonomous motion, but the camera/dim still track scroll (one
+      // render per scroll change inside the span) so the page body stays dimmed.
+      if (paused) {
+        const raw = Math.min(window.scrollY / Math.max(fold, 1), 1);
+        if (raw !== lastRaw) {
+          lastRaw = raw;
+          invalidate();
+        }
+      }
+    };
+    const onVisibility = () => {
+      if (!document.hidden) start();
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("visibilitychange", onVisibility);
+    if (paused) invalidate();
+    else start();
+    return () => {
+      if (raf) window.cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [paused, invalidate]);
 
   const guard = useMemo(() => createFpsGuard({ onStrain }), [onStrain]);
 
@@ -524,23 +567,16 @@ function ArenaScene({ segments, onStrain }: { segments: [number, number]; onStra
   const headRef = useRef<THREE.Points>(null);
   const terrainRef = useRef<THREE.Mesh>(null);
 
-  // Respawn probe i (rim of the basin, or an explicit click position). Touches only
-  // ref-held state + scene objects reached through refs (React-compiler safe).
-  const respawn = (i: number, atX?: number, atY?: number) => {
+  // Respawn probe i on the rim of the basin. Touches only ref-held state + scene
+  // objects reached through refs (React-compiler safe).
+  const respawn = (i: number) => {
     const sim = simRef.current;
     const trail = trailRef.current;
     if (!sim || !trail) return;
-    let nx: number;
-    let ny: number;
-    if (atX !== undefined && atY !== undefined) {
-      nx = atX;
-      ny = atY;
-    } else {
-      const ang = sim.rand() * Math.PI * 2;
-      const rad = 24 + sim.rand() * 12;
-      nx = Math.max(-PLANE_W / 2 + 4, Math.min(PLANE_W / 2 - 4, BASIN.x + Math.cos(ang) * rad));
-      ny = Math.max(-PLANE_H / 2 + 4, Math.min(PLANE_H / 2 - 4, BASIN.y + Math.sin(ang) * rad));
-    }
+    const ang = sim.rand() * Math.PI * 2;
+    const rad = 24 + sim.rand() * 12;
+    const nx = Math.max(-PLANE_W / 2 + 4, Math.min(PLANE_W / 2 - 4, BASIN.x + Math.cos(ang) * rad));
+    const ny = Math.max(-PLANE_H / 2 + 4, Math.min(PLANE_H / 2 - 4, BASIN.y + Math.sin(ang) * rad));
     sim.px[i] = nx;
     sim.py[i] = ny;
     sim.vx[i] = 0;
@@ -560,9 +596,10 @@ function ArenaScene({ segments, onStrain }: { segments: [number, number]; onStra
   };
 
   useFrame((state, delta) => {
-    guard(delta);
-    const t = state.clock.elapsedTime;
-    const dt = Math.min(delta, 1 / 20);
+    // Paused renders only follow scroll: no sim step, and don't feed the FPS guard
+    // (scroll-driven renders are sparse, not a frame-rate signal).
+    if (!paused) guard(delta);
+    const dt = paused ? 0 : Math.min(delta, 1 / 20);
     const cam = state.camera;
     camRef.current = cam;
 
@@ -578,12 +615,17 @@ function ArenaScene({ segments, onStrain }: { segments: [number, number]; onStra
     const terrain = terrainRef.current;
     if (!trail || !head || !terrain) return;
     const tU = (terrain.material as THREE.ShaderMaterial).uniforms;
+    // HM-07: accumulated, clamped sim time (no jump after a hidden tab or a pause).
+    sim.simTime += dt;
+    const t = sim.simTime;
 
     // Scroll: 0..1 over ~1.25 viewports; camera pull-up + global dim.
-    const raw = Math.min(window.scrollY / Math.max(window.innerHeight * 1.25, 1), 1);
-    const ease = 1 - Math.exp(-3 * dt);
-    eased.current.scroll += (raw - eased.current.scroll) * ease;
+    const raw = Math.min(window.scrollY / Math.max(window.innerHeight * FOLD_SPAN, 1), 1);
+    if (paused) eased.current.scroll = raw;
+    else eased.current.scroll += (raw - eased.current.scroll) * (1 - Math.exp(-8 * dt));
     const s = eased.current.scroll;
+    // Past the fold and settled: this frame is the last one (static contour map).
+    if (raw >= 1 && s > 0.98) frozen.current = true;
     const dim = 1 - 0.68 * THREE.MathUtils.smoothstep(s, 0.25, 1);
 
     // Pointer bump: follows the cursor while it moves over the fold, relaxes when idle.
@@ -609,15 +651,7 @@ function ArenaScene({ segments, onStrain }: { segments: [number, number]; onStra
     bump.current.amp += (ampTarget - bump.current.amp) * (1 - Math.exp(-4 * dt));
     (tU.uBump.value as THREE.Vector3).set(bump.current.x, bump.current.y, bump.current.amp);
     tU.uTime.value = t;
-    tU.uScroll.value = s;
     tU.uIntensity.value = dim;
-
-    // Spawns (clicks) — replace probes round-robin.
-    while (spawnQueue.current.length) {
-      const at = spawnQueue.current.shift()!;
-      respawn(sim.spawnCursor % PROBES, at.x, at.y);
-      sim.spawnCursor++;
-    }
 
     // ── momentum gradient descent on the live objective ──
     // Constants tuned in scratchpad/sim-check3.mjs (variant D "calm", softened): the
@@ -717,14 +751,16 @@ function ArenaScene({ segments, onStrain }: { segments: [number, number]; onStra
     (hm.uniforms.uFlare.value as Float32Array).set(sim.flare);
     hm.uniforms.uDim.value = dim;
 
-    // camera rig + pointer parallax
-    const nx = (pointerNdc.current.x / Math.max(window.innerWidth, 1)) * 2 - 1;
-    const ny = -((pointerNdc.current.y / Math.max(window.innerHeight, 1)) * 2 - 1);
-    eased.current.camX += (nx - eased.current.camX) * ease;
-    eased.current.camY += (ny - eased.current.camY) * ease;
+    // camera rig + pointer parallax (HM-05: small, and only near the top of the hero)
+    const parallax = pointerNdc.current.lastMove > 0 && raw < 0.3;
+    const nx = parallax ? (pointerNdc.current.x / Math.max(window.innerWidth, 1)) * 2 - 1 : 0;
+    const ny = parallax ? -((pointerNdc.current.y / Math.max(window.innerHeight, 1)) * 2 - 1) : 0;
+    const camEase = 1 - Math.exp(-3 * dt);
+    eased.current.camX += (nx - eased.current.camX) * camEase;
+    eased.current.camY += (ny - eased.current.camY) * camEase;
     cam.position.lerpVectors(START_POS, TOP_POS, s);
-    cam.position.x += eased.current.camX * 2.0 * (1 - s);
-    cam.position.y += eased.current.camY * 1.2 * (1 - s);
+    cam.position.x += eased.current.camX * 0.6 * (1 - s);
+    cam.position.y += eased.current.camY * 0.35 * (1 - s);
     lookTarget.lerpVectors(START_LOOK, TOP_LOOK, s);
     cam.lookAt(lookTarget);
   });
@@ -745,7 +781,7 @@ function ArenaScene({ segments, onStrain }: { segments: [number, number]; onStra
   );
 }
 
-export default function DescentArenaCanvas() {
+export default function DescentArenaCanvas({ paused = false }: { paused?: boolean }) {
   // Tier once at mount (this file only mounts on the governed desktop path, but the
   // pointer/width tier still splits bloom + mesh density).
   const [tier] = useState<Tier>(() => {
@@ -757,7 +793,7 @@ export default function DescentArenaCanvas() {
   const [bloom, setBloom] = useState(tier === "high");
 
   const segments: [number, number] = tier === "high" ? [96, 128] : [40, 56];
-  const dpr: [number, number] = tier === "high" ? DPR_CAP : [1, 1.5];
+  const dpr: [number, number] = [1, 1.5];
 
   return (
     <Canvas
@@ -766,18 +802,18 @@ export default function DescentArenaCanvas() {
       gl={{
         antialias: false,
         alpha: false,
-        powerPreference: tier === "high" ? "high-performance" : "low-power",
+        powerPreference: "default",
       }}
       camera={{ fov: 46, near: 0.1, far: 140, position: [0, 10.5, 24] }}
-      frameloop="always"
+      frameloop="demand"
       aria-hidden
     >
       <color attach="background" args={[BASE_HEX]} />
-      <ArenaScene segments={segments} onStrain={() => setBloom(false)} />
+      <ArenaScene segments={segments} onStrain={() => setBloom(false)} paused={paused} />
       {bloom && (
         <EffectComposer multisampling={0} enableNormalPass={false}>
           <Bloom
-            intensity={0.85}
+            intensity={0.5}
             luminanceThreshold={0.2}
             luminanceSmoothing={0.5}
             radius={0.7}
