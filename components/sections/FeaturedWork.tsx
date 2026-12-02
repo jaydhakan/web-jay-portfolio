@@ -18,12 +18,12 @@ export function FeaturedWork() {
   );
 
   return (
-    <section className="py-24 lg:py-32">
+    <section className="section-y">
       <div className="mx-auto max-w-7xl px-6">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <SectionLabel>{sections.featuredWork.eyebrow}</SectionLabel>
-            <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-ink md:text-5xl">
+            <h2 className="mt-3 font-display text-h2 font-bold text-ink">
               {sections.featuredWork.heading}
             </h2>
           </div>

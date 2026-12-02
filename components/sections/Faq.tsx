@@ -13,10 +13,10 @@ export function Faq({ className }: { className?: string }) {
   if (items.length === 0) return null;
 
   return (
-    <section aria-labelledby="faq-heading" className={cn("py-24", className)}>
+    <section aria-labelledby="faq-heading" className={cn("section-y", className)}>
       <div className="mx-auto max-w-3xl px-6">
         <SectionLabel>{faq.eyebrow}</SectionLabel>
-        <h2 id="faq-heading" className="mt-4 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+        <h2 id="faq-heading" className="mt-4 font-display text-h2 font-bold text-ink">
           {faq.heading}
         </h2>
         <div className="mt-10 divide-y divide-line border-y border-line">
@@ -26,10 +26,10 @@ export function Faq({ className }: { className?: string }) {
                 {item.q}
                 <ChevronDown
                   aria-hidden
-                  className="size-5 shrink-0 text-ink-dim transition-transform duration-200 ease-out group-open:rotate-180 motion-reduce:transition-none"
+                  className="size-(--icon-md) shrink-0 text-ink-dim transition-transform duration-200 ease-out group-open:rotate-180 motion-reduce:transition-none"
                 />
               </summary>
-              <p className="pb-6 pr-10 text-sm leading-relaxed text-ink-dim sm:text-base">{item.a}</p>
+              <p className="pb-6 pr-10 text-base text-ink-dim">{item.a}</p>
             </details>
           ))}
         </div>

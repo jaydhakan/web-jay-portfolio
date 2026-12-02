@@ -108,7 +108,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
               </div>
               <RevealText
                 as="h1"
-                className="mt-5 font-display text-4xl font-bold tracking-[-0.03em] text-ink sm:text-5xl lg:text-6xl"
+                className="mt-5 font-display text-h1 font-bold text-ink"
               >
                 {project.title}
               </RevealText>
@@ -127,7 +127,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
 
               {/* Cinematic cover hero — duotone overlay + subtle scale on hover
                   (ken-burns proper lands in P11). */}
-              <div className="group relative mt-10 aspect-video w-full overflow-hidden rounded-2xl border border-line">
+              <div className="group surface-card mt-10 aspect-video w-full overflow-hidden">
                 <span
                   aria-hidden
                   className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-tr from-canvas/50 via-transparent to-accent/10"
@@ -155,7 +155,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 {labels.problem}
               </h2>
               {caseStudy.problem.map((paragraph) => (
-                <p key={paragraph} className="mt-4 max-w-[65ch] text-base leading-[1.7] text-ink-dim sm:text-[1.0625rem]">
+                <p key={paragraph} className="mt-4 measure text-base text-ink-dim sm:text-lg">
                   {paragraph}
                 </p>
               ))}
@@ -166,7 +166,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 {labels.approach}
               </h2>
               {caseStudy.approach.map((paragraph) => (
-                <p key={paragraph} className="mt-4 max-w-[65ch] text-base leading-[1.7] text-ink-dim sm:text-[1.0625rem]">
+                <p key={paragraph} className="mt-4 measure text-base text-ink-dim sm:text-lg">
                   {paragraph}
                 </p>
               ))}
@@ -181,8 +181,8 @@ export default async function CaseStudyPage({ params }: PageProps) {
               <ul className="mt-6 space-y-4">
                 {caseStudy.built.map((item) => (
                   <li key={item} className="flex items-start gap-3">
-                    <Check aria-hidden className="mt-1.5 size-4 shrink-0 text-accent" />
-                    <span className="max-w-[62ch] text-base leading-[1.7] text-ink-dim sm:text-[1.0625rem]">{item}</span>
+                    <Check aria-hidden className="mt-1.5 size-(--icon-sm) shrink-0 text-accent" />
+                    <span className="measure text-base text-ink-dim sm:text-lg">{item}</span>
                   </li>
                 ))}
               </ul>
@@ -205,7 +205,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                     // dt before dd (valid <dl>, term read first); reversed visually.
                     <div key={stat.label} className="flex flex-col-reverse">
                       <dt className="mt-3 text-sm leading-snug text-ink-dim">{stat.label}</dt>
-                      <dd className="whitespace-nowrap font-mono text-[clamp(2.25rem,6vw,3.75rem)] font-semibold leading-none tracking-tight text-accent">
+                      <dd className="whitespace-nowrap font-mono text-stat font-semibold tabular-nums text-ink">
                         <Counter
                           value={stat.value}
                           prefix={stat.prefix}
@@ -219,7 +219,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
               </section>
             )}
 
-            <p className="mt-12 max-w-[60ch] text-lg font-medium leading-relaxed text-ink sm:text-xl">
+            <p className="mt-12 measure text-lg font-medium leading-relaxed text-ink sm:text-xl">
               {caseStudy.narrative}
             </p>
 
@@ -227,7 +227,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
 
             {/* Contact path below lg, where the sidebar (and its CTA) is hidden —
                 every case study should end on a way to start one. */}
-            <div className="mt-12 flex flex-col items-start gap-4 rounded-2xl bg-surface p-6 ring-1 ring-line sm:flex-row sm:items-center sm:justify-between lg:hidden">
+            <div className="surface-card mt-12 flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:justify-between lg:hidden">
               <p className="font-display text-lg font-semibold text-ink">Building something similar?</p>
               <Button href="/contact" size="md" withArrow>
                 Start a Similar Project
@@ -238,7 +238,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
             <nav aria-label="Next project" className="mt-20 border-t border-line pt-10">
               <Link
                 href={`/work/${next.slug}`}
-                className="group flex items-center gap-6 rounded-2xl transition-[scale] duration-(--duration-spring) ease-spring focus-visible:outline-offset-4 active:scale-[0.985] active:duration-(--duration-press) active:ease-out"
+                className="group flex items-center gap-6 rounded-card transition-[scale] duration-(--duration-spring) ease-spring focus-visible:outline-offset-4 active:scale-[0.985] active:duration-(--duration-press) active:ease-out"
               >
                 <div className="relative aspect-[16/10] w-32 shrink-0 overflow-hidden rounded-xl ring-1 ring-line sm:w-44">
                   <span
@@ -266,17 +266,17 @@ export default async function CaseStudyPage({ params }: PageProps) {
                   )}
                 </div>
                 <div className="min-w-0">
-                  <p className="font-mono text-xs uppercase tracking-[0.2em] text-ink-dim">
+                  <p className="text-label font-medium uppercase text-ink-dim">
                     {sections.caseStudy.nextProject}
                   </p>
-                  <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-ink transition-colors duration-200 group-hover:text-accent sm:text-3xl">
+                  <h2 className="mt-2 font-display text-2xl font-bold text-ink transition-colors duration-200 group-hover:text-accent">
                     {next.title}
                   </h2>
                   <span className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-ink-dim">
                     View case study
                     <ArrowRight
                       aria-hidden
-                      className="size-4 transition-transform duration-200 ease-out group-hover:translate-x-1"
+                      className="size-(--icon-sm) transition-transform duration-200 ease-out group-hover:translate-x-1"
                     />
                   </span>
                 </div>

@@ -8,13 +8,13 @@ export function NoteBody({ blocks }: { blocks: NoteBlock[] }) {
         switch (b.type) {
           case "h2":
             return (
-              <h2 key={i} className="mt-12 font-display text-2xl font-semibold tracking-tight text-ink">
+              <h2 key={i} className="mt-12 font-display text-2xl font-semibold text-ink">
                 {b.text}
               </h2>
             );
           case "ul":
             return (
-              <ul key={i} className="mt-5 list-disc space-y-3 pl-5 text-[1.0625rem] leading-relaxed text-ink-dim marker:text-accent">
+              <ul key={i} className="mt-5 list-disc space-y-3 pl-5 text-lg text-ink-dim marker:text-accent">
                 {b.items.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
@@ -28,7 +28,7 @@ export function NoteBody({ blocks }: { blocks: NoteBlock[] }) {
             );
           default:
             return (
-              <p key={i} className="mt-5 text-[1.0625rem] leading-relaxed text-ink-dim">
+              <p key={i} className="mt-5 text-lg text-ink-dim">
                 {b.text}
               </p>
             );

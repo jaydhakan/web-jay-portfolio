@@ -42,7 +42,7 @@ export default function Error({
         <circle data-draw cx="24" cy="24" r="22" stroke="currentColor" strokeWidth="1" fill="none" />
       </LineDraw>
 
-      <p className="mt-10 flex items-center justify-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-ink-dim">
+      <p className="mt-10 flex items-center justify-center gap-3 text-label font-medium uppercase text-ink-dim">
         <span aria-hidden className="block h-px w-6 bg-accent" />
         Error / Descent diverged
       </p>
@@ -50,7 +50,7 @@ export default function Error({
       <RevealText
         as="h1"
         type="words"
-        className="mt-5 max-w-xl font-display text-5xl font-bold tracking-tight text-ink md:text-6xl"
+        className="mt-5 max-w-xl font-display text-h1 font-bold text-ink"
       >
         Something broke on my end.
       </RevealText>
@@ -69,7 +69,7 @@ export default function Error({
         </Button>
       </div>
 
-      <p className="mt-6 font-mono text-xs text-ink-dim">
+      <p className="mt-6 text-sm text-ink-dim">
         Or reach me at{" "}
         <a
           href={`mailto:${siteConfig.email}`}
@@ -80,7 +80,7 @@ export default function Error({
       </p>
 
       {error.digest && (
-        <p className="mt-8 font-mono text-label uppercase tracking-[0.2em] text-ink-dim">
+        <p className="mt-8 font-mono text-xs text-ink-dim">
           Reference: {error.digest}
         </p>
       )}

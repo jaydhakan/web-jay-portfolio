@@ -46,7 +46,7 @@ export function BookingInline() {
   if (!url) return null;
 
   return (
-    <div className="relative mt-10 overflow-hidden rounded-2xl border border-line bg-surface">
+    <div className="surface-card mt-10 overflow-hidden">
       {/* Calendly mounts its iframe in here. Fixed height = no CLS. The light
           color-scheme matches Calendly's page; with our dark scheme inherited,
           the browser paints an opaque white canvas around its dark card. */}

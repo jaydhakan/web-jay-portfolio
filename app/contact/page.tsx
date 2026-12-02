@@ -34,7 +34,7 @@ export default function ContactPage() {
         <div className="grid gap-16 lg:grid-cols-2">
           {/* Left "dark column": ambient spotlight follows the cursor (the
               section's one motion moment). */}
-          <Spotlight className="-m-6 rounded-3xl p-6">
+          <Spotlight className="-m-6 rounded-bezel p-6">
             <SectionLabel>{sections.contactPage.eyebrow}</SectionLabel>
             {/* Statement headline — kinetic Syne weight follows the cursor (desktop);
                 sr-only text carries the accessible name since the visual is aria-hidden. */}
@@ -42,7 +42,7 @@ export default function ContactPage() {
               <span className="sr-only">{sections.contactPage.heading}</span>
               <KineticHeadline
                 text={sections.contactPage.heading}
-                className="block font-display text-5xl font-bold leading-[1.02] tracking-[-0.03em] text-ink sm:text-6xl lg:text-7xl"
+                className="block font-display text-h1 font-bold text-ink"
               />
             </h1>
             <FadeUp delay={0.1} className="mt-6 max-w-lg text-base leading-relaxed text-ink-dim sm:text-lg">
@@ -61,29 +61,29 @@ export default function ContactPage() {
                 {siteConfig.bookingUrl && (
                   <li>
                     <NavLink href="#book" className="-my-2.5 gap-3.5 font-medium">
-                      <CalendarDays aria-hidden className="size-5 text-accent" />
+                      <CalendarDays aria-hidden className="size-(--icon-md) text-accent" />
                       {siteConfig.bookingLabel}
                     </NavLink>
                   </li>
                 )}
                 <li>
                   <NavLink href={`mailto:${siteConfig.email}`} className="-my-2.5 gap-3.5 font-medium">
-                    <Mail aria-hidden className="size-5 text-accent" />
+                    <Mail aria-hidden className="size-(--icon-md) text-accent" />
                     {siteConfig.email}
                   </NavLink>
                 </li>
                 <li>
                   <NavLink href={siteConfig.whatsappUrl} external className="-my-2.5 gap-3.5 font-medium">
-                    <WhatsAppIcon className="size-5 text-accent" />
+                    <WhatsAppIcon className="size-(--icon-md) text-accent" />
                     WhatsApp {siteConfig.phone}
                   </NavLink>
                 </li>
                 <li className="flex items-center gap-3.5 text-ink-dim">
-                  <Clock aria-hidden className="size-5 text-accent" />
+                  <Clock aria-hidden className="size-(--icon-md) text-accent" />
                   <span className="text-sm">{contact.responseTime}</span>
                 </li>
                 <li className="flex items-center gap-3.5 text-ink-dim">
-                  <MapPin aria-hidden className="size-5 text-accent" />
+                  <MapPin aria-hidden className="size-(--icon-md) text-accent" />
                   <span className="text-sm">{contact.location}</span>
                 </li>
               </ul>
@@ -103,7 +103,7 @@ export default function ContactPage() {
 
         {siteConfig.bookingUrl && (
           <section id="book" aria-labelledby="book-heading" className="mt-24 scroll-mt-28 border-t border-line pt-14">
-            <h2 id="book-heading" className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+            <h2 id="book-heading" className="font-display text-h2 font-bold text-ink">
               {booking.heading}
             </h2>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-ink-dim">{booking.intro}</p>
@@ -113,7 +113,7 @@ export default function ContactPage() {
 
         {/* "What happens next" — a genuine ordered flow, so the numbers are earned. */}
         <section className="mt-24 border-t border-line pt-14">
-          <FadeUp as="h2" className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+          <FadeUp as="h2" className="font-display text-h2 font-bold text-ink">
             What happens next
           </FadeUp>
           <FadeUp as="ol" stagger={0.1} className="mt-10 grid gap-8 sm:grid-cols-3">
@@ -123,7 +123,7 @@ export default function ContactPage() {
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3 className="mt-2 font-display text-lg font-semibold text-ink">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-dim">{step.desc}</p>
+                <p className="mt-2 text-base text-ink-dim">{step.desc}</p>
               </li>
             ))}
           </FadeUp>

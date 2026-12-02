@@ -65,7 +65,7 @@ export default function ServicesPage() {
       <div className="mx-auto max-w-7xl px-6">
         <header className="max-w-3xl">
           <SectionLabel>{sections.servicesPage.eyebrow}</SectionLabel>
-          <h1 className="mt-4 font-display text-5xl font-bold tracking-[-0.03em] text-ink sm:text-6xl lg:text-7xl">{sections.servicesPage.heading}</h1>
+          <h1 className="mt-4 font-display text-h1 font-bold text-ink">{sections.servicesPage.heading}</h1>
           <FadeUp delay={0.1} className="mt-5 max-w-xl text-base leading-relaxed text-ink-dim sm:text-lg">
             {sections.servicesPage.subheading}
           </FadeUp>
@@ -85,13 +85,13 @@ export default function ServicesPage() {
                     "growth ring" echo of The Field, drawn on scroll entry. */}
                 <div
                   className={cn(
-                    "h-full rounded-3xl p-1.5 ring-1",
+                    "h-full rounded-bezel p-1.5 ring-1",
                     highlighted
                       ? "bg-accent/[0.07] ring-accent/40"
                       : "bg-(--fill-hover) ring-line",
                   )}
                 >
-                  <div className="relative flex h-full flex-col overflow-hidden rounded-[1.125rem] bg-surface p-8 ring-1 ring-inset ring-line-subtle">
+                  <div className="relative flex h-full flex-col overflow-hidden rounded-card bg-surface p-8 ring-1 ring-inset ring-line-subtle">
                     {highlighted && (
                       <LineDraw
                         viewBox="0 0 96 96"
@@ -111,7 +111,7 @@ export default function ServicesPage() {
                         </span>
                       )}
                     </div>
-                    <p className="mt-5 font-display text-4xl font-bold tracking-[-0.03em] text-ink">{plan.price}</p>
+                    <p className="mt-5 font-display text-2xl font-bold text-ink">{plan.price}</p>
                     {plan.fromPrice && (
                       <p className="mt-1 text-sm font-medium text-ink">
                         {pricingCopy.fromPrefix} {plan.fromPrice}
@@ -121,7 +121,7 @@ export default function ServicesPage() {
                     <ul className="mt-7 flex-1 space-y-3">
                       {plan.features.map((feature) => (
                         <li key={feature} className="flex items-start gap-3 text-sm text-ink-dim">
-                          <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />
+                          <Check aria-hidden className="mt-0.5 size-(--icon-sm) shrink-0 text-accent" />
                           {feature}
                         </li>
                       ))}
@@ -144,10 +144,10 @@ export default function ServicesPage() {
 
         <FeasibilitySprint />
 
-        <section className="py-24">
+        <section className="section-y">
           <RevealText
             as="h2"
-            className="font-display text-4xl font-bold tracking-tight text-ink md:text-5xl"
+            className="font-display text-h2 font-bold text-ink"
           >
             {sections.servicesPage.coverageHeading}
           </RevealText>
@@ -169,20 +169,16 @@ export default function ServicesPage() {
                 <li
                   key={service.title}
                   className={cn(
-                    "group relative flex flex-col overflow-hidden rounded-[1.25rem] bg-surface p-7 ring-1 ring-line surface-card-link",
+                    "group surface-card surface-card-link flex flex-col overflow-hidden p-7",
                     span,
                   )}
                 >
-                  <span
-                    aria-hidden
-                    className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-(--highlight) to-transparent"
-                  />
                   {/* Always-on computational motif (V3 P12) — the tile reads as a
                       live system, not a static card. Cheap SVG/CSS, RM-safe. */}
                   <ServiceMotif icon={service.icon} />
                   {Icon && (
                     <span className="relative grid size-11 place-items-center rounded-xl bg-accent/10 ring-1 ring-accent/15 transition-colors duration-(--duration-hover) group-hover:bg-accent/20 group-hover:ring-accent/30">
-                      <Icon aria-hidden strokeWidth={1.5} className="relative size-5 text-accent" />
+                      <Icon aria-hidden className="relative size-(--icon-md) text-accent" />
                     </span>
                   )}
                   {/* Stretched link: the whole tile is the hit area, the title is
@@ -192,18 +188,18 @@ export default function ServicesPage() {
                   <h3 className="mt-5 font-display text-lg font-semibold text-ink">
                     <Link
                       href={`/contact?type=${encodeURIComponent(projectTypeFor[service.icon] ?? "Other")}`}
-                      className="after:absolute after:inset-0 after:z-10 after:rounded-[1.25rem] after:content-[''] focus-visible:outline-none"
+                      className="after:absolute after:inset-0 after:z-10 after:rounded-card after:content-[''] focus-visible:outline-none"
                     >
                       <span className="relative">{service.title}</span>
                     </Link>
                   </h3>
-                  <p className="relative mt-2.5 max-w-2xl text-sm leading-relaxed text-ink-dim">{service.description}</p>
+                  <p className="relative mt-2.5 max-w-2xl text-base text-ink-dim">{service.description}</p>
                   <span
                     aria-hidden
                     className="relative mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent transition-colors duration-(--duration-hover) group-hover:text-ink"
                   >
                     Start this project
-                    <ArrowRight className="size-4 transition-transform duration-(--duration-hover) ease-out group-hover:translate-x-0.5" />
+                    <ArrowRight className="size-(--icon-sm) transition-transform duration-(--duration-hover) ease-out group-hover:translate-x-0.5" />
                   </span>
                 </li>
               );

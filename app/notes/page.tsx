@@ -23,9 +23,9 @@ export default function NotesPage() {
   return (
     <main id="main-content" tabIndex={-1} className="pt-32">
       <JsonLd data={breadcrumbs([{ name: notesCopy.navLabel, path: "/notes" }])} />
-      <div className="mx-auto max-w-3xl px-6 pb-24">
+      <div className="mx-auto max-w-3xl px-6 pb-(--section-y)">
         <SectionLabel>{notesCopy.eyebrow}</SectionLabel>
-        <h1 className="mt-4 font-display text-5xl font-bold tracking-[-0.03em] text-ink sm:text-6xl">
+        <h1 className="mt-4 font-display text-h1 font-bold text-ink">
           {notesCopy.heading}
         </h1>
         <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-dim">{notesCopy.intro}</p>
@@ -46,7 +46,7 @@ export default function NotesPage() {
                   <span aria-hidden> · </span>
                   {readingMinutes(note)} {notesCopy.readingTime}
                 </p>
-                <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight text-ink transition-colors duration-200 group-hover:text-accent">
+                <h2 className="mt-3 font-display text-2xl font-semibold text-ink transition-colors duration-200 group-hover:text-accent">
                   {note.title}
                 </h2>
                 <p className="mt-3 text-base leading-relaxed text-ink-dim">{note.description}</p>

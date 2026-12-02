@@ -30,7 +30,7 @@ export function MetricCover({
         backgroundSize: "auto, 48px 48px, 48px 48px",
       }}
     >
-      <span className="font-mono text-label font-semibold uppercase tracking-[0.2em] text-accent-violet">
+      <span className="text-label font-medium uppercase text-ink-dim">
         {project.category}
       </span>
 
@@ -39,8 +39,8 @@ export function MetricCover({
           <>
             <p
               className={cn(
-                "font-display font-bold leading-none tracking-[-0.04em] text-ink tabular-nums",
-                size === "lg" ? "text-6xl sm:text-7xl lg:text-8xl" : "text-5xl sm:text-6xl",
+                "font-display font-bold leading-none text-ink tabular-nums",
+                size === "lg" ? "text-mega" : "text-stat",
               )}
             >
               {formatStat(first)}
@@ -50,8 +50,8 @@ export function MetricCover({
         ) : (
           <p
             className={cn(
-              "max-w-md font-display font-bold leading-tight tracking-[-0.03em] text-ink",
-              size === "lg" ? "text-3xl sm:text-4xl" : "text-2xl sm:text-3xl",
+              "max-w-md font-display font-bold leading-tight text-ink",
+              size === "lg" ? "text-h2" : "text-2xl",
             )}
           >
             {project.result}

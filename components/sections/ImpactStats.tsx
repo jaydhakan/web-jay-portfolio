@@ -17,12 +17,12 @@ import { LineDraw } from "@/components/motion/LineDraw";
  */
 export function ImpactStats() {
   return (
-    <section className="border-y border-line py-24 lg:py-32">
+    <section className="border-y border-line section-y-tight">
       <div className="mx-auto max-w-7xl px-6">
         <VelocityText className="max-w-2xl">
           <RevealText
             as="h2"
-            className="font-display text-4xl font-bold tracking-tight text-ink md:text-5xl"
+            className="font-display text-h2 font-bold text-ink"
           >
             {impact.heading}
           </RevealText>
@@ -35,19 +35,18 @@ export function ImpactStats() {
         <FadeUp className="mt-16 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <div className="flex items-end gap-4 font-mono tabular-nums leading-none">
-              <span className="text-[clamp(2.5rem,9vw,5rem)] font-semibold text-ink-dim line-through decoration-ink-dim/40 decoration-[3px]">
+              <span className="text-stat font-semibold text-ink-dim line-through decoration-ink-dim/40 decoration-[3px]">
                 {impact.transform.from}
               </span>
               <ArrowRight
                 aria-hidden
                 className="mb-2 size-8 shrink-0 text-accent lg:size-10"
-                strokeWidth={2}
               />
               <Counter
                 value={impact.transform.to}
                 suffix={impact.transform.suffix}
                 decimals={impact.transform.decimals}
-                className="text-[clamp(3.5rem,13vw,8rem)] font-bold leading-[0.85] text-ink"
+                className="text-mega font-bold text-ink"
               />
             </div>
             <LineDraw viewBox="0 0 120 2" className="mt-6 h-[2px] w-28 text-accent">
@@ -64,11 +63,11 @@ export function ImpactStats() {
         <FadeUp
           as="ul"
           stagger={0.12}
-          className="mt-16 grid gap-px overflow-hidden rounded-3xl bg-line ring-1 ring-line sm:grid-cols-3"
+          className="mt-16 grid gap-px overflow-hidden rounded-card bg-line ring-1 ring-line sm:grid-cols-3"
         >
           {impact.stats.map((stat) => (
             <li key={stat.label} className="bg-canvas p-8 lg:p-10">
-              <p className="font-mono text-[clamp(2.75rem,6vw,3.75rem)] font-semibold leading-none tracking-tight text-ink tabular-nums">
+              <p className="font-mono text-stat font-semibold text-ink tabular-nums">
                 {stat.value}
               </p>
               <p className="mt-5 font-display text-base font-semibold text-ink">{stat.label}</p>

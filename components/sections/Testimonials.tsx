@@ -9,8 +9,8 @@ import { cn } from "@/lib/utils";
 function TestimonialCard({ t }: { t: Testimonial }) {
   const photo = t.photo && publicImageExists(t.photo) ? t.photo : null;
   return (
-    <figure className="flex h-full flex-col rounded-2xl bg-surface p-8 ring-1 ring-line sm:p-10">
-      <span aria-hidden className="font-display text-6xl leading-[0.5] text-accent/40">
+    <figure className="surface-card flex h-full flex-col p-8 sm:p-10">
+      <span aria-hidden className="font-display text-h1 leading-[0.5] text-accent/40">
         &ldquo;
       </span>
       <blockquote className="mt-5 flex-1">
@@ -40,7 +40,7 @@ function TestimonialCard({ t }: { t: Testimonial }) {
                 className="-my-2 inline-flex items-center gap-1.5 py-2 pointer-coarse:min-h-11 transition-[color,opacity] duration-(--duration-hover) ease-out hover:text-accent active:opacity-70"
               >
                 {t.name}
-                <LinkedInIcon className="size-3.5 text-ink-dim" />
+                <LinkedInIcon className="size-(--icon-sm) text-ink-dim" />
                 <span className="sr-only">
                   {sections.testimonials.linkedinLabel} {uiCopy.newTab}
                 </span>
@@ -91,11 +91,11 @@ export function Testimonials({ projectSlug, className }: { projectSlug?: string;
   }
 
   return (
-    <section className={cn("py-24 lg:py-32", className)}>
+    <section className={cn("section-y-tight", className)}>
       <div className="mx-auto max-w-7xl px-6">
         <RevealText
           as="h2"
-          className="font-display text-4xl font-bold tracking-tight text-ink md:text-5xl"
+          className="font-display text-h2 font-bold text-ink"
         >
           {sections.testimonials.heading}
         </RevealText>

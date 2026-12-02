@@ -18,7 +18,7 @@ type ArrowLinkProps = {
 const base =
   "group -my-2 inline-flex items-center gap-1.5 py-2 text-sm font-semibold pointer-coarse:min-h-11 " +
   "transition-[color,opacity] duration-(--duration-hover) ease-out active:opacity-70";
-const icon = "size-4 shrink-0 transition-transform duration-(--duration-hover) ease-out";
+const icon = "size-(--icon-sm) shrink-0 transition-transform duration-(--duration-hover) ease-out";
 
 /** One arrow link for "View all work", "View case study", back links… (§6). */
 export function ArrowLink({ href, external = false, back = false, className, children }: ArrowLinkProps) {

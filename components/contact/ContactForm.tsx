@@ -16,7 +16,7 @@ import { track } from "@/lib/analytics";
    focus) and step down to 14px from sm. The invalid state is driven by
    aria-invalid, so the visual and the accessible state can never disagree. */
 const fieldClasses =
-  "w-full rounded-xl border border-line-strong bg-surface px-4 py-3 text-base text-ink sm:text-sm " +
+  "w-full rounded-field border border-line-strong bg-surface px-4 py-3 text-base text-ink sm:text-sm " +
   "placeholder:text-ink-dim/80 transition-[color,border-color] duration-(--duration-hover) " +
   "hover:border-ink-dim/80 focus:border-accent " +
   "aria-[invalid=true]:border-err/70 aria-[invalid=true]:outline-err";
@@ -37,7 +37,7 @@ function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
   return (
     <p id={id} className="anim-fade mt-2 flex items-start gap-1.5 text-sm text-err">
-      <CircleAlert aria-hidden className="mt-0.5 size-3.5 shrink-0" />
+      <CircleAlert aria-hidden className="mt-0.5 size-(--icon-sm) shrink-0" />
       {message}
     </p>
   );
@@ -106,7 +106,7 @@ export function ContactForm() {
           <div
             ref={successRef}
             tabIndex={-1}
-            className="anim-rise relative flex min-h-96 flex-col items-center justify-center overflow-hidden rounded-2xl border border-positive/25 bg-surface p-10 text-center focus:outline-none"
+            className="anim-rise flex min-h-96 flex-col items-center justify-center surface-card overflow-hidden p-10 [--card-edge:color-mix(in_oklab,var(--positive)_25%,transparent)] text-center focus:outline-none"
             role="status"
           >
             <span
@@ -210,7 +210,7 @@ export function ContactForm() {
                   </select>
                   <ChevronDown
                     aria-hidden
-                    className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-ink-dim"
+                    className="pointer-events-none absolute right-3.5 top-1/2 size-(--icon-sm) -translate-y-1/2 text-ink-dim"
                   />
                 </div>
                 <FieldError id="contact-budget-error" message={errors.budget?.message} />
@@ -240,7 +240,7 @@ export function ContactForm() {
                   </select>
                   <ChevronDown
                     aria-hidden
-                    className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-ink-dim"
+                    className="pointer-events-none absolute right-3.5 top-1/2 size-(--icon-sm) -translate-y-1/2 text-ink-dim"
                   />
                 </div>
                 <FieldError id="contact-type-error" message={errors.projectType?.message} />
@@ -267,7 +267,7 @@ export function ContactForm() {
                 // State the requirement up front instead of only erroring on it.
                 <p id="contact-message-hint" className={cn(hintClasses, "flex justify-between gap-4")}>
                   <span>A couple of sentences is plenty.</span>
-                  <span aria-hidden className={cn("tabular-nums", message.length >= 20 && "text-positive")}>
+                  <span aria-hidden className={cn("tabular-nums", message.length >= 20 && "text-ink")}>
                     {message.length < 20 ? `${20 - message.length} more` : "✓"}
                   </span>
                 </p>
@@ -287,8 +287,8 @@ export function ContactForm() {
             </div>
 
             {serverError && (
-              <p role="alert" className="anim-fade flex items-start gap-2 rounded-xl border border-err/30 bg-err/[0.06] px-4 py-3 text-sm text-err">
-                <CircleAlert aria-hidden className="mt-0.5 size-4 shrink-0" />
+              <p role="alert" className="anim-fade flex items-start gap-2 rounded-field border border-err/30 bg-err/[0.06] px-4 py-3 text-sm text-err">
+                <CircleAlert aria-hidden className="mt-0.5 size-(--icon-sm) shrink-0" />
                 {serverError}
               </p>
             )}

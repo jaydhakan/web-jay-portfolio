@@ -12,7 +12,7 @@ export function TrustedBy() {
       <div className="mx-auto flex max-w-7xl flex-col gap-5 px-6 md:flex-row md:items-center md:gap-10">
         <h2
           id="trusted-by"
-          className="shrink-0 font-mono text-label font-semibold uppercase tracking-[0.2em] text-ink-dim"
+          className="shrink-0 text-label font-medium uppercase text-ink-dim"
         >
           {trustedBy.label}
         </h2>
@@ -20,7 +20,7 @@ export function TrustedBy() {
           {trustedBy.names.map((name) => (
             <li
               key={name}
-              className="font-display text-lg font-semibold tracking-[-0.01em] text-ink/70 sm:text-xl"
+              className="font-display text-lg font-semibold text-ink/70 sm:text-xl"
             >
               {name}
             </li>

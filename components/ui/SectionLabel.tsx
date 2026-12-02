@@ -14,7 +14,7 @@ export function SectionLabel({ className, children }: SectionLabelProps) {
   return (
     <p
       className={cn(
-        "flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-ink-dim",
+        "flex items-center gap-3 text-label font-medium uppercase text-ink-dim",
         className,
       )}
     >

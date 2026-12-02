@@ -50,12 +50,12 @@ export default function AboutPage() {
       <div className="mx-auto max-w-7xl px-6">
         <header className="max-w-3xl">
           <SectionLabel>{sections.aboutPage.eyebrow}</SectionLabel>
-          <h1 className="mt-4 font-display text-5xl font-bold tracking-[-0.03em] text-ink sm:text-6xl lg:text-7xl">{sections.aboutPage.heading}</h1>
+          <h1 className="mt-4 font-display text-h1 font-bold text-ink">{sections.aboutPage.heading}</h1>
         </header>
 
         {/* Identity row — the headshot tile. */}
         <div className="mt-14 flex flex-col gap-8 sm:flex-row sm:items-center">
-          <div className="group relative aspect-square w-40 shrink-0 overflow-hidden rounded-2xl ring-1 ring-line transition duration-300 ease-out hover:ring-accent/40 sm:w-48">
+          <div className="group relative aspect-square w-40 shrink-0 overflow-hidden rounded-card ring-1 ring-line transition duration-300 ease-out hover:ring-accent/40 sm:w-48">
             <span
               aria-hidden
               className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-tr from-accent/25 via-transparent to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-0"
@@ -73,7 +73,7 @@ export default function AboutPage() {
             ) : (
               // TODO(JAY): drop a 400x400+ photo at public/images/profile/jay.jpg
               <div className="flex size-full items-center justify-center bg-elevated">
-                <span className="font-display text-4xl font-bold text-accent">JD</span>
+                <span className="font-display text-h2 font-bold text-accent">JD</span>
               </div>
             )}
           </div>
@@ -82,14 +82,14 @@ export default function AboutPage() {
             <p className="mt-1 text-sm text-ink-dim">
               {profile.role}, {profile.location}
             </p>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-ink-dim">
+            <p className="mt-4 max-w-md text-base text-ink-dim">
               {siteConfig.tagline}
             </p>
           </div>
         </div>
 
         {/* Teleprompter bio statement */}
-        <Teleprompter className="mt-14 max-w-4xl font-display text-2xl font-medium leading-snug text-ink sm:text-3xl">
+        <Teleprompter className="mt-14 max-w-4xl font-display text-2xl font-medium leading-snug text-ink">
           {profile.bio}
         </Teleprompter>
 
@@ -106,8 +106,8 @@ export default function AboutPage() {
 
         {/* Toolkit — throwable skill bag (V3 P8 / S11): grab, fling, self-heal.
             Plain wrap grid under mobile / touch / reduced motion / no-JS. */}
-        <section className="pb-24">
-          <RevealText as="h2" className="font-display text-4xl font-bold tracking-tight text-ink md:text-5xl">
+        <section className="pb-(--section-y)">
+          <RevealText as="h2" className="font-display text-h2 font-bold text-ink">
             What I Work With
           </RevealText>
           <SkillBag toolkit={profile.toolkit} />
@@ -143,10 +143,10 @@ export default function AboutPage() {
       <div className="mx-auto max-w-7xl px-6">
         {/* How I Work — staggered left-wipe reveal. Static items: no hover treatment,
             since they are not interactive and shouldn't look it. */}
-        <section className="pb-24">
+        <section className="pb-(--section-y)">
           <RevealText
             as="h2"
-            className="font-display text-4xl font-bold tracking-tight text-ink md:text-5xl"
+            className="font-display text-h2 font-bold text-ink"
           >
             How I Work
           </RevealText>
@@ -158,14 +158,13 @@ export default function AboutPage() {
                   {Icon && (
                     <Icon
                       aria-hidden
-                      strokeWidth={1.5}
-                      className="size-6 text-accent"
+                      className="size-(--icon-lg) text-accent"
                     />
                   )}
                   <h3 className="mt-4 text-lg font-semibold text-ink">
                     {value.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-dim">{value.description}</p>
+                  <p className="mt-2 text-base text-ink-dim">{value.description}</p>
                 </li>
               );
             })}

@@ -48,7 +48,7 @@ export function AvailabilityBadge() {
         </text>
       </svg>
       <span className="absolute grid size-9 place-items-center rounded-full bg-accent-solid text-white transition-transform duration-(--duration-hover) ease-out group-hover:scale-110">
-        <ArrowRight aria-hidden className="size-4" />
+        <ArrowRight aria-hidden className="size-(--icon-sm)" />
       </span>
     </Link>
   );

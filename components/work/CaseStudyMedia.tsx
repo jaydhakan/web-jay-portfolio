@@ -35,7 +35,7 @@ function embedUrl(src: string): string {
 function Figure({ img, priority = false }: { img: MediaImage; priority?: boolean }) {
   return (
     <figure>
-      <div className="overflow-hidden rounded-2xl bg-elevated ring-1 ring-line">
+      <div className="surface-card overflow-hidden">
         <Image
           src={img.src}
           alt={img.alt}
@@ -84,7 +84,7 @@ export function DemoSection({
       <h2 className="mt-14 font-display text-2xl font-semibold text-ink">{heading}</h2>
 
       {video && (
-        <div className="mt-6 overflow-hidden rounded-2xl bg-elevated ring-1 ring-line">
+        <div className="surface-card mt-6 overflow-hidden">
           {isLocal(video.src) ? (
             <video
               controls

@@ -35,7 +35,7 @@ export function ParticleFinale({ text, tagline }: { text: string; tagline: strin
   return (
     <section
       ref={ref}
-      className="relative mt-24 flex min-h-[60vh] items-center justify-center overflow-hidden rounded-3xl border border-line bg-canvas py-20"
+      className="relative mt-24 flex min-h-[60vh] items-center justify-center overflow-hidden rounded-card border border-line bg-canvas py-20"
     >
       {/* Particle canvas (desktop + motion + WebGL). */}
       {(everShown || show) && (

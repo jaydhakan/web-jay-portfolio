@@ -87,12 +87,12 @@ export function ButtonContent({
         {withArrow && (
           <ArrowRight
             aria-hidden
-            className="-mr-1 size-4 transition-transform duration-(--duration-hover) ease-out group-hover:translate-x-0.5"
+            className="-mr-1 size-(--icon-sm) transition-transform duration-(--duration-hover) ease-out group-hover:translate-x-0.5"
           />
         )}
       </span>
       {loading && (
-        <LoaderCircle aria-hidden className="absolute size-5 animate-spin motion-reduce:animate-[spin_2s_linear_infinite]" />
+        <LoaderCircle aria-hidden className="absolute size-(--icon-md) animate-spin motion-reduce:animate-[spin_2s_linear_infinite]" />
       )}
       {external && <span className="sr-only"> {uiCopy.newTab}</span>}
     </>

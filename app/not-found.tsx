@@ -34,7 +34,7 @@ export default function NotFound() {
         <circle data-draw cx="24" cy="24" r="22" stroke="currentColor" strokeWidth="1" fill="none" />
       </LineDraw>
 
-      <p className="mt-10 flex items-center justify-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-ink-dim">
+      <p className="mt-10 flex items-center justify-center gap-3 text-label font-medium uppercase text-ink-dim">
         <span aria-hidden className="block h-px w-6 bg-accent" />
         404 / Not on the map
       </p>
@@ -42,7 +42,7 @@ export default function NotFound() {
       <RevealText
         as="h1"
         type="words"
-        className="mt-5 max-w-xl font-display text-5xl font-bold tracking-tight text-ink md:text-6xl"
+        className="mt-5 max-w-xl font-display text-h1 font-bold text-ink"
       >
         I can&rsquo;t find that page.
       </RevealText>
@@ -61,7 +61,7 @@ export default function NotFound() {
         </Button>
       </div>
 
-      <p className="mt-6 font-mono text-xs text-ink-dim">
+      <p className="mt-6 text-sm text-ink-dim">
         Or reach me at{" "}
         <a
           href={`mailto:${siteConfig.email}`}

@@ -56,10 +56,10 @@ export function Process() {
   );
 
   return (
-    <section ref={sectionRef} className="py-24">
+    <section ref={sectionRef} className="section-y">
       <div className="mx-auto max-w-7xl px-6">
         <SectionLabel>{sections.process.eyebrow}</SectionLabel>
-        <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-ink md:text-5xl">
+        <h2 className="mt-3 font-display text-h2 font-bold text-ink">
           {sections.process.heading}
         </h2>
 
@@ -91,7 +91,7 @@ export function Process() {
                   {step.step}
                 </p>
                 <h3 className="mt-2 text-xl font-semibold text-ink">{step.title}</h3>
-                <p className="mt-3 max-w-xs text-sm leading-relaxed text-ink-dim">
+                <p className="mt-3 max-w-xs text-base text-ink-dim">
                   {step.description}
                 </p>
               </li>

@@ -87,10 +87,10 @@ export function Hero() {
             >
               {hero.proof.map((metric) => (
                 <li key={metric.label}>
-                  <p className="font-mono text-[1.6rem] font-semibold leading-none tracking-tight tabular-nums text-ink">
+                  <p className="font-mono text-2xl font-semibold leading-none tabular-nums text-ink">
                     {metric.value}
                   </p>
-                  <p className="mt-2 text-xs leading-snug text-ink-dim sm:text-[13px]">{metric.label}</p>
+                  <p className="mt-2 text-sm leading-snug text-ink-dim">{metric.label}</p>
                 </li>
               ))}
             </ul>

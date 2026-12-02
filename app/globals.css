@@ -52,8 +52,10 @@
   --dur-3: 1.2s;
 
   /* Layout */
-  --section-y: 6rem;
+  --section-y: 6rem;        /* openers and closers: py-24 lg:py-32 */
   --section-y-lg: 8rem;
+  --section-y-tight: 4rem;  /* the proof cluster (HM-53): py-16 lg:py-20 */
+  --section-y-tight-lg: 5rem;
   --measure: 65ch;
   --icon-sm: 1rem;
   --icon-md: 1.25rem;
@@ -142,10 +144,8 @@ html {
   --text-xl:   1.25rem;    --text-xl--line-height: 1.35;  --text-xl--letter-spacing: -0.01em;
   --text-2xl:  1.5rem;     --text-2xl--line-height: 1.25; --text-2xl--letter-spacing: -0.015em;
   --text-3xl:  1.875rem;   --text-3xl--line-height: 1.15; --text-3xl--letter-spacing: -0.02em;
-  /* Stock 4xl-6xl stay until B3 moves their users onto h2/h1/display. */
-  --text-4xl--letter-spacing: -0.02em;
+  /* Stock 5xl: only HoloCard still uses it (moves onto the scale in B7). */
   --text-5xl--letter-spacing: -0.025em;
-  --text-6xl--letter-spacing: -0.03em;
   --text-h2:      clamp(2.25rem, 1.8rem + 1.6vw, 3rem);     --text-h2--line-height: 1.08;      --text-h2--letter-spacing: -0.025em;
   --text-h1:      clamp(3rem, 2.2rem + 3.2vw, 4.5rem);      --text-h1--line-height: 1.04;      --text-h1--letter-spacing: -0.03em;
   --text-display: clamp(2.75rem, 1.6rem + 4.6vw, 5.25rem);  --text-display--line-height: 1.04; --text-display--letter-spacing: -0.035em;
@@ -320,20 +320,37 @@ html {
     font-weight: 600;
     outline-offset: 4px;
   }
+}
 
-  .surface-card {
-    position: relative;
-    border-radius: 18px;
-    border: 1px solid var(--line);
-    background: linear-gradient(
-      180deg,
-      oklch(22.5% 0.016 278 / 0.72),
-      oklch(14.5% 0.012 278 / 0.85)
-    );
-    box-shadow:
-      0 18px 44px -28px rgba(0, 0, 0, 0.85),
-      inset 0 1px 0 rgba(235, 236, 250, 0.08);
+/* ONE card language (DS-07 / HM-52): surface fill, one radius, a hairline ring
+   and the card elevation (top-lip highlight + soft contact shadow). Opaque, no
+   backdrop-blur (cards scroll over the live WebGL field). Interactive cards add
+   `surface-card-link`, which brightens the fill and turns the ring accent. */
+@utility surface-card {
+  position: relative;
+  border-radius: var(--radius-card);
+  background-color: var(--surface);
+  box-shadow: 0 0 0 1px var(--card-edge, var(--line)), var(--shadow-card);
+}
+
+/* Section rhythm (DS-30 / HM-53). Openers and closers breathe (6 / 8rem);
+   the proof cluster sits tighter (4 / 5rem) so the page has a pulse. */
+@utility section-y {
+  padding-block: var(--section-y);
+  @variant lg {
+    padding-block: var(--section-y-lg);
   }
+}
+@utility section-y-tight {
+  padding-block: var(--section-y-tight);
+  @variant lg {
+    padding-block: var(--section-y-tight-lg);
+  }
+}
+
+/* Reading measure (DS-31): 65ch for running text. */
+@utility measure {
+  max-width: var(--measure);
 }
 
 /* Press physics (Apple "Response"), shared by Button and IconButton: colours
@@ -364,6 +381,7 @@ html {
     background-color: var(--elevated);
     border-color: var(--accent-edge);
     --tw-ring-color: var(--accent-edge);
+    --card-edge: var(--accent-edge);
   }
   &:active {
     scale: 0.985;
@@ -413,6 +431,12 @@ html {
 
   p {
     text-wrap: pretty;
+  }
+
+  /* One icon stroke (DS-28). CSS beats lucide's stroke-width attribute, so
+     every lucide icon draws at 1.75; size them with size-(--icon-sm|md|lg). */
+  svg.lucide {
+    stroke-width: 1.75;
   }
 
   /* THE focus style (DS-03/04): an outline, never a ring. Box-shadow rings

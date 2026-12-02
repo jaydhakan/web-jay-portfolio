@@ -73,7 +73,7 @@ export default async function NotePage({ params }: PageProps) {
         </ArrowLink>
 
         {!note.published && (
-          <p role="note" className="mt-8 rounded-xl border border-err/40 bg-err/[0.06] px-4 py-3 text-sm text-err">
+          <p role="note" className="mt-8 rounded-field border border-err/40 bg-err/[0.06] px-4 py-3 text-sm text-err">
             {notesCopy.draftBanner}
           </p>
         )}
@@ -96,7 +96,7 @@ export default async function NotePage({ params }: PageProps) {
             <span aria-hidden> · </span>
             {readingMinutes(note)} {notesCopy.readingTime}
           </p>
-          <h1 className="mt-4 font-display text-4xl font-bold leading-[1.08] tracking-[-0.03em] text-ink sm:text-5xl">
+          <h1 className="mt-4 font-display text-h1 font-bold text-ink">
             {note.title}
           </h1>
           <p className="mt-6 text-xl leading-relaxed text-ink">{note.description}</p>

@@ -42,7 +42,7 @@ function StackGrid({ lit }: { lit: boolean }) {
                     height={24}
                     loading="lazy"
                     className={cn(
-                      "size-6",
+                      "size-(--icon-lg)",
                       lit ? "grayscale-0" : "opacity-70 grayscale",
                       item.iconInvertDark && "invert",
                     )}
@@ -99,11 +99,11 @@ export function TechStack() {
     "radial-gradient(200px circle at var(--mx) var(--my), #000 0%, #000 35%, transparent 75%)";
 
   return (
-    <section className="overflow-x-clip py-24 lg:py-32">
+    <section className="overflow-x-clip section-y">
       <div className="mx-auto max-w-7xl px-6">
         <RevealText
           as="h2"
-          className="font-display text-4xl font-bold tracking-tight text-ink md:text-5xl"
+          className="font-display text-h2 font-bold text-ink"
         >
           {sections.techStack.heading}
         </RevealText>

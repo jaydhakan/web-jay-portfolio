@@ -40,7 +40,7 @@ export function Footer({ showNotes = false }: { showNotes?: boolean }) {
           >
             <KineticHeadline
               text={siteConfig.footerCta}
-              className="block max-w-3xl font-display text-4xl leading-[1.05] tracking-tight text-ink transition-colors duration-300 hover:text-accent sm:text-5xl lg:text-6xl"
+              className="block max-w-3xl font-display text-h2 text-ink transition-colors duration-300 hover:text-accent"
             />
           </Link>
         </div>

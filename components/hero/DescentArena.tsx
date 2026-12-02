@@ -87,7 +87,7 @@ export function DescentArena() {
               : "border-line-control bg-canvas/60 text-ink-dim hover:text-ink",
           )}
         >
-          <Pause aria-hidden className="size-3.5" />
+          <Pause aria-hidden className="size-(--icon-sm)" />
           {arena.pauseMotion}
         </button>
       )}

@@ -40,15 +40,15 @@ export function FlightFallback({
       id={id}
       // tabIndex so the skip link can move focus here, not just scroll to it.
       tabIndex={-1}
-      className="relative z-10 mx-auto max-w-5xl scroll-mt-24 px-6 focus:outline-none"
+      className="relative z-10 mx-auto max-w-7xl scroll-mt-24 px-6 focus:outline-none"
     >
       <SectionLabel>{eyebrow}</SectionLabel>
-      <Heading className="mt-3 font-display text-3xl font-bold tracking-[-0.03em] text-ink sm:text-4xl">
+      <Heading className="mt-3 font-display text-h2 font-bold text-ink">
         {heading}
       </Heading>
-      <p className="mt-3 max-w-md text-[15px] leading-relaxed text-ink-dim">{blurb}</p>
+      <p className="mt-3 max-w-md text-base text-ink-dim">{blurb}</p>
 
-      <ul className="mt-11 flex flex-col gap-2.5">
+      <ul className="mt-11 flex max-w-5xl flex-col gap-2.5">
         {items.map((item) => {
           const href = item.variant === "epoch" ? null : item.href;
           const body = (
@@ -57,18 +57,18 @@ export function FlightFallback({
                 {item.num}
               </span>
               <span className="min-w-[240px] flex-1">
-                <span className="mb-1.5 block font-mono text-label font-semibold uppercase tracking-[0.18em] text-accent-violet">
+                <span className="mb-1.5 block text-label font-semibold uppercase text-accent-violet">
                   {item.tag}
                 </span>
-                <Item className="font-display text-[19px] font-semibold tracking-[-0.02em] text-ink">
+                <Item className="font-display text-xl font-semibold text-ink">
                   {item.title}
                 </Item>
-                <span className="mt-1.5 block max-w-[520px] text-[13.5px] leading-relaxed text-ink-dim">
+                <span className="mt-1.5 block measure text-sm text-ink-dim">
                   {item.description}
                 </span>
               </span>
               {item.metric && (
-                <span className="basis-full font-mono text-[15px] font-semibold text-accent-cyan sm:basis-auto sm:shrink-0">
+                <span className="basis-full font-mono text-base font-semibold tabular-nums text-accent-cyan sm:basis-auto sm:shrink-0">
                   {item.metric}
                 </span>
               )}
@@ -76,7 +76,7 @@ export function FlightFallback({
           );
 
           const shell =
-            "flex flex-wrap items-baseline gap-x-6 gap-y-3 rounded-2xl border border-line bg-surface px-6 py-5";
+            "flex flex-wrap items-baseline gap-x-6 gap-y-3 surface-card px-6 py-5";
 
           return (
             <li key={item.id}>

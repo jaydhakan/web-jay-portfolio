@@ -100,7 +100,7 @@ export function WorkReel({
       <div aria-hidden className="absolute inset-x-0 top-0 z-20 hidden h-0.5 bg-line motion-safe:md:block">
         <div
           ref={progressRef}
-          className="h-full origin-left scale-x-0 bg-accent-solid"
+          className="h-full origin-left scale-x-0 bg-accent"
           style={{ willChange: "transform" }}
         />
       </div>
@@ -134,7 +134,7 @@ export function WorkReel({
               <div className="relative z-10 grid w-full items-center gap-6 md:grid-cols-[1.25fr_1fr] md:gap-12">
                 <div
                   data-reel-cover
-                  className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-surface ring-1 ring-line md:aspect-[4/3]"
+                  className="surface-card aspect-[16/10] w-full overflow-hidden md:aspect-[4/3]"
                   style={{ willChange: "transform" }}
                 >
                   {hasCover ? (
@@ -153,7 +153,7 @@ export function WorkReel({
                     <Chip>{project.industry}</Chip>
                     {project.year && <span className="text-xs text-ink-dim">{project.year}</span>}
                   </div>
-                  <h3 className="mt-4 font-display text-3xl font-bold tracking-tight text-ink md:text-5xl">
+                  <h3 className="mt-4 font-display text-h2 font-bold text-ink">
                     {project.title}
                   </h3>
                   <p className="mt-4 max-w-md leading-relaxed text-ink-dim">{project.description}</p>
@@ -162,8 +162,8 @@ export function WorkReel({
                       <Chip key={tech}>{tech}</Chip>
                     ))}
                   </div>
-                  <p className="mt-6 flex items-center gap-1.5 text-sm font-medium text-positive">
-                    <TrendingUp aria-hidden className="size-4" />
+                  <p className="mt-6 flex items-center gap-1.5 text-sm font-medium text-ink tabular-nums">
+                    <TrendingUp aria-hidden className="size-(--icon-sm) text-ink-dim" />
                     {project.result}
                   </p>
                   <ArrowLink href={`/work/${project.slug}`} className="mt-5">

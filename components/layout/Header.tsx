@@ -243,7 +243,7 @@ export function Header({ showNotes = false }: { showNotes?: boolean }) {
                     onClick={() => setMenuOpen(false)}
                     aria-current={isActive(link.href) ? "page" : undefined}
                     className={cn(
-                      "block rounded-lg py-3 font-display text-4xl font-semibold tracking-[-0.02em] transition-[color,opacity] duration-(--duration-hover) active:opacity-70",
+                      "block rounded-lg py-3 font-display text-h2 font-semibold transition-[color,opacity] duration-(--duration-hover) active:opacity-70",
                       isActive(link.href) ? "text-accent" : "text-ink hover:text-accent",
                     )}
                   >
