@@ -602,7 +602,7 @@ Values come from the design-system review. Existing OKLCH colours don't change; 
 | Q5 | "Most Requested" badge on AI Lead | **True, keep** | CV-19 → keep the badge; still rename the CTA "Let's Talk" → "Discuss an AI lead role" (Q7). |
 | Q6 | Calendly GDPR banner | **Show it** | CV-33 → remove `hide_gdpr_banner=1` from `lib/calendly.ts:38`. |
 | Q7 | Copy rewrites + sentence case | **Approve all** | B10 applies HM-28/44/49/50/51, CV-19/21/38, G-08, DS-25 as proposed. Hero H1 is drafted in sentence case without "Actually", from the real nouns ("I build voice agents, document AI and ML that run in production"); show Jay the final line in the PR. |
-| Q9 | Site icon (BR-01): what should replace the Vercel logo? | **Open: ask Jay at the start of B0.** Recommended: a bold "JD" monogram (Syne 700, `--ink` on `--accent-solid`, rounded square). Jay's photo is unreadable at 16 px, so the photo stays only as the header avatar. If Jay has a logo file, use it. | BR-01…03 wait for this one answer; draft the monogram as the default so B0 isn't blocked. |
+| Q9 | Site icon (BR-01): what should replace the Vercel logo? | **Answered: JD monogram** (shipped in B0, see §12). | BR-01…03 wait for this one answer; draft the monogram as the default so B0 isn't blocked. |
 | Q8 | Content: tier prices or timelines, FAQ answers, sprint price, screenshots and diagrams | **Still open: Jay to supply** | CV-03, CV-04, CS-06 stay blocked; everything else proceeds. Until then, /services shows the model as a small label, not in the price slot. |
 
 ---
@@ -614,7 +614,7 @@ Gates for **every** batch (`plan.md` §5): `npm run lint`, `npm test`, `npm run 
 | Batch | Contents | Depends on | Done when | Status |
 |---|---|---|---|---|
 | **B0: Truth + blockers** | **BR-01…06 (site icon, ask Q9 first)**, HM-25, HM-34 (figures into content.ts, sparkline out), CV-01, DS-02, FL-01, FL-03, FL-04, G-01, CS-00, CS-01, FL-13 | – | No unsourced numbers; Send shows focus; /about reload stays at top; /work has an H1 at 375; no overflow; tracker reaches Results | **DONE** (2026-12-01) |
-| **B1: Tokens** | §5 block, DS-15 rename (`bg-base` → `bg-canvas` codemod), DS-06 fonts, DS-21 `lib/tokens.ts`, DS-08, DS-18, DS-29 | B0 | `grep -E "white/\[0\.|duration-\[520ms\]|text-\[1rem\]|text-\[9|text-\[10"` returns nothing outside documented exceptions | **DONE, browser check pending** (2026-12-02): gates green, done-when grep clean; overflow/CLS run not done |
+| **B1: Tokens** | §5 block, DS-15 rename (`bg-base` → `bg-canvas` codemod), DS-06 fonts, DS-21 `lib/tokens.ts`, DS-08, DS-18, DS-29 | B0 | `grep -E "white/\[0\.|duration-\[520ms\]|text-\[1rem\]|text-\[9|text-\[10"` returns nothing outside documented exceptions | **DONE** (2026-12-02; browser pass 2026-12-02) |
 | **B2: Primitives** | §6 seven primitives, DS-03/04/12/13/17/20/23/24/27/33/35/36, CV-30/31 | B1 | One focus style; no `ring` focus; inventory reduced to 7 | |
 | **B3: Type + layout system** | DS-07 (`.surface-card` everywhere), DS-09/10/11, DS-14/16/28/30/31/32/37, G-04, HM-52/53 | B1 | Floor 12 px; ≤11 sizes; one card language | |
 | **B4: Motion cut + grammar** | §4 CUT list, FadeUp tune, G-02/G-03, HM-15…19/23/24/26/36/38/41/43/45/47/54/55/57/58, CV-12/13/18/34, CS-02/03/08/20, DS-19, G-06, G-09 | B2, Q3 | ≤8 ScrollTriggers on home; nothing readable waits >0.5 s; no infinite loop beside text | |
@@ -623,8 +623,8 @@ Gates for **every** batch (`plan.md` §5): `npm run lint`, `npm test`, `npm run 
 | **B7: The Flight** | FL-02, FL-05…12, FL-14…19 | B2, Q1 | Runway ≤ n × 55vh; 12 px floor; "View as list" visible; no boot overlay | |
 | **B8: Conversion pages** | CV-02…11, CV-14…17, CV-19, CV-21…29, CV-32, CV-36/37, CV-L1…L3 | B2, Q5, Q6 | Every "Book" opens a calendar; tiers show model + timeline; contact rows ≥44 px | |
 | **B9: Case studies + notes** | CS-R1, CS-04…07, CS-09, CS-13…35, CS-32/33 | B3 | Outcome strip on top; next-project thumb filled; notes measure fixed | |
-| **B10: Copy + content rules** | All hard-coded strings (FL-18, CS-10/11/12, CV-20, HM-33, about page headings), casing (DS-25, CV-21), copy rewrites (Q7), G-08 | B5, B8 | `grep` for quoted English in `components/**` finds only aria-free tokens | **DONE, browser check pending** (2026-12-02): gates green, done-when grep clean; overflow/CLS run not done |
-| **B11: Verify + record** | Lighthouse every route, mobile + desktop; 375 / 768 / 1440 / 1920; reduced motion; keyboard-only through /work and /contact; Windows High Contrast spot check; a real mid-range Android | all | Numbers recorded in `plan.md` §7; this file deleted | **DONE, browser check pending** (2026-12-02): gates green, done-when grep clean; overflow/CLS run not done |
+| **B10: Copy + content rules** | All hard-coded strings (FL-18, CS-10/11/12, CV-20, HM-33, about page headings), casing (DS-25, CV-21), copy rewrites (Q7), G-08 | B5, B8 | `grep` for quoted English in `components/**` finds only aria-free tokens |  |
+| **B11: Verify + record** | Lighthouse every route, mobile + desktop; 375 / 768 / 1440 / 1920; reduced motion; keyboard-only through /work and /contact; Windows High Contrast spot check; a real mid-range Android | all | Numbers recorded in `plan.md` §7; this file deleted |  |
 
 **Jay-only items (run in parallel):** Q1–Q7 answered 2026-12-01 (§10). Still open (Q8): tier prices and timelines; 3+ FAQ answers; sprint price; project screenshots and diagrams (`plan.md` §3); testimonial photos.
 
@@ -649,5 +649,5 @@ Gates for **every** batch (`plan.md` §5): `npm run lint`, `npm test`, `npm run 
 - DS-21: canvases (Arena, LatentField, ParticleFinale), the Flight palette, Teleprompter and both OG cards import `hex` / `rgb()` from `lib/tokens.ts`. **Exception:** `emails/ContactEmail.tsx` keeps its own light mail palette (§9). The Flight engine's ignite `rgba(103,232,249…)` literals are left for FL-16 (B7).
 - DS-06: JetBrains Mono 400/500/600 (real semibold), DM Sans 300 dropped. No mono text used bold.
 - DS-29: header/progress/overlay/skip use `z-(--z-*)`; the skip links are now 60.
-- **Not done:** the browser pass (overflow at 375/768/1440, console, CLS) for B1. Restarting the local prod server was blocked by a permission prompt in that session. Run it first next session (see the script note in `prompt.md` §5). The flight cards' labels went from 9–10.5 px to 12 px here: check that HoloCard text still fits.
+- ~~**Not done:** the browser pass~~ **Done 2026-12-02** (headless Chrome via the repo's `puppeteer-core` + `/usr/bin/google-chrome`, 8 routes × 375/768/1440): no overflow, no console errors, no visible text under 12 px, flight cards fit at 1440. Only flag: home CLS ≈ 1.99 at ≥768 from `.reel-root` (B5). The old note follows. Restarting the local prod server was blocked by a permission prompt in that session. Run it first next session (see the script note in `prompt.md` §5). The flight cards' labels went from 9–10.5 px to 12 px here: check that HoloCard text still fits.
 
